@@ -1,0 +1,7 @@
+\babel@toc {vietnamese}{}\relax 
+\beamer@sectionintoc {1}{Đặt vấn đề}{3}{0}{1}
+\beamer@sectionintoc {2}{Định nghĩa Unlearning}{5}{0}{2}
+\beamer@sectionintoc {3}{Phương pháp huấn luyện SISA}{8}{0}{3}
+\beamer@sectionintoc {4}{Phân tích toán học chi phí thời gian}{20}{0}{4}
+\beamer@sectionintoc {5}{Thực nghiệm và Đánh giá}{35}{0}{5}
+\beamer@sectionintoc {6}{Kết luận và Hướng phát triển}{38}{0}{6}

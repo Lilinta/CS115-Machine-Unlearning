@@ -646,13 +646,8 @@ INPUT .\TN_all.png
 INPUT .\main.toc
 INPUT .\main.toc
 INPUT main.toc
-INPUT .\Thank_You_for_Listening.jpg
-INPUT .\Thank_You_for_Listening.jpg
-INPUT .\Thank_You_for_Listening.jpg
-INPUT .\Thank_You_for_Listening.jpg
-INPUT .\Thank_You_for_Listening.jpg
-INPUT .\Thank_You_for_Listening.jpg
-INPUT .\Thank_You_for_Listening.jpg
+INPUT D:\Applications\MiKTeX\fonts\tfm\vntex\vnr\vnss17.tfm
+INPUT D:\Applications\MiKTeX\fonts\tfm\vntex\vnr\vnssbx10.tfm
 OUTPUT main.nav
 OUTPUT main.toc
 OUTPUT main.snm

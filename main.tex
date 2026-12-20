@@ -108,7 +108,7 @@
                 \vspace{0.1cm}
                 \item \textbf{Tính ngẫu nhiên khi huấn luyện:} Lấy mẫu \textit{mini-batch} ngẫu nhiên, xáo trộn thứ tự qua từng epoch và thực thi song song bất định trên GPU.
                 \vspace{0.1cm}
-                \item \textbf{Không gian giả thuyết phi lồi:} Hàm mất mát DNN có vô số cực tiểu địa phương; không thể truy ngược bộ trọng số hội tụ về từng điểm dữ liệu riêng lẻ.
+                \item \textbf{Tính ngẫu nhiên khi học tham số:} Hàm mất mát DNN có vô số cực tiểu địa phương; không thể truy ngược bộ trọng số hội tụ về từng điểm dữ liệu riêng lẻ.
             \end{enumerate}
         \end{column}
         \begin{column}{0.45\textwidth}
@@ -308,7 +308,7 @@
     \vspace{-0.15cm}
     \small
     \begin{itemize}
-        \item \textbf{Phân hoạch rời nhau:} Chia đều $\mathcal{D}$ thành $S$ phần sao cho $\bigcap_{k=1}^S \mathcal{D}_k = \emptyset$ và $\bigcup_{k=1}^S \mathcal{D}_k = \mathcal{D}$.
+        \item \textbf{Phân hoạch rời nhau:} Chia đều $\mathcal{D}$ thành $S$ phần sao cho $D_i\cap D_j=\emptyset,\forall i\neq j$ và $\bigcup_{k=1}^S \mathcal{D}_k = \mathcal{D}$.
         \item \textbf{Giới hạn phạm vi ảnh hưởng:} Mỗi điểm dữ liệu $d_u$ chỉ thuộc duy nhất 1 shard $\mathcal{D}_k$, giúp giảm lượng dữ liệu cần huấn luyện lại đi $S$ lần.
         \item \textbf{Đánh đổi:} Tăng $S$ quá lớn làm giảm số mẫu mỗi lớp trên từng shard, dễ tạo ra các mô hình yếu (\textit{weak learners}).
     \end{itemize}
@@ -546,7 +546,7 @@
         \end{tikzpicture}
     \end{center}
     \vspace{-0.2cm}
-    \small\textbf{Ý nghĩa:} Nhờ tính cô lập (\textit{Isolation}), chỉ mô hình $M_2$ chứa $d_u$ bị tác động; các mô hình $M_1, \dots, M_S$ hoàn toàn giữ nguyên.
+    \small\textbf{Ý nghĩa:} Nhờ tính cô lập (\textit{Isolation}), chỉ mô hình $M_2$ chứa $d_u$ bị tác động; các mô hình $M_1, M_3, \dots, M_S$ hoàn toàn giữ nguyên.
 \end{frame}
 
 \begin{frame}{Quá trình Unlearning (Bước 2/5): Xóa $d_u$ \& Hủy Checkpoint}
@@ -818,7 +818,7 @@
 \vspace{0.05cm}
 \begin{exampleblock}{Kết luận về hệ số tăng tốc}
     \scriptsize
-    So với huấn luyện lại từ đầu tốn chi phí $K \cdot N$, khi số yêu cầu $K \ll N$, ta có $\mathbb{E}[C] \approx \frac{K \cdot N}{S}$, giúp \textbf{tăng tốc quá trình xóa học xấp xỉ $S$ lần}.
+    So với huấn luyện lại từ đầu tốn chi phí $K \cdot N$, khi số yêu cầu $K \ll N$ và $\frac{N}{S}\gg 1$, ta có $\mathbb{E}[C] \approx \frac{K \cdot N}{S}$, giúp \textbf{tăng tốc quá trình xóa học xấp xỉ $S$ lần}.
 \end{exampleblock}
 \end{frame}
 % =====================================================================
@@ -1037,12 +1037,12 @@
 
 \vspace{-0.15cm}
 
-% --- PHẦN DƯỚI: ẢNH KẾT QUẢ THỰC NGHIỆM TN2.png & CẤU HÌNH MINH BẠCH ---
+% --- PHẦN DƯỚI: ẢNH KẾT QUẢ THỰC NGHIỆM TN2_repaired.png & CẤU HÌNH MINH BẠCH ---
 \begin{columns}[T, totalwidth=\textwidth]
-    % Cột trái: Hình TN2.png
+    % Cột trái: Hình TN2_repaired.png
     \begin{column}{0.56\textwidth}
         \centering
-        \includegraphics[width=\linewidth, height=3.15cm, keepaspectratio]{TN2.png}
+        \includegraphics[width=\linewidth, height=3.15cm, keepaspectratio]{TN2_repaired.png}
     \end{column}
 
    % Cột phải: Thông tin cấu hình thực nghiệm (Đã đồng bộ với code mới)
@@ -1051,10 +1051,10 @@
             \tiny
             \begin{itemize}
                 \setlength{\itemsep}{1.2pt}
-                \item \textbf{Mô hình:} Logistic Regression (\texttt{SGDClassifier}, \texttt{log\_loss}), cố định $25$ epochs (có bước warm-up khử nhiễu).
-                \item \textbf{Dữ liệu:} Tập tổng hợp $N = 40.000$ mẫu, $60$ đặc trưng ($40$ đặc trưng chính), $10$ lớp.
-                \item \textbf{Kịch bản gom lô:} Khảo sát $K \in [1, 120]$ với $S \in \{5, 20, 50\}$ (đối chiếu Baseline $S=1$, trung bình $5$ lần chạy).
-                \item \textbf{Kết quả:} Thực nghiệm bám sát đường lý thuyết; khi $K \ge 3S$, chi phí tiệm cận $1$ (mất lợi thế chia mảnh).
+                \item \textbf{Mô hình:} MLP ($1024 \to 512$, ReLU), tối ưu bằng SGD (\texttt{lr} $= 0.05$, batch size $200$), cố định $4$ epochs trên GPU T4 (PyTorch). Đo thuần thời gian bằng CUDA Event (có warm-up, tạm tắt GC và đo $T_{\text{full}}$ xen kẽ).
+                \item \textbf{Dữ liệu:} Tập tổng hợp phân loại nhị phân sinh trên GPU, $N = 60.000$ mẫu, $600$ đặc trưng, $2$ lớp.
+                \item \textbf{Kịch bản gom lô:} Khảo sát $K \in [1, 180]$ ($13$ mốc) với $S \in \{5, 20, 50\}$ (đối chiếu Baseline $S=1$, trung bình $15$ lần chạy mỗi mốc).
+                \item \textbf{Kết quả:} Thực nghiệm bám sát đường lý thuyết; khi $K \ge 3S$, chi phí tiệm cận $1 - e^{-3} \approx 0.95$ (mất lợi thế chia mảnh).
             \end{itemize}
         \end{block}
     \end{column}
@@ -1183,12 +1183,12 @@
 
 \vspace{-0.15cm}
 
-% --- PHẦN DƯỚI: ẢNH TN3.png PHÓNG TO (TRÁI) & THIẾT LẬP THỰC NGHIỆM (PHẢI) ---
+% --- PHẦN DƯỚI: ẢNH TN3_repaired.png PHÓNG TO (TRÁI) & THIẾT LẬP THỰC NGHIỆM (PHẢI) ---
 \begin{columns}[T, totalwidth=\textwidth]
-    % Cột trái: Hình TN3.png
+    % Cột trái: Hình TN3_repaired.png
     \begin{column}{0.65\textwidth}
         \centering
-        \includegraphics[width=\linewidth, height=4.2cm, keepaspectratio]{TN3.png}
+        \includegraphics[width=\linewidth, height=4.2cm, keepaspectratio]{TN3_repaired.png}
     \end{column}
 
     % Cột phải: Thông tin cấu hình thực nghiệm
@@ -1197,10 +1197,10 @@
             \tiny
             \begin{itemize}
                 \setlength{\itemsep}{1.2pt}
-                \item \textbf{Mô hình:} Logistic Regression huấn luyện tăng tiến (\texttt{SGDClassifier.partial\_fit}), tổng $e' = 60$ epochs.
-                \item \textbf{Dữ liệu:} $1$ shard kích thước $D = 25.000$ mẫu, $50$ đặc trưng ($30$ đặc trưng chính), $10$ lớp.
-                \item \textbf{Kịch bản:} Khảo sát số lát cắt $R \in [1, 50]$, lưu $R$ checkpoints; đo trung bình $15$ lần xóa ngẫu nhiên $r \sim U(\{1,\dots,R\})$.
-                \item \textbf{Kết quả:} Tốc độ tăng nhanh và bão hòa ở ngưỡng $\approx 1.5\times$ từ mốc $R \ge 20$.
+                \item \textbf{Mô hình:} MLP $1$ lớp ẩn ($256 \to 512 \to 10$, ReLU), tối ưu bằng SGD (\texttt{lr} $= 0.01$, batch size $500$), tổng $e' = 30$ epochs trên GPU T4 (PyTorch). Đo thuần thời gian bằng CUDA Event (tắt GC, có warm-up và đo $T_{\text{base}}$ cục bộ).
+                \item \textbf{Dữ liệu:} $1$ shard tổng hợp (\texttt{make\_classification}, đã chuẩn hóa) kích thước $D = 30.000$ mẫu, $256$ đặc trưng ($100$ đặc trưng chính), $10$ lớp.
+                \item \textbf{Kịch bản:} Khảo sát số lát cắt $R \in \{1, 2, 5, 10, 15, 20, 30, 40, 50\}$, lưu $R$ checkpoints; tính trung bình trên \textbf{toàn bộ} $R$ vị trí xóa $r \in \{1,\dots,R\}$.
+                \item \textbf{Kết quả:} Hệ số tăng tốc bám sát lý thuyết $\frac{3R}{2R+1}$ và bão hòa ở ngưỡng $\approx 1.5\times$ từ mốc $R \ge 20$.
             \end{itemize}
         \end{block}
     \end{column}
@@ -1459,37 +1459,14 @@
             \normalsize
             \begin{itemize}
                 \item \textbf{Tốc độ tăng tốc:} Đạt \textbf{$4.63\times$} trên Purchase (8 yêu cầu) và \textbf{$2.45\times$} trên SVHN (18 yêu cầu) với $S=20, R=50$.
-                \item \textbf{Transfer Learning:} Tinh chỉnh ResNet-50 trên CIFAR-100 ($S=10$) giúp thu hẹp suy giảm Top-5 accuracy xuống \textbf{dưới $1\%$}.
                 \item \textbf{Adaptive Sharding:} Giảm mạnh số mẫu huấn luyện lại, chỉ đánh đổi $\sim 1.3\%$ độ chính xác.
+                \item \textbf{Transfer Learning:} Tinh chỉnh ResNet-50 trên CIFAR-100 ($S=10$) giúp thu hẹp suy giảm Top-5 accuracy xuống \textbf{dưới $1\%$}.
             \end{itemize}
         \end{column}
         \begin{column}{0.46\textwidth}
             \centering
-            \begin{tikzpicture}
-                \begin{axis}[
-                    width=\textwidth, height=5.3cm,
-                    xlabel={Số lượng mảnh ($S$)},
-                    ylabel={Độ chính xác CIFAR-100 (\%)},
-                    xmin=1, xmax=20, ymin=50, ymax=96,
-                    xtick={1, 5, 10, 15, 20},
-                    grid=major, grid style={dashed, gray!35},
-                    legend pos=south west, legend style={font=\tiny},
-                    label style={font=\scriptsize}, tick label style={font=\tiny}
-                ]
-                    \addplot[color=uitblue, mark=square*, thick] coordinates {
-                        (1, 93.2) (5, 92.8) (10, 92.4) (15, 91.5) (20, 90.6)
-                    };
-                    \addlegendentry{Transfer Learning (Top-5)}
-                    \addplot[color=teal!80!black, mark=*, thick] coordinates {
-                        (1, 76.5) (5, 75.1) (10, 73.8) (15, 72.1) (20, 70.4)
-                    };
-                    \addlegendentry{Transfer Learning (Top-1)}
-                    \addplot[color=red!80!black, mark=triangle*, dashed, thick] coordinates {
-                        (1, 88.0) (5, 81.2) (10, 74.5) (15, 68.0) (20, 62.3)
-                    };
-                    \addlegendentry{Huấn luyện từ đầu (Top-5)}
-                \end{axis}
-            \end{tikzpicture}
+            \includegraphics[width=\linewidth, keepaspectratio]{TN_paper_all_1.png}
+            \includegraphics[width=\linewidth, keepaspectratio]{TN_paper_all_2.png}
         \end{column}
     \end{columns}
 \end{frame}

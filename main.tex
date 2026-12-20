@@ -37,7 +37,7 @@
 % ==================== THÔNG TIN TRANG BÌA ====================
 \title[Machine Unlearning (SISA)]{BÁO CÁO ĐỒ ÁN CUỐI KỲ\\TOÁN CHO KHOA HỌC MÁY TÍNH}
 \subtitle{\textbf{ĐỀ TÀI: MACHINE UNLEARNING}\\(Phương pháp huấn luyện SISA -- Sharded, Isolated, Sliced, Aggregated)}
-\author[Nhóm CS115.Q11.KHTN]{
+\author[CS115.Q11.KHTN]{
     \textbf{} Phan Nguyễn Quốc Bảo (25520158) \quad Trần Bảo Đăng (25520244) \quad Võ Văn Đạt (25520320)\\[0.15cm]
     \textbf{GVHD:} TS. Lương Ngọc Hoàng \qquad \textbf{Lớp:} CS115.Q11.KHTN
 }
@@ -88,7 +88,7 @@
             \begin{itemize}
                 \item \textbf{Naive Retraining:} Huấn luyện lại từ đầu quá tốn kém với dữ liệu lớn.
                 \item \textbf{Differential Privacy ($\varepsilon$):} Khi $\varepsilon \neq 0$, đóng góp dữ liệu vẫn khác 0; khi $\varepsilon = 0$, mô hình không học được gì.
-                \item \textbf{Certified Removal / SQ:} Khó mở rộng cho các mạng nơ-ron sâu phi tuyến phức tạp.
+                \item \textbf{Certified Removal / Statistical Query:} Khó mở rộng cho các mạng nơ-ron sâu phi tuyến phức tạp.
             \end{itemize}
         \end{column}
     \end{columns}
@@ -364,14 +364,14 @@
             % Hàng trên: Dữ liệu tích lũy qua từng bước
             \node[slice, minimum width=2.2cm, minimum height=0.75cm] (step1) {\textbf{Bước 1 ($e_1$ epoch)}\\$\mathcal{D}_{k,1}$};
             \node[slice, right=1.1cm of step1, minimum width=2.5cm, minimum height=0.75cm] (step2) {\textbf{Bước 2 ($e_2$ epoch)}\\$\mathcal{D}_{k,1} \cup \mathcal{D}_{k,2}$};
-            \node[right=0.6cm of step2, font=\bfseries] (dots) {$\dots$};
+            \node[right=0.6cm of step2, font=\bfseries] (dots) {$\cdots$};
             \node[slice, right=0.6cm of dots, minimum width=2.8cm, minimum height=0.75cm] (stepr) {\textbf{Bước $R$ ($e_R$ epoch)}\\$\mathcal{D}_{k,1} \cup \dots \cup \mathcal{D}_{k,R}$};
 
-            % Hàng dưới: Các Checkpoint được lưu lại
-            \node[ckpt, below=0.95cm of step1, minimum width=1.6cm] (m1) {Lưu $M_{k,1}$};
-            \node[ckpt, below=0.95cm of step2, minimum width=1.6cm] (m2) {Lưu $M_{k,2}$};
-            \node[below=1.15cm of dots, font=\bfseries] (mdots) {$\dots$};
-            \node[model, below=0.8cm of stepr, draw=teal!80!black, fill=teal!20, minimum size=1.0cm] (mr) {$M_{k,R} = M_k$};
+            % Hàng dưới: Khóa chung tọa độ dọc với tâm m1 bằng toán tử |-
+            \node[ckpt, below=1.25cm of step1, minimum width=1.6cm] (m1) {Lưu $M_{k,1}$};
+            \node[ckpt, minimum width=1.6cm] (m2) at (step2 |- m1) {Lưu $M_{k,2}$};
+            \node[font=\bfseries] (mdots) at (dots |- m1) {$\cdots$};
+            \node[model, draw=teal!80!black, fill=teal!20, minimum size=1.0cm, inner sep=2pt] (mr) at (stepr |- m1) {$M_{k,R} = M_k$};
 
             % Mũi tên luồng huấn luyện tăng tiến
             \draw[arrow] (step1.south) -- (m1.north);
@@ -497,43 +497,48 @@
             % Yêu cầu Unlearn ở trên cùng
             \node[box, draw=red!80!black, fill=red!10, text=red!80!black, font=\small\bfseries] (req) {Yêu cầu xóa dữ liệu: Unlearn($d_u$)};
 
-            % Shard 1 (Bị làm mờ - Không ảnh hưởng)
-            \begin{scope}[opacity=0.45]
-                \node[slice, below left=1.8cm and 1.2cm of req] (s11) {$\mathcal{D}_{1,1}$};
-                \node[slice, right=0.05cm of s11] (s12) {$\mathcal{D}_{1,2}$};
-                \node[slice, right=0.05cm of s12] (s13) {$\dots$};
-                \node[slice, right=0.05cm of s13] (s1r) {$\mathcal{D}_{1,R}$};
-                \node[below=0.08cm of s12, xshift=0.32cm, font=\footnotesize] (lbl1) {Shard $\mathcal{D}_1$};
-                \node[model, below=0.65cm of lbl1] (m1) {$M_1$};
-                \draw[arrow] (lbl1.south) -- (m1.north);
-            \end{scope}
-            \node[below=0.1cm of m1, font=\scriptsize, text=teal!80!black] {\textbf{Không ảnh hưởng}};
-
-            % Shard 2 (Trọng tâm - Chứa d_u)
-            \node[slice, below=1.8cm of req, xshift=-0.95cm] (s21) {$\mathcal{D}_{2,1}$};
-            \node[del, right=0.05cm of s21] (s22) {$d_u$};
+            % Shard 2 (Trọng tâm - Chứa d_u, căn thẳng dưới req)
+            \node[del, below=1.8cm of req] (s22) {$d_u$};
+            \node[slice, left=0.05cm of s22] (s21) {$\mathcal{D}_{2,1}$};
             \node[slice, right=0.05cm of s22] (s23) {$\dots$};
             \node[slice, right=0.05cm of s23] (s2r) {$\mathcal{D}_{2,R}$};
-            \node[below=0.08cm of s22, xshift=0.32cm, font=\footnotesize\bfseries, text=red!80!black] (lbl2) {Shard $\mathcal{D}_2$};
-            \node[model, below=0.65cm of lbl2, draw=red!80!black, fill=red!15] (m2) {$M_2$};
-            \node[below=0.1cm of m2, font=\scriptsize\bfseries, text=red!80!black] {Bị ảnh hưởng};
 
             % Khung bao các slice bị nhiễm từ s22 đến s2r
             \begin{pgfonlayer}{background}
                 \node[draw=red!80!black, dashed, thick, rounded corners=3pt, fill=red!5, fit=(s22)(s2r), inner sep=3pt] (tainted) {};
             \end{pgfonlayer}
 
+            \node[anchor=north, yshift=-0.2cm, font=\footnotesize\bfseries, text=red!80!black] (lbl2) at ($(s21.south west)!0.5!(s2r.south east)$) {Shard $\mathcal{D}_2$};
+            \node[model, below=0.65cm of lbl2, draw=red!80!black, fill=red!15] (m2) {$M_2$};
+            \node[below=0.1cm of m2, font=\scriptsize\bfseries, text=red!80!black] {Bị ảnh hưởng};
+
+            % Shard 1 (Bị làm mờ - Không ảnh hưởng)
+            \begin{scope}[opacity=0.45]
+                \node[slice, left=0.9cm of s21] (s1r) {$\mathcal{D}_{1,R}$};
+                \node[slice, left=0.05cm of s1r] (s13) {$\dots$};
+                \node[slice, left=0.05cm of s13] (s12) {$\mathcal{D}_{1,2}$};
+                \node[slice, left=0.05cm of s12] (s11) {$\mathcal{D}_{1,1}$};
+                \node[anchor=north, yshift=-0.2cm, font=\footnotesize] (lbl1) at ($(s11.south west)!0.5!(s1r.south east)$) {Shard $\mathcal{D}_1$};
+                \node[model] (m1) at (lbl1 |- m2) {$M_1$};
+                \draw[arrow] (lbl1.south) -- (m1.north);
+            \end{scope}
+            \node[below=0.1cm of m1, font=\scriptsize, text=teal!80!black] {\textbf{Không ảnh hưởng}};
+
             % Shard S (Bị làm mờ - Không ảnh hưởng)
             \begin{scope}[opacity=0.45]
-                \node[slice, below right=1.8cm and 1.2cm of req] (ss1) {$\mathcal{D}_{S,1}$};
+                \node[slice, right=1.4cm of s2r] (ss1) {$\mathcal{D}_{S,1}$};
                 \node[slice, right=0.05cm of ss1] (ss2) {$\mathcal{D}_{S,2}$};
                 \node[slice, right=0.05cm of ss2] (ss3) {$\dots$};
                 \node[slice, right=0.05cm of ss3] (ssr) {$\mathcal{D}_{S,R}$};
-                \node[below=0.08cm of ss2, xshift=0.32cm, font=\footnotesize] (lbls) {Shard $\mathcal{D}_S$};
-                \node[model, below=0.65cm of lbls] (ms) {$M_S$};
+                \node[anchor=north, yshift=-0.2cm, font=\footnotesize] (lbls) at ($(ss1.south west)!0.5!(ssr.south east)$) {Shard $\mathcal{D}_S$};
+                \node[model] (ms) at (lbls |- m2) {$M_S$};
                 \draw[arrow] (lbls.south) -- (ms.north);
             \end{scope}
             \node[below=0.1cm of ms, font=\scriptsize, text=teal!80!black] {\textbf{Không ảnh hưởng}};
+
+            % Dấu ... giữa Shard D2 và Shard DS (và giữa M2 và MS)
+            \node[font=\Large, text=black!55] (dots_s) at ($(tainted.east)!0.5!(ss1.west)$) {$\cdots$};
+            \node[font=\Large, text=black!55] (dots_m) at (dots_s |- m2) {$\cdots$};
 
             % Mũi tên định vị
             \draw[arrow, draw=red!80!black, very thick] (req.south) -- node[right, font=\scriptsize\bfseries, text=red!80!black] {Định vị tại Slice $\mathcal{D}_{2,2}$} (s22.north);
@@ -547,24 +552,25 @@
 \begin{frame}{Quá trình Unlearning (Bước 2/5): Xóa $d_u$ \& Hủy Checkpoint}
     \begin{center}
         \begin{tikzpicture}[scale=0.88, transform shape]
-            % Tiêu đề vùng zoom
-            \node[font=\small\bfseries, text=uitblue] (title) {Chi tiết tiến trình huấn luyện trên Shard $\mathcal{D}_2$};
-
-            % Hàng 1: Các Slices
-            \node[clean, below left=0.8cm and 2.5cm of title, minimum width=1.3cm] (sl1) {Slice $\mathcal{D}_{2,1}$};
-            \node[slice, right=1.1cm of sl1, minimum width=1.5cm, draw=red!80!black, dashed] (sl2) {Slice $\mathcal{D}'_{2,2}$\\($\mathcal{D}_{2,2} \setminus \{d_u\}$)};
-            \node[slice, right=1.1cm of sl2, minimum width=1.1cm] (sl3) {$\dots$};
-            \node[slice, right=1.1cm of sl3, minimum width=1.3cm] (slr) {Slice $\mathcal{D}_{2,R}$};
+            % Hàng 1: Các Slices (đồng bộ chiều cao để căn đều cả hai hàng)
+            \node[clean, minimum width=1.4cm, minimum height=0.95cm] (sl1) {Slice $\mathcal{D}_{2,1}$};
+            \node[slice, right=1.1cm of sl1, minimum width=1.8cm, minimum height=0.95cm, draw=red!80!black, dashed] (sl2) {Slice $\mathcal{D}'_{2,2}$\\($\mathcal{D}_{2,2} \setminus \{d_u\}$)};
+            \node[slice, right=1.1cm of sl2, minimum width=1.1cm, minimum height=0.95cm] (sl3) {$\cdots$};
+            \node[slice, right=1.1cm of sl3, minimum width=1.5cm, minimum height=0.95cm] (slr) {Slice $\mathcal{D}_{2,R}$};
 
             % Điểm du bị loại bỏ bay lên trên
-            \node[del, above=0.65cm of sl2, minimum width=0.8cm] (du) {Xóa $d_u$};
+            \node[del, above=0.6cm of sl2, minimum width=1.0cm] (du) {Xóa $d_u$};
             \draw[arrow, draw=red!80!black, dashed] (sl2.north) -- (du.south);
 
-            % Hàng 2: Các Checkpoints đã lưu
-            \node[ckpt, below=1.2cm of sl1, draw=teal!80!black, fill=teal!15] (c1) {$M_{2,1}$};
-            \node[ckpt, below=1.2cm of sl2, draw=red!80!black, fill=red!10] (c2) {$M_{2,2}$};
-            \node[ckpt, below=1.2cm of sl3, draw=red!80!black, fill=red!10] (c3) {$\dots$};
-            \node[ckpt, below=1.2cm of slr, draw=red!80!black, fill=red!10] (cr) {$M_{2,R} = M_2$};
+            % Tiêu đề vùng zoom (căn giữa phía trên toàn sơ đồ, không đè lên nút Xóa d_u)
+            \coordinate (midtop) at ($(sl1.west)!0.5!(slr.east)$);
+            \node[font=\small\bfseries, text=uitblue, anchor=south, yshift=0.35cm] (title) at (midtop |- du.north) {Chi tiết tiến trình huấn luyện trên Shard $\mathcal{D}_2$};
+
+            % Hàng 2: Các Checkpoints đã lưu (khóa chung trục ngang với tâm c1 bằng toán tử |-)
+            \node[ckpt, below=1.1cm of sl1, draw=teal!80!black, fill=teal!15, minimum width=1.3cm] (c1) {$M_{2,1}$};
+            \node[ckpt, draw=red!80!black, fill=red!10, minimum width=1.3cm] (c2) at (sl2 |- c1) {$M_{2,2}$};
+            \node[ckpt, draw=red!80!black, fill=red!10, minimum width=1.1cm] (c3) at (sl3 |- c1) {$\cdots$};
+            \node[ckpt, draw=red!80!black, fill=red!10, minimum width=1.65cm] (cr) at (slr |- c1) {$M_{2,R} = M_2$};
 
             % Mũi tên huấn luyện từ slice xuống checkpoint
             \draw[arrow, draw=teal!80!black] (sl1.south) -- (c1.north);
@@ -572,20 +578,21 @@
             \draw[arrow, draw=red!80!black] (sl3.south) -- (c3.north);
             \draw[arrow, draw=red!80!black] (slr.south) -- (cr.north);
 
-            % Mũi tên kế thừa trạng thái
+            % Mũi tên kế thừa trạng thái (thẳng hàng tuyệt đối)
             \draw[arrow, draw=red!80!black] (c1.east) -- (c2.west);
             \draw[arrow, draw=red!80!black] (c2.east) -- (c3.west);
             \draw[arrow, draw=red!80!black] (c3.east) -- (cr.west);
 
-            % Gạch chéo đỏ lên các checkpoint bị nhiễm (c2, c3, cr)
+            % Gạch chéo đỏ lên các checkpoint bị nhiễm (giảm opacity để dễ đọc chữ)
             \foreach \n in {c2, c3, cr} {
-                \draw[red!85!black, very thick] ($(\n.south west)+(-2pt,-2pt)$) -- ($(\n.north east)+(2pt,2pt)$);
-                \draw[red!85!black, very thick] ($(\n.north west)+(-2pt,2pt)$) -- ($(\n.south east)+(2pt,-2pt)$);
+                \draw[red!85!black, very thick, opacity=0.7] ($(\n.south west)+(-2pt,-2pt)$) -- ($(\n.north east)+(2pt,2pt)$);
+                \draw[red!85!black, very thick, opacity=0.7] ($(\n.north west)+(-2pt,2pt)$) -- ($(\n.south east)+(2pt,-2pt)$);
             }
 
             % Nhãn trạng thái bên dưới
             \node[below=0.25cm of c1, font=\scriptsize\bfseries, text=teal!80!black, align=center] {Checkpoint sạch\\(Giữ lại)};
-            \node[below=0.25cm of c3, font=\scriptsize\bfseries, text=red!80!black, align=center] {Các checkpoint bị nhiễm ảnh hưởng của $d_u$\\(Vô hiệu hóa \& Hủy bỏ)};
+            \coordinate (midbad) at ($(c2.south west)!0.5!(cr.south east)$);
+            \node[anchor=north, yshift=-0.25cm, font=\scriptsize\bfseries, text=red!80!black, align=center] at (midbad) {Các checkpoint bị nhiễm ảnh hưởng của $d_u$\\(Vô hiệu hóa \& Hủy bỏ)};
         \end{tikzpicture}
     \end{center}
     \vspace{-0.1cm}
@@ -606,10 +613,11 @@
             % Kho lưu trữ Checkpoint ở phía dưới
             \node[ckpt, below=1.6cm of sl1, draw=teal!80!black, fill=teal!25, very thick] (st1) {$M_{2,1}$};
             \node[ckpt, right=0.5cm of st1, opacity=0.35] (st2) {$M_{2,2}$};
-            \node[ckpt, right=0.5cm of st2, opacity=0.35] (str) {$M_{2,R}$};
+            \node[right=0.35cm of st2, font=\bfseries, opacity=0.45] (stdots) {$\cdots$};
+            \node[ckpt, right=0.35cm of stdots, opacity=0.35] (str) {$M_{2,R}$};
 
             \begin{pgfonlayer}{background}
-                \node[draw=uitblue, thick, rounded corners=4pt, fill=uitblue!5, fit=(st1)(str), inner sep=8pt, label={[font=\footnotesize\bfseries, text=uitblue]below:Bộ nhớ lưu trữ Checkpoints (Storage)}] (storage) {};
+                \node[draw=uitblue, thick, rounded corners=4pt, fill=uitblue!5, fit=(st1)(st2)(stdots)(str), inner sep=8pt, label={[font=\footnotesize\bfseries, text=uitblue]below:Bộ nhớ lưu trữ Checkpoints (Storage)}] (storage) {};
             \end{pgfonlayer}
 
             % Mũi tên Rollback từ Storage lên Active
@@ -661,17 +669,21 @@
         \begin{tikzpicture}[scale=0.82, transform shape]
             % Các Shards phía dưới
             \node[slice, minimum width=2.0cm] (d1) {Shard $\mathcal{D}_1$};
-            \node[slice, right=1.0cm of d1, minimum width=2.2cm, draw=teal!80!black, fill=teal!15] (d2) {Shard $\mathcal{D}'_2$ ($\setminus \{d_u\}$)};
-            \node[slice, right=1.0cm of d2, minimum width=2.0cm] (ds) {Shard $\mathcal{D}_S$};
+            \node[slice, right=1.2cm of d1, minimum width=2.2cm, draw=teal!80!black, fill=teal!15] (d2) {Shard $\mathcal{D}'_2$ ($\setminus \{d_u\}$)};
+            \node[slice, right=1.6cm of d2, minimum width=2.0cm] (ds) {Shard $\mathcal{D}_S$};
 
-            % Các mô hình thành phần
+            % Các mô hình thành phần (khóa cùng hàng ngang với m1 bằng toán tử |-)
             \node[model, above=0.85cm of d1] (m1) {$M_1$};
-            \node[model, above=0.85cm of d2, draw=teal!80!black, fill=teal!30, very thick] (m2) {$M'_2$};
-            \node[model, above=0.85cm of ds] (ms) {$M_S$};
+            \node[model, draw=teal!80!black, fill=teal!30, very thick] (m2) at (d2 |- m1) {$M'_2$};
+            \node[model] (ms) at (ds |- m1) {$M_S$};
 
-            % Nhãn trạng thái mô hình
+            % Dấu ... giữa Shard D_2 và Shard D_S (và giữa M'_2 và M_S)
+            \node[font=\Large, text=black!55] (dots_s) at ($(d2.east)!0.5!(ds.west)$) {$\cdots$};
+            \node[font=\Large, text=black!55] (dots_m) at (dots_s |- m2) {$\cdots$};
+
+            % Nhãn trạng thái mô hình (chuyển nhãn M'_2 sang trái để không đè lên dấu ...)
             \node[left=0.15cm of m1, font=\scriptsize, text=black!65] {Giữ nguyên};
-            \node[right=0.15cm of m2, font=\scriptsize\bfseries, text=teal!80!black, align=left] {Mô hình mới\\(Đã xóa $d_u$)};
+            \node[left=0.15cm of m2, font=\scriptsize\bfseries, text=teal!80!black, align=right] {Mô hình mới\\(Đã xóa $d_u$)};
             \node[right=0.15cm of ms, font=\scriptsize, text=black!65] {Giữ nguyên};
 
             % Aggregation & Output
@@ -817,54 +829,54 @@
 \setbeamerfont{block title}{size=\footnotesize}
 
 % --- PHẦN TRÊN: SƠ ĐỒ CƠ CHẾ XỬ LÝ TUẦN TỰ ---
-\begin{center}
+{\centering
 \begin{tikzpicture}[
-    scale=0.60, transform shape,
-    shard/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=2pt, minimum width=2.4cm, minimum height=0.55cm, align=center, font=\scriptsize},
-    shard_hit/.style={rectangle, draw=red!80!black, fill=red!8, thick, rounded corners=2pt, minimum width=2.4cm, minimum height=0.55cm, align=center, font=\scriptsize},
-    model_ok/.style={rectangle, draw=teal!75!black, fill=teal!10, rounded corners=2pt, minimum width=1.1cm, minimum height=0.46cm, align=center, font=\scriptsize},
-    model_re/.style={rectangle, draw=orange!85!black, fill=orange!20, thick, rounded corners=2pt, minimum width=1.1cm, minimum height=0.46cm, align=center, font=\scriptsize\bfseries},
+    scale=0.85, transform shape,
+    shard/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=2pt, minimum width=2.6cm, minimum height=0.46cm, align=center, font=\scriptsize},
+    shard_hit/.style={rectangle, draw=red!80!black, fill=red!8, thick, rounded corners=2pt, minimum width=2.6cm, minimum height=0.46cm, align=center, font=\scriptsize},
+    model_ok/.style={rectangle, draw=teal!75!black, fill=teal!10, rounded corners=2pt, minimum width=1.6cm, minimum height=0.40cm, align=center, font=\scriptsize},
+    model_re/.style={rectangle, draw=orange!85!black, fill=orange!20, thick, rounded corners=2pt, minimum width=1.6cm, minimum height=0.40cm, align=center, font=\scriptsize\bfseries},
     stepbox/.style={rectangle, draw=gray!50, dashed, rounded corners=4pt, inner sep=4pt},
     arr/.style={-{Stealth[scale=0.75]}, thick}
 ]
 
 % BƯỚC 1: XÓA u_1
-\node[font=\scriptsize\bfseries, text=blue!80!black] (t1) at (-4.3, 2.05) {Bước 1: Xóa $u_1 \in \mathcal{D}_1$};
-\node[shard_hit] (s1_1) at (-4.3, 1.45) {$\mathcal{D}_1$: \textcolor{red!80!black}{$\boldsymbol{\times}_{u_1}$} $\bullet\bullet\bullet\bullet$};
-\node[model_re]  (m1_1) at (-4.3, 0.80) {$M'_1$ (Train)};
-\node[shard]     (s1_2) at (-4.3, 0.05) {$\mathcal{D}_2$: $\bullet\bullet\bullet\bullet\bullet$};
-\node[model_ok]  (m1_2) at (-4.3, -0.60) {$M_2$ (Giữ)};
-\node[shard]     (s1_3) at (-4.3, -1.35) {$\mathcal{D}_3$: $\bullet\bullet\bullet\bullet\bullet$};
-\node[model_ok]  (m1_3) at (-4.3, -2.00) {$M_3$ (Giữ)};
-\draw[arr, orange!85!black] (s1_1) -- (m1_1);
-\draw[arr, teal!75!black]   (s1_2) -- (m1_2);
-\draw[arr, teal!75!black]   (s1_3) -- (m1_3);
+\node[font=\scriptsize\bfseries, text=blue!80!black] (t1) at (-4.9, 2.08) {Bước 1: Xóa $u_1 \in \mathcal{D}_1$};
+\node[shard_hit] (s1_1) at (-4.9, 1.32) {$\mathcal{D}_1$: \textcolor{red!80!black}{$\boldsymbol{\times}_{u_1}$} $\bullet\bullet\bullet\bullet$};
+\node[model_re]  (m1_1) at (-4.9, 0.65) {$M'_1$ (Train)};
+\node[shard]     (s1_2) at (-4.9, -0.02) {$\mathcal{D}_2$: $\bullet\bullet\bullet\bullet\bullet$};
+\node[model_ok]  (m1_2) at (-4.9, -0.66) {$M_2$ (Giữ)};
+\node[shard]     (s1_3) at (-4.9, -1.32) {$\mathcal{D}_3$: $\bullet\bullet\bullet\bullet\bullet$};
+\node[model_ok]  (m1_3) at (-4.9, -1.96) {$M_3$ (Giữ)};
+\draw[arr, orange!85!black] (s1_1.south) -- (m1_1.north);
+\draw[arr, teal!75!black]   (s1_2.south) -- (m1_2.north);
+\draw[arr, teal!75!black]   (s1_3.south) -- (m1_3.north);
 \node[stepbox, fit=(t1)(s1_1)(m1_3)] (box1) {};
 
 % BƯỚC 2: XÓA u_2
-\node[font=\scriptsize\bfseries, text=blue!80!black] (t2) at (-0.4, 2.05) {Bước 2: Xóa $u_2 \in \mathcal{D}_2$};
-\node[shard]     (s2_1) at (-0.4, 1.45) {$\mathcal{D}_1$: $\times$ $\bullet\bullet\bullet\bullet$};
-\node[model_ok]  (m2_1) at (-0.4, 0.80) {$M'_1$ (Giữ)};
-\node[shard_hit] (s2_2) at (-0.4, 0.05) {$\mathcal{D}_2$: \textcolor{red!80!black}{$\boldsymbol{\times}_{u_2}$} $\bullet\bullet\bullet\bullet$};
-\node[model_re]  (m2_2) at (-0.4, -0.60) {$M'_2$ (Train)};
-\node[shard]     (s2_3) at (-0.4, -1.35) {$\mathcal{D}_3$: $\bullet\bullet\bullet\bullet\bullet$};
-\node[model_ok]  (m2_3) at (-0.4, -2.00) {$M_3$ (Giữ)};
-\draw[arr, teal!75!black]   (s2_1) -- (m2_1);
-\draw[arr, orange!85!black] (s2_2) -- (m2_2);
-\draw[arr, teal!75!black]   (s2_3) -- (m2_3);
+\node[font=\scriptsize\bfseries, text=blue!80!black] (t2) at (-0.8, 2.08) {Bước 2: Xóa $u_2 \in \mathcal{D}_2$};
+\node[shard]     (s2_1) at (-0.8, 1.32) {$\mathcal{D}_1$: $\times$ $\bullet\bullet\bullet\bullet$};
+\node[model_ok]  (m2_1) at (-0.8, 0.65) {$M'_1$ (Giữ)};
+\node[shard_hit] (s2_2) at (-0.8, -0.02) {$\mathcal{D}_2$: \textcolor{red!80!black}{$\boldsymbol{\times}_{u_2}$} $\bullet\bullet\bullet\bullet$};
+\node[model_re]  (m2_2) at (-0.8, -0.66) {$M'_2$ (Train)};
+\node[shard]     (s2_3) at (-0.8, -1.32) {$\mathcal{D}_3$: $\bullet\bullet\bullet\bullet\bullet$};
+\node[model_ok]  (m2_3) at (-0.8, -1.96) {$M_3$ (Giữ)};
+\draw[arr, teal!75!black]   (s2_1.south) -- (m2_1.north);
+\draw[arr, orange!85!black] (s2_2.south) -- (m2_2.north);
+\draw[arr, teal!75!black]   (s2_3.south) -- (m2_3.north);
 \node[stepbox, fit=(t2)(s2_1)(m2_3)] (box2) {};
 
 % DẤU BA CHẤM
-\node[font=\normalsize\bfseries, text=gray!70!black] (dots) at (1.75, 0.0) {$\cdots$};
+\node[font=\normalsize\bfseries, text=gray!70!black] (dots) at (1.75, 0.03) {$\cdots$};
 
-% BƯỚC i: XÓA u_i (ĐÃ SỬA KHOẢNG CÁCH ĐỂ MŨI TÊN CHỈ XUỐNG)
-\node[font=\scriptsize\bfseries, text=red!80!black] (ti) at (4.2, 1.72) {Bước $i$: Xóa $u_i \in \mathcal{D}_1$};
-\node[shard_hit, minimum width=3.0cm] (si_1) at (4.2, 1.15) {$\mathcal{D}_1$: $\underbrace{\times\cdots\times}_{J_{i-1}}$ \textcolor{red!80!black}{$\boldsymbol{\times}_{u_i}$} $\bullet\bullet$};
-\node[model_re, minimum width=3.0cm]  (mi_1) at (4.2, 0.35) {$M''_1$ (Train $\frac{N}{S}-1-J_{i-1}$)};
-\node[shard, minimum width=3.0cm]     (si_2) at (4.2, -0.25) {$\mathcal{D}_2$: $\times$ $\bullet\bullet\bullet\bullet$};
-\node[model_ok, minimum width=3.0cm]  (mi_2) at (4.2, -0.78) {$M'_2$ (Giữ nguyên)};
-\node[shard, minimum width=3.0cm]     (si_3) at (4.2, -1.35) {$\mathcal{D}_3$: $\times$ $\bullet\bullet\bullet\bullet$};
-\node[model_ok, minimum width=3.0cm]  (mi_3) at (4.2, -1.88) {$M'_3$ (Giữ nguyên)};
+% BƯỚC i: XÓA u_i
+\node[font=\scriptsize\bfseries, text=red!80!black] (ti) at (4.65, 2.08) {Bước $i$: Xóa $u_i \in \mathcal{D}_1$};
+\node[shard_hit, minimum width=3.3cm, inner ysep=2pt] (si_1) at (4.65, 1.46) {$\mathcal{D}_1$: $\underbrace{\times\cdots\times}_{J_{i-1}}$ \textcolor{red!80!black}{$\boldsymbol{\times}_{u_i}$} $\bullet\bullet$};
+\node[model_re, minimum width=3.3cm, inner ysep=2pt]  (mi_1) at (4.65, 0.65) {$M''_1$ (Train $\frac{N}{S}-1-J_{i-1}$)};
+\node[shard, minimum width=3.3cm]     (si_2) at (4.65, -0.02) {$\mathcal{D}_2$: $\times$ $\bullet\bullet\bullet\bullet$};
+\node[model_ok, minimum width=3.3cm]  (mi_2) at (4.65, -0.66) {$M'_2$ (Giữ nguyên)};
+\node[shard, minimum width=3.3cm]     (si_3) at (4.65, -1.32) {$\mathcal{D}_3$: $\times$ $\bullet\bullet\bullet\bullet$};
+\node[model_ok, minimum width=3.3cm]  (mi_3) at (4.65, -1.96) {$M'_3$ (Giữ nguyên)};
 \draw[arr, orange!85!black] (si_1.south) -- (mi_1.north);
 \draw[arr, teal!75!black]   (si_2.south) -- (mi_2.north);
 \draw[arr, teal!75!black]   (si_3.south) -- (mi_3.north);
@@ -875,10 +887,9 @@
 \draw[-{Stealth[scale=0.9]}, very thick, gray!70!black] (box2.east) -- (dots.west);
 \draw[-{Stealth[scale=0.9]}, very thick, gray!70!black] (dots.east) -- (boxi.west);
 
-\end{tikzpicture}
-\end{center}
+\end{tikzpicture}\par}
 
-\vspace{-0.15cm}
+\vspace{0.12cm}
 
 % --- PHẦN DƯỚI: ẢNH KẾT QUẢ THỰC NGHIỆM (TRÁI) & CẤU HÌNH MINH BẠCH (PHẢI) ---
 \begin{columns}[T, totalwidth=\textwidth]
@@ -982,8 +993,8 @@
 % --- PHẦN TRÊN: SƠ ĐỒ CƠ CHẾ GOM LÔ & HUẤN LUYỆN LẠI CÓ CHỌN LỌC ---
 \begin{center}
 \begin{tikzpicture}[
-    scale=0.62, transform shape,
-    batchbox/.style={rectangle, draw=red!80!black, fill=red!6, thick, rounded corners=3pt, minimum width=2.5cm, minimum height=2.2cm, align=center, font=\scriptsize},
+    scale=1.1, transform shape,
+    batchbox/.style={rectangle, draw=red!80!black, fill=red!6, thick, rounded corners=3pt, minimum width=2.7cm, minimum height=2.5cm, align=center, font=\scriptsize},
     shard_hit/.style={rectangle, draw=red!80!black, fill=red!10, thick, rounded corners=2pt, minimum width=3.1cm, minimum height=0.58cm, align=center, font=\scriptsize},
     shard_ok/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=2pt, minimum width=3.1cm, minimum height=0.58cm, align=center, font=\scriptsize},
     model_re/.style={rectangle, draw=orange!85!black, fill=orange!20, thick, rounded corners=2pt, minimum width=2.7cm, minimum height=0.58cm, align=center, font=\scriptsize\bfseries},
@@ -992,29 +1003,29 @@
 ]
 
 % CỘT 1: LÔ K YÊU CẦU XÓA
-\node[batchbox] (batch) at (-4.6, 0.0) {
+\node[batchbox] (batch) at (-4.75, 0.0) {
     \textbf{Lô $K$ yêu cầu xóa}\\[3pt]
     $\{u_1, u_2, \dots, u_K\}$\\[4pt]
-    \textcolor{gray!80!black}{\tiny Xóa đồng thời trước}\\
-    \textcolor{gray!80!black}{\tiny khi huấn luyện lại}
+    \textcolor{gray!80!black}{\scriptsize Xóa đồng thời trước}\\
+    \textcolor{gray!80!black}{\scriptsize khi huấn luyện lại}
 };
 
 % CỘT 2: CÁC SHARD SAU KHI LỌC DỮ LIỆU
-\node[shard_hit] (s1) at (0.0, 0.95)  {$\mathcal{D}_1$: mất $\mathfrak{u}_1 = 2$ mẫu ($\mathfrak{h}_1 = 1$)};
+\node[shard_hit] (s1) at (0.0, 1.05)  {$\mathcal{D}_1$: mất $\mathfrak{u}_1 = 2$ mẫu ($\mathfrak{h}_1 = 1$)};
 \node[shard_ok]  (s2) at (0.0, 0.0)   {$\mathcal{D}_2$: mất $\mathfrak{u}_2 = 0$ mẫu ($\mathfrak{h}_2 = 0$)};
-\node[shard_hit] (s3) at (0.0, -0.95) {$\mathcal{D}_S$: mất $\mathfrak{u}_S = 1$ mẫu ($\mathfrak{h}_S = 1$)};
-\node[font=\small\bfseries, text=gray!70!black] at (0.0, -0.45) {$\vdots$};
+\node[shard_hit] (s3) at (0.0, -1.05) {$\mathcal{D}_S$: mất $\mathfrak{u}_S = 1$ mẫu ($\mathfrak{h}_S = 1$)};
+\node[font=\small\bfseries, text=gray!70!black] at (0.0, -0.525) {$\vdots$};
 
 % CỘT 3: CÁC MÔ HÌNH THÀNH PHẦN
-\node[model_re] (m1) at (4.4, 0.95)  {$M'_1$ (Train $\frac{N}{S} - \mathfrak{u}_1$)};
+\node[model_re] (m1) at (4.4, 1.05)  {$M'_1$ (Train $\frac{N}{S} - \mathfrak{u}_1$)};
 \node[model_ok] (m2) at (4.4, 0.0)   {$M_2$ (Giữ nguyên, chi phí $0$)};
-\node[model_re] (m3) at (4.4, -0.95) {$M'_S$ (Train $\frac{N}{S} - \mathfrak{u}_S$)};
-\node[font=\small\bfseries, text=gray!70!black] at (4.4, -0.45) {$\vdots$};
+\node[model_re] (m3) at (4.4, -1.05) {$M'_S$ (Train $\frac{N}{S} - \mathfrak{u}_S$)};
+\node[font=\small\bfseries, text=gray!70!black] at (4.4, -0.525) {$\vdots$};
 
 % MŨI TÊN PHÂN PHỐI LÔ VÀO CÁC SHARD
-\draw[arr, red!80!black] (batch.east) -- (s1.west) node[midway, above, sloped, font=\tiny\bfseries] {2 điểm};
-\draw[arr, dashed, gray!60] (batch.east) -- (s2.west) node[midway, above, font=\tiny] {0 điểm};
-\draw[arr, red!80!black] (batch.east) -- (s3.west) node[midway, below, sloped, font=\tiny\bfseries] {1 điểm};
+\draw[arr, red!80!black] (batch.east) -- (s1.west) node[midway, above, sloped, font=\scriptsize\bfseries] {2 điểm};
+\draw[arr, dashed, gray!60] (batch.east) -- (s2.west) node[midway, above, font=\scriptsize] {0 điểm};
+\draw[arr, red!80!black] (batch.east) -- (s3.west) node[midway, below, sloped, font=\scriptsize\bfseries] {1 điểm};
 
 % MŨI TÊN HUẤN LUYỆN LẠI 1 LẦN DUY NHẤT
 \draw[arr, orange!85!black] (s1.east) -- (m1.west);
@@ -1125,7 +1136,7 @@
 % --- PHẦN TRÊN: SƠ ĐỒ CƠ CHẾ CHECKPOINTING & HUẤN LUYỆN LẠI TỪ r -> R ---
 \begin{center}
 \begin{tikzpicture}[
-    scale=0.56, transform shape,
+    scale=1.1, transform shape,
     slice_ok/.style={rectangle, draw=teal!75!black, fill=teal!10, rounded corners=2pt, minimum width=1.65cm, minimum height=0.52cm, align=center, font=\scriptsize},
     slice_del/.style={rectangle, draw=red!80!black, fill=red!10, thick, rounded corners=2pt, minimum width=1.85cm, minimum height=0.52cm, align=center, font=\scriptsize},
     slice_re/.style={rectangle, draw=orange!85!black, fill=orange!15, thick, rounded corners=2pt, minimum width=1.65cm, minimum height=0.52cm, align=center, font=\scriptsize},
@@ -1144,33 +1155,33 @@
 
 % HÀNG DƯỚI: CÁC CHECKPOINT THAM SỐ MÔ HÌNH
 \node[ckpt_ok] (c1)  at (-4.8, -0.55) {$\theta_1$};
-\node[font=\small\bfseries, text=gray!70!black] at (-3.35, -0.55) {$\cdots$};
+\node[font=\small\bfseries, text=gray!70!black] (cd1) at (-3.35, -0.55) {$\cdots$};
 \node[ckpt_ok] (cr1) at (-1.9, -0.55) {$\theta_{r-1}$};
 \node[ckpt_re] (cr)  at (0.45, -0.55) {$\theta'_r$};
-\node[font=\small\bfseries, text=gray!70!black] at (2.05, -0.55) {$\cdots$};
+\node[font=\small\bfseries, text=gray!70!black] (cd2) at (2.05, -0.55) {$\cdots$};
 \node[ckpt_re] (cR)  at (3.55, -0.55) {$\theta'_R$};
 
 % MŨI TÊN LUỒNG HUẤN LUYỆN
 \draw[arr, teal!75!black]   (s1.south) -- (c1.north);
 \draw[arr, teal!75!black]   (sr1.south) -- (cr1.north);
-\draw[arr, dashed, teal!75!black] (c1.east) -- (d1.west);
-\draw[arr, dashed, teal!75!black] (d1.east) -- (cr1.west);
+\draw[arr, dashed, teal!75!black] (c1.east) -- (cd1.west);
+\draw[arr, dashed, teal!75!black] (cd1.east) -- (cr1.west);
 
 % KHÔI PHỤC TỪ THETA_{r-1} VÀ TRAIN LẠI PHẦN ĐUÔI
 \draw[arr, orange!85!black] (sr.south) -- (cr.north);
 \draw[arr, orange!85!black] (sR.south) -- (cR.north);
-\draw[arr, orange!85!black, very thick] (cr1.east) -- (cr.west) node[midway, below, font=\tiny\bfseries, text=orange!85!black] {Khôi phục};
-\draw[arr, orange!85!black, very thick] (cr.east) -- (d2.west);
-\draw[arr, orange!85!black, very thick] (d2.east) -- (cR.west);
+\draw[arr, orange!85!black, very thick] (cr1.east) -- (cr.west) node[midway, below, font=\scriptsize\bfseries, text=orange!85!black] {Khôi phục};
+\draw[arr, orange!85!black, very thick] (cr.east) -- (cd2.west);
+\draw[arr, orange!85!black, very thick] (cd2.east) -- (cR.west);
 
 % NHÃN CHÚ THÍCH HAI VÙNG
-\node[font=\tiny\bfseries, text=teal!80!black] at (-3.35, 1.32) {Giữ nguyên checkpoint ($1 \to r-1$)};
-\node[font=\tiny\bfseries, text=orange!85!black] at (2.05, 1.32) {Huấn luyện lại từ bước $r \to R$ ($e_i = \frac{2e'}{R+1}$)};
+\node[font=\scriptsize\bfseries, text=teal!80!black] at (-3.35, 1.35) {Giữ nguyên checkpoint ($1 \to r-1$)};
+\node[font=\scriptsize\bfseries, text=orange!85!black] at (2.05, 1.35) {Huấn luyện lại từ bước $r \to R$ ($e_i = \frac{2e'}{R+1}$)};
 
 \end{tikzpicture}
 \end{center}
 
-\vspace{-0.2cm}
+\vspace{-0.15cm}
 
 % --- PHẦN DƯỚI: ẢNH TN3.png PHÓNG TO (TRÁI) & THIẾT LẬP THỰC NGHIỆM (PHẢI) ---
 \begin{columns}[T, totalwidth=\textwidth]
@@ -1267,6 +1278,7 @@
     \end{itemize}
 \end{exampleblock}
 \end{frame}
+% =====================================================================
 % SLIDE 3: MINH HỌA CƠ CHẾ & THỰC NGHIỆM SLICING (CHẾ ĐỘ THEO LÔ)
 % =====================================================================
 \begin{frame}{Slicing: Minh họa và Thực nghiệm chế độ xử lý theo lô}
@@ -1276,7 +1288,7 @@
 % --- PHẦN TRÊN: SƠ ĐỒ CƠ CHẾ TÌM r_min VÀ HUẤN LUYỆN LẠI TỪ r_min -> R ---
 \begin{center}
 \begin{tikzpicture}[
-    scale=0.55, transform shape,
+    scale=1.1, transform shape,
     slice_ok/.style={rectangle, draw=teal!75!black, fill=teal!10, rounded corners=2pt, minimum width=1.65cm, minimum height=0.52cm, align=center, font=\scriptsize},
     slice_min/.style={rectangle, draw=red!80!black, fill=red!12, very thick, rounded corners=2pt, minimum width=1.95cm, minimum height=0.52cm, align=center, font=\scriptsize\bfseries},
     slice_hit/.style={rectangle, draw=red!75!black, fill=orange!18, thick, rounded corners=2pt, minimum width=1.85cm, minimum height=0.52cm, align=center, font=\scriptsize},
@@ -1310,18 +1322,18 @@
 \draw[arr, orange!85!black] (sMid.south) -- (cMid.north);
 \draw[arr, orange!85!black] (sR.south) -- (cR.north);
 
-\draw[arr, orange!85!black, very thick] (cr1.east) -- (cr.west) node[midway, below, font=\tiny\bfseries, text=orange!85!black] {Khôi phục};
+\draw[arr, orange!85!black, very thick] (cr1.east) -- (cr.west) node[midway, below, font=\scriptsize\bfseries, text=orange!85!black] {Khôi phục};
 \draw[arr, orange!85!black, very thick] (cr.east) -- (cMid.west);
 \draw[arr, orange!85!black, very thick] (cMid.east) -- (cR.west);
 
 % NHÃN CHÚ THÍCH HAI VÙNG
-\node[font=\tiny\bfseries, text=teal!80!black] at (-3.85, 1.32) {Giữ nguyên ($1 \to r_{\min}-1$)};
-\node[font=\tiny\bfseries, text=orange!85!black] at (2.25, 1.32) {Huấn luyện lại toàn bộ phần đuôi từ $r_{\min} = \min_i r_i \to R$};
+\node[font=\scriptsize\bfseries, text=teal!80!black] at (-3.85, 1.35) {Giữ nguyên ($1 \to r_{\min}-1$)};
+\node[font=\scriptsize\bfseries, text=orange!85!black] at (2.25, 1.35) {Huấn luyện lại toàn bộ phần đuôi từ $r_{\min} = \min_i r_i \to R$};
 
 \end{tikzpicture}
 \end{center}
 
-\vspace{-0.2cm}
+\vspace{-0.15cm}
 
 % --- PHẦN DƯỚI: ẢNH TN4.png PHÓNG TO (TRÁI) & THIẾT LẬP THỰC NGHIỆM (PHẢI) ---
 \begin{columns}[T, totalwidth=\textwidth]
@@ -1425,10 +1437,9 @@
 % =====================================================================
 
 % ==================== SECTION 5: THỰC NGHIỆM VÀ ĐÁNH GIÁ ====================
-% TODO: Phần này hiện còn quá sơ sài. Thiếu cái thực nghiệm của nhóm mình.
 \section{Thực nghiệm và Đánh giá}
 
-\begin{frame}{Thực nghiệm và Đánh giá}
+\begin{frame}{Thực nghiệm và Đánh giá (của bài báo)}
     \begin{columns}[c]
         \begin{column}{0.52\textwidth}
             \scriptsize
@@ -1482,7 +1493,7 @@
         \end{column}
     \end{columns}
 \end{frame}
-\begin{frame}{Thực nghiệm và Đánh giá (Thực nghiệm của nhóm)}
+\begin{frame}{Thực nghiệm và Đánh giá (của nhóm)}
 \scriptsize
 \setbeamerfont{block title}{size=\footnotesize}
 
@@ -1530,7 +1541,7 @@
             \item Hoạt động tối ưu trong miền $K < 3S$ và tiệm cận an toàn về đường cơ sở khi số lượng yêu cầu xóa tăng cao.
         \end{itemize}
     \end{block}
-    \vspace{0.1cm}
+    %\vspace{0.025cm}
     \begin{exampleblock}{Ba hướng mở rộng trong tương lai}
         \begin{enumerate}
             \item \textbf{Data Replication:} Sao chép có chọn lọc các mẫu dữ liệu đại diện giữa các mảnh để cải thiện độ chính xác của các bộ học yếu.

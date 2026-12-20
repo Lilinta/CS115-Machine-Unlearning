@@ -1,31 +1,29 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  20 DEC 2026 14:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  20 DEC 2026 17:39
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**./main.tex
-(main.tex
+**"d:/UIT - Nam 2/CS115 - Toan cho KHMT/CS115 - Machine Unlearning/main.tex"
+(d:/UIT - Nam 2/CS115 - Toan cho KHMT/CS115 - Machine Unlearning/main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (D:\Applications\MiKTeX\tex/latex/beamer\beamer.cls
 Document Class: beamer 2026/08/20 v3.78 A class for typesetting presentations
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasemodes.sty
-(D:\Applications\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasemodes.sty (D:\Applications\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count275
 )
 \beamer@tempbox=\box53
 \beamer@tempcount=\count276
 \c@beamerpauses=\count277
-
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasedecode.sty
+ (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasedecode.sty
 \beamer@slideinframe=\count278
 \beamer@minimum=\count279
 \beamer@decode@box=\box54
 )
 \beamer@commentbox=\box55
 \beamer@modecount=\count280
-)
-(D:\Applications\MiKTeX\tex/generic/iftex\iftex.sty
+) (D:\Applications\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 )
 \headdp=\dimen148
@@ -71,19 +69,15 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \beamer@sectionadjust=\count298
 \beamer@toclastsection=\count299
 \beamer@tocsectionnumber=\count300
-
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseoptions.sty
-(D:\Applications\MiKTeX\tex/latex/graphics\keyval.sty
+ (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseoptions.sty (D:\Applications\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
 ))
 \beamer@paperwidth=\skip50
 \beamer@paperheight=\skip51
-
-(D:\Applications\MiKTeX\tex/latex/geometry\geometry.sty
+ (D:\Applications\MiKTeX\tex/latex/geometry\geometry.sty
 Package: geometry 2026/11/24 v6.3a Page Geometry
-
-(D:\Applications\MiKTeX\tex/generic/iftex\ifvtex.sty
+ (D:\Applications\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
 \Gm@cnth=\count301
@@ -98,32 +92,20 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 \Gm@layouthoffset=\dimen170
 \Gm@layoutvoffset=\dimen171
 \Gm@dimlist=\toks18
-
-(D:\Applications\MiKTeX\tex/latex/geometry\geometry.cfg))
-(D:\Applications\MiKTeX\tex/latex/pgf/math\pgfmath.sty
-(D:\Applications\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty
-(D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+ (D:\Applications\MiKTeX\tex/latex/geometry\geometry.cfg)) (D:\Applications\MiKTeX\tex/latex/pgf/math\pgfmath.sty (D:\Applications\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty (D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
 \pgfutil@everybye=\toks19
 \pgfutil@tempdima=\dimen172
 \pgfutil@tempdimb=\dimen173
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+) (D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
 \pgfutil@abb=\box62
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+) (D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (D:\Applications\MiKTeX\tex/generic/pgf\pgf.revision.tex)
 Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
-))
-(D:\Applications\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty
-(D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+)) (D:\Applications\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty (D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
 \pgfkeys@pathtoks=\toks20
 \pgfkeys@temptoks=\toks21
-
-(D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.t
-ex
+ (D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks22
-))) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex
+))) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex
 \pgf@x=\dimen174
 \pgf@xa=\dimen175
 \pgf@xb=\dimen176
@@ -136,55 +118,33 @@ ex
 \c@pgf@countb=\count305
 \c@pgf@countc=\count306
 \c@pgf@countd=\count307
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
 \pgfmath@dimen=\dimen182
 \pgfmath@count=\count308
 \pgfmath@box=\box63
 \pgfmath@toks=\toks23
 \pgfmath@stack@operand=\toks24
 \pgfmath@stack@operation=\toks25
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.cod
-e.tex)
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.t
-ex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex
-) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetic
-s.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
 \c@pgfmathroundto@lastzeros=\count309
-)))
-(D:\Applications\MiKTeX\tex/latex/base\size10.clo
+))) (D:\Applications\MiKTeX\tex/latex/base\size10.clo
 File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
-)
-(D:\Applications\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty
-(D:\Applications\MiKTeX\tex/latex/graphics\graphicx.sty
+) (D:\Applications\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty (D:\Applications\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
-
-(D:\Applications\MiKTeX\tex/latex/graphics\graphics.sty
+ (D:\Applications\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
-
-(D:\Applications\MiKTeX\tex/latex/graphics\trig.sty
+ (D:\Applications\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-)
-(D:\Applications\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+) (D:\Applications\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
-
-(D:\Applications\MiKTeX\tex/latex/graphics-def\pdftex.def
+ (D:\Applications\MiKTeX\tex/latex/graphics-def\pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen183
 \Gin@req@width=\dimen184
-)
-(D:\Applications\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty
-(D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+) (D:\Applications\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty (D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
 Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@x=\dimen185
 \pgf@y=\dimen186
@@ -206,35 +166,27 @@ Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
 \t@pgf@tokb=\toks27
 \t@pgf@tokc=\toks28
 \pgf@sys@id@count=\count314
-
-(D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
+ (D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
 Driver file for pgf: pgfsys-pdftex.def
-
-(D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
+ (D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
 File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
-
-(D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+ (D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
 File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
-)))
-(D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+))) (D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfsyssoftpath@smallbuffer@items=\count315
 \pgfsyssoftpath@bigbuffer@items=\count316
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))
-(D:\Applications\MiKTeX\tex/latex/xcolor\xcolor.sty
+)) (D:\Applications\MiKTeX\tex/latex/xcolor\xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
-
-(D:\Applications\MiKTeX\tex/latex/graphics-cfg\color.cfg
+ (D:\Applications\MiKTeX\tex/latex/graphics-cfg\color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
-
-(D:\Applications\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+ (D:\Applications\MiKTeX\tex/latex/graphics\mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -244,12 +196,9 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
 Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
-
-(D:\Applications\MiKTeX\tex/generic/pgf/math\pgfint.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+ (D:\Applications\MiKTeX\tex/generic/pgf/math\pgfint.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@picminx=\dimen195
 \pgf@picmaxx=\dimen196
@@ -265,9 +214,7 @@ File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@yy=\dimen262
 \pgf@zx=\dimen263
 \pgf@zy=\dimen264
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.te
-x
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@path@lastx=\dimen265
 \pgf@path@lasty=\dimen266
@@ -281,125 +228,93 @@ File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@hbox=\box65
 \pgf@layerbox@main=\box66
 \pgf@picture@serial@count=\count317
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgflinewidth=\dimen269
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.
-tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
 File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@pt@x=\dimen270
 \pgf@pt@y=\dimen271
 \pgf@pt@temp=\dimen272
 ) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
 File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
 File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.t
-ex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
 File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfarrowsep=\dimen273
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@max=\dimen274
 \pgf@sys@shading@range@num=\count318
 \pgf@shadingcount=\count319
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfexternal@startupbox=\box67
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
 File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
 File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
 File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
 File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)))
-(D:\Applications\MiKTeX\tex/latex/pgf/utilities\xxcolor.sty
+))) (D:\Applications\MiKTeX\tex/latex/pgf/utilities\xxcolor.sty
 Package: xxcolor 2003/10/24 ver 0.1
 \XC@nummixins=\count320
 \XC@countmixins=\count321
-)
-(D:\Applications\MiKTeX\tex/latex/base\atbegshi-ltx.sty
+) (D:\Applications\MiKTeX\tex/latex/base\atbegshi-ltx.sty
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
-)
-(D:\Applications\MiKTeX\tex/latex/hyperref\hyperref.sty
+) (D:\Applications\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
-
-(D:\Applications\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+ (D:\Applications\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-)
-(D:\Applications\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
+) (D:\Applications\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-)
-(D:\Applications\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+) (D:\Applications\MiKTeX\tex/generic/pdfescape\pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-
-(D:\Applications\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+ (D:\Applications\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-)
-(D:\Applications\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
-)
-
-(D:\Applications\MiKTeX\tex/generic/infwarerr\infwarerr.sty
+) (D:\Applications\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (D:\Applications\MiKTeX\tex/generic/infwarerr\infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-))
-(D:\Applications\MiKTeX\tex/latex/hycolor\hycolor.sty
+)) (D:\Applications\MiKTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-)
-(D:\Applications\MiKTeX\tex/latex/hyperref\nameref.sty
+) (D:\Applications\MiKTeX\tex/latex/hyperref\nameref.sty
 Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
-
-(D:\Applications\MiKTeX\tex/latex/refcount\refcount.sty
+ (D:\Applications\MiKTeX\tex/latex/refcount\refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-)
-(D:\Applications\MiKTeX\tex/generic/gettitlestring\gettitlestring.sty
+) (D:\Applications\MiKTeX\tex/generic/gettitlestring\gettitlestring.sty
 Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
-
-(D:\Applications\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+ (D:\Applications\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
 ))
 \c@section@level=\count322
-)
-(D:\Applications\MiKTeX\tex/generic/stringenc\stringenc.sty
-Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
-)
+) (D:\Applications\MiKTeX\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
 \@linkdim=\dimen275
 \Hy@linkcounter=\count323
 \Hy@pagecounter=\count324
-
-(D:\Applications\MiKTeX\tex/latex/hyperref\pd1enc.def
+ (D:\Applications\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-)
-(D:\Applications\MiKTeX\tex/generic/intcalc\intcalc.sty
+) (D:\Applications\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count325
-
-(D:\Applications\MiKTeX\tex/latex/hyperref\puenc.def
+ (D:\Applications\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
@@ -415,20 +330,16 @@ Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode OFF; no redefinition of LaTeX internals.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count326
-
-(D:\Applications\MiKTeX\tex/latex/url\url.sty
+ (D:\Applications\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen276
-
-(D:\Applications\MiKTeX\tex/generic/bitset\bitset.sty
+ (D:\Applications\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
-
-(D:\Applications\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
-)
+ (D:\Applications\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
 \Fld@menulength=\count327
 \Field@Width=\dimen277
@@ -451,23 +362,15 @@ Package hyperref Info: Driver (autodetected): hpdftex.
 File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
 \Fld@listcount=\count329
 \c@bookmark@seq@number=\count330
-
-(D:\Applications\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
+ (D:\Applications\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
-
-(D:\Applications\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
+ (D:\Applications\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
-84.
-))
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaserequires.sty
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasecompatibility.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasefont.sty
-(D:\Applications\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaserequires.sty (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasecompatibility.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasefont.sty (D:\Applications\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-
-(D:\Applications\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+ (D:\Applications\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \@emptytoks=\toks29
 \symAMSa=\mathgroup4
@@ -475,40 +378,27 @@ Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-))
-(D:\Applications\MiKTeX\tex/latex/sansmathaccent\sansmathaccent.sty
+)) (D:\Applications\MiKTeX\tex/latex/sansmathaccent\sansmathaccent.sty
 Package: sansmathaccent 2020/01/31
-
-(D:\Applications\MiKTeX\tex/latex/koma-script\scrlfile.sty
+ (D:\Applications\MiKTeX\tex/latex/koma-script\scrlfile.sty
 Package: scrlfile 2026/10/19 v3.49.3 KOMA-Script package (file load hooks)
-
-(D:\Applications\MiKTeX\tex/latex/koma-script\scrlfile-hook.sty
-Package: scrlfile-hook 2026/10/19 v3.49.3 KOMA-Script package (using LaTeX hook
-s)
-
-(D:\Applications\MiKTeX\tex/latex/koma-script\scrlogo.sty
+ (D:\Applications\MiKTeX\tex/latex/koma-script\scrlfile-hook.sty
+Package: scrlfile-hook 2026/10/19 v3.49.3 KOMA-Script package (using LaTeX hooks)
+ (D:\Applications\MiKTeX\tex/latex/koma-script\scrlogo.sty
 Package: scrlogo 2026/10/19 v3.49.3 KOMA-Script package (logo)
-)))))
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetranslator.sty
-(D:\Applications\MiKTeX\tex/latex/translator\translator.sty
+))))) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetranslator.sty (D:\Applications\MiKTeX\tex/latex/translator\translator.sty
 Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
-))
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasemisc.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetwoscreens.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseoverlay.sty
+)) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasemisc.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetwoscreens.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseoverlay.sty
 \beamer@argscount=\count331
 \beamer@lastskipcover=\skip52
 \beamer@trivlistdepth=\count332
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetitle.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasesection.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetitle.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasesection.sty
 \c@lecture=\count333
 \c@part=\count334
 \c@section=\count335
 \c@subsection=\count336
 \c@subsubsection=\count337
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseframe.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseframe.sty
 \beamer@framebox=\box68
 \beamer@frametitlebox=\box69
 \beamer@zoombox=\box70
@@ -523,31 +413,22 @@ Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
 \beamer@envbody=\toks30
 \framewidth=\dimen280
 \c@framenumber=\count341
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseverbatim.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseverbatim.sty
 \beamer@verbatimfileout=\write4
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseframesize.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseframesize.sty
 \beamer@splitbox=\box71
 \beamer@autobreakcount=\count342
 \beamer@autobreaklastheight=\dimen281
 \beamer@frametitletoks=\toks31
 \beamer@framesubtitletoks=\toks32
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseframecomponents.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseframecomponents.sty
 \beamer@colheight=\skip57
 \beamer@footins=\box72
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasecolor.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasenotes.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasecolor.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasenotes.sty
 \beamer@frameboxcopy=\box73
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetoc.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetemplates.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetoc.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetemplates.sty
 \beamer@sbttoks=\toks33
-
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseauxtemplates.sty
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseboxes.sty
+ (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseauxtemplates.sty (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaseboxes.sty
 \bmb@box=\box74
 \bmb@colorbox=\box75
 \bmb@boxwidth=\dimen282
@@ -559,9 +440,7 @@ Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
 \bmb@prevheight=\dimen288
 )
 \beamer@blockheadheight=\dimen289
-))
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbaselocalstructure.sty
-(D:\Applications\MiKTeX\tex/latex/tools\enumerate.sty
+)) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbaselocalstructure.sty (D:\Applications\MiKTeX\tex/latex/tools\enumerate.sty
 Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
 \@enLab=\toks34
 )
@@ -570,30 +449,23 @@ Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
 \c@table=\count344
 \abovecaptionskip=\skip59
 \belowcaptionskip=\skip60
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasenavigation.sty
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasenavigationsymbols.tex)
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasenavigation.sty (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasenavigationsymbols.tex)
 \beamer@section@min@dim=\dimen290
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetheorems.sty
-(D:\Applications\MiKTeX\tex/latex/amsmath\amsmath.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasetheorems.sty (D:\Applications\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip61
 
 For additional information on amsmath, use the `?' option.
 (D:\Applications\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
-
-(D:\Applications\MiKTeX\tex/latex/amsmath\amsgen.sty
+ (D:\Applications\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks35
 \ex@=\dimen291
-))
-(D:\Applications\MiKTeX\tex/latex/amsmath\amsbsy.sty
+)) (D:\Applications\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen292
-)
-(D:\Applications\MiKTeX\tex/latex/amsmath\amsopn.sty
+) (D:\Applications\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count345
@@ -643,8 +515,7 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \mathdisplay@stack=\toks39
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
-)
-(D:\Applications\MiKTeX\tex/latex/amscls\amsthm.sty
+) (D:\Applications\MiKTeX\tex/latex/amscls\amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
 \thm@style=\toks40
 \thm@bodyfont=\toks41
@@ -657,36 +528,20 @@ Package: amsthm 2020/05/29 v2.20.6
 \dth@everypar=\toks45
 )
 \c@theorem=\count357
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerbasethemes.sty))
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerthemedefault.sty
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerfontthemedefault.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamercolorthemedefault.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerinnerthemedefault.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerbasethemes.sty)) (D:\Applications\MiKTeX\tex/latex/beamer\beamerthemedefault.sty (D:\Applications\MiKTeX\tex/latex/beamer\beamerfontthemedefault.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamercolorthemedefault.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamerinnerthemedefault.sty
 \beamer@dima=\dimen300
 \beamer@dimb=\dimen301
-)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerouterthemedefault.sty)))
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerthemeMadrid.sty
-(D:\Applications\MiKTeX\tex/latex/beamer\beamercolorthemewhale.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamercolorthemeorchid.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerinnerthemerounded.sty)
-(D:\Applications\MiKTeX\tex/latex/beamer\beamerouterthemeinfolines.sty))
-(D:\Applications\MiKTeX\tex/latex/beamer\beamercolorthemestructure.sty)
-(D:\Applications\MiKTeX\tex/latex/base\inputenc.sty
+) (D:\Applications\MiKTeX\tex/latex/beamer\beamerouterthemedefault.sty))) (D:\Applications\MiKTeX\tex/latex/beamer\beamerthemeMadrid.sty (D:\Applications\MiKTeX\tex/latex/beamer\beamercolorthemewhale.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamercolorthemeorchid.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamerinnerthemerounded.sty) (D:\Applications\MiKTeX\tex/latex/beamer\beamerouterthemeinfolines.sty)) (D:\Applications\MiKTeX\tex/latex/beamer\beamercolorthemestructure.sty) (D:\Applications\MiKTeX\tex/latex/base\inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks46
 \inpenc@posthook=\toks47
-)
-(D:\Applications\MiKTeX\tex/latex/base\fontenc.sty
+) (D:\Applications\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-
-(D:\Applications\MiKTeX\tex/latex/vntex\t5enc.def
+ (D:\Applications\MiKTeX\tex/latex/vntex\t5enc.def
 File: t5enc.def 2006/11/21 v1.4 Vietnamese T5 encoding
 Now handling font encoding T5 ...
 ... processing UTF-8 mapping file for font encoding T5
-
-(D:\Applications\MiKTeX\tex/latex/vntex\t5enc.dfu
+ (D:\Applications\MiKTeX\tex/latex/vntex\t5enc.dfu
 File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
    defining Unicode char U+00AB (decimal 171)
    defining Unicode char U+00BB (decimal 187)
@@ -840,34 +695,22 @@ File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
    defining Unicode char U+203A (decimal 8250)
    defining Unicode char U+2423 (decimal 9251)
 ))
-LaTeX Font Info:    Trying to load font information for T5+cmss on input line 1
-16.
-
-(D:\Applications\MiKTeX\tex/latex/vntex\t5cmss.fd
+LaTeX Font Info:    Trying to load font information for T5+cmss on input line 116.
+ (D:\Applications\MiKTeX\tex/latex/vntex\t5cmss.fd
 File: t5cmss.fd 1999/05/25 v2.5h Standard LaTeX font definitions
-))
-(D:\Applications\MiKTeX\tex/generic/babel\babel.sty
-Package: babel 2025/12/11 v25.17 The multilingual framework for LuaLaTeX, pdfLa
-TeX and XeLaTeX
+)) (D:\Applications\MiKTeX\tex/generic/babel\babel.sty
+Package: babel 2025/12/11 v25.17 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
 \babel@savecnt=\count358
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
-ne 2068.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
-ne 2070.
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
-e 2072.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
-e 2073.
-LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
-on input line 2074.
-LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
-on input line 2076.
-LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
-on input line 2101.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2068.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2070.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2072.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2073.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2074.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2076.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2101.
 \U@D=\dimen302
 \l@unhyphenated=\language79
-
-(D:\Applications\MiKTeX\tex/generic/babel\txtbabel.def)
+ (D:\Applications\MiKTeX\tex/generic/babel\txtbabel.def)
 \bbl@readstream=\read3
 LaTeX Info: Redefining \textlatin on input line 3963.
 \bbl@dirlevel=\count359
@@ -879,14 +722,11 @@ Package babel Info: Configuration files are deprecated, as
 * Local config file bblopts.cfg used
 *
 (D:\Applications\MiKTeX\tex/latex/arabi\bblopts.cfg
-File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
- babel
-)
-(D:\Applications\MiKTeX\tex/generic/babel/locale/vi\babel-vietnamese.tex)
+File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of babel
+) (D:\Applications\MiKTeX\tex/generic/babel/locale/vi\babel-vietnamese.tex)
 Package babel Info: Importing font and identification data for vietnamese
 (babel)             from babel-vi.ini. Reported on input line 4320.
-
-(D:\Applications\MiKTeX\tex/latex/babel-vietnamese\vietnamese.ldf
+ (D:\Applications\MiKTeX\tex/latex/babel-vietnamese\vietnamese.ldf
 Language: vietnamese 
 
 
@@ -900,143 +740,77 @@ Package babel Info: Hyphen rules for 'vietnamese' set to \l@english
 (babel)             (\language0). Reported on input line 37.
 Package babel Info: Hyphen rules for 'vietnam' set to \l@english
 (babel)             (\language0). Reported on input line 38.
-Loading definitions for the Vietnamese font encoding
-(D:\Applications\MiKTeX\tex/latex/vntex\t5enc.def
+Loading definitions for the Vietnamese font encoding (D:\Applications\MiKTeX\tex/latex/vntex\t5enc.def
 File: t5enc.def 2006/11/21 v1.4 Vietnamese T5 encoding
 LaTeX Font Info:    Redeclaring font encoding T5 on input line 75.
-LaTeX Encoding Info:    Redeclaring text command \` (encoding T5) on input line
- 79.
-LaTeX Encoding Info:    Redeclaring text command \' (encoding T5) on input line
- 80.
-LaTeX Encoding Info:    Redeclaring text command \^ (encoding T5) on input line
- 81.
-LaTeX Encoding Info:    Redeclaring text command \~ (encoding T5) on input line
- 82.
-LaTeX Encoding Info:    Redeclaring text command \" (encoding T5) on input line
- 83.
-LaTeX Encoding Info:    Redeclaring text command \r (encoding T5) on input line
- 84.
-LaTeX Encoding Info:    Redeclaring text command \v (encoding T5) on input line
- 85.
-LaTeX Encoding Info:    Redeclaring text command \u (encoding T5) on input line
- 86.
-LaTeX Encoding Info:    Redeclaring text command \= (encoding T5) on input line
- 87.
-LaTeX Encoding Info:    Redeclaring text command \. (encoding T5) on input line
- 88.
-LaTeX Encoding Info:    Redeclaring text command \b (encoding T5) on input line
- 90.
-LaTeX Encoding Info:    Redeclaring text command \c (encoding T5) on input line
- 94.
-LaTeX Encoding Info:    Redeclaring text command \d (encoding T5) on input line
- 98.
-LaTeX Encoding Info:    Redeclaring text command \h (encoding T5) on input line
- 103.
-LaTeX Encoding Info:    Redeclaring text symbol \quotesinglbase (encoding T5) o
-n input line 105.
-LaTeX Encoding Info:    Redeclaring text symbol \guilsinglleft (encoding T5) on
- input line 106.
-LaTeX Encoding Info:    Redeclaring text symbol \guilsinglright (encoding T5) o
-n input line 107.
-LaTeX Encoding Info:    Redeclaring text symbol \textquotedblleft (encoding T5)
- on input line 108.
-LaTeX Encoding Info:    Redeclaring text symbol \textquotedblright (encoding T5
-) on input line 109.
-LaTeX Encoding Info:    Redeclaring text symbol \quotedblbase (encoding T5) on 
-input line 110.
-LaTeX Encoding Info:    Redeclaring text symbol \guillemotleft (encoding T5) on
- input line 111.
-LaTeX Encoding Info:    Redeclaring text symbol \guillemotright (encoding T5) o
-n input line 112.
-LaTeX Encoding Info:    Redeclaring text symbol \textendash (encoding T5) on in
-put line 113.
-LaTeX Encoding Info:    Redeclaring text symbol \textemdash (encoding T5) on in
-put line 114.
-LaTeX Encoding Info:    Redeclaring text symbol \textcompwordmark (encoding T5)
- on input line 115.
-LaTeX Encoding Info:    Redeclaring text command \textperthousand (encoding T5)
- on input line 117.
-LaTeX Encoding Info:    Redeclaring text command \textpertenthousand (encoding 
-T5) on input line 118.
-LaTeX Encoding Info:    Redeclaring text symbol \i (encoding T5) on input line 
-119.
-LaTeX Encoding Info:    Redeclaring text symbol \textvisiblespace (encoding T5)
- on input line 121.
-LaTeX Encoding Info:    Redeclaring text symbol \textquotedbl (encoding T5) on 
-input line 122.
-LaTeX Encoding Info:    Redeclaring text symbol \textdollar (encoding T5) on in
-put line 123.
-LaTeX Encoding Info:    Redeclaring text symbol \textquoteright (encoding T5) o
-n input line 124.
-LaTeX Encoding Info:    Redeclaring text symbol \textless (encoding T5) on inpu
-t line 125.
-LaTeX Encoding Info:    Redeclaring text symbol \textgreater (encoding T5) on i
-nput line 126.
-LaTeX Encoding Info:    Redeclaring text symbol \textbackslash (encoding T5) on
- input line 127.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciicircum (encoding T5) 
-on input line 128.
-LaTeX Encoding Info:    Redeclaring text symbol \textunderscore (encoding T5) o
-n input line 129.
-LaTeX Encoding Info:    Redeclaring text symbol \textquoteleft (encoding T5) on
- input line 130.
-LaTeX Encoding Info:    Redeclaring text symbol \textbraceleft (encoding T5) on
- input line 131.
-LaTeX Encoding Info:    Redeclaring text symbol \textbar (encoding T5) on input
- line 132.
-LaTeX Encoding Info:    Redeclaring text symbol \textbraceright (encoding T5) o
-n input line 133.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciitilde (encoding T5) o
-n input line 134.
-LaTeX Encoding Info:    Redeclaring text command \horn (encoding T5) on input l
-ine 137.
-LaTeX Encoding Info:    Redeclaring text symbol \DJ (encoding T5) on input line
- 306.
-LaTeX Encoding Info:    Redeclaring text symbol \dj (encoding T5) on input line
- 307.
-LaTeX Encoding Info:    Redeclaring text symbol \Acircumflex (encoding T5) on i
-nput line 312.
-LaTeX Encoding Info:    Redeclaring text symbol \Abreve (encoding T5) on input 
-line 319.
-LaTeX Encoding Info:    Redeclaring text symbol \Ecircumflex (encoding T5) on i
-nput line 326.
-LaTeX Encoding Info:    Redeclaring text symbol \Ocircumflex (encoding T5) on i
-nput line 333.
-LaTeX Encoding Info:    Redeclaring text symbol \Ohorn (encoding T5) on input l
-ine 340.
-LaTeX Encoding Info:    Redeclaring text symbol \Uhorn (encoding T5) on input l
-ine 347.
-LaTeX Encoding Info:    Redeclaring text symbol \acircumflex (encoding T5) on i
-nput line 354.
-LaTeX Encoding Info:    Redeclaring text symbol \abreve (encoding T5) on input 
-line 361.
-LaTeX Encoding Info:    Redeclaring text symbol \ecircumflex (encoding T5) on i
-nput line 368.
-LaTeX Encoding Info:    Redeclaring text symbol \ocircumflex (encoding T5) on i
-nput line 375.
-LaTeX Encoding Info:    Redeclaring text symbol \ohorn (encoding T5) on input l
-ine 382.
-LaTeX Encoding Info:    Redeclaring text symbol \uhorn (encoding T5) on input l
-ine 389.
-LaTeX Encoding Info:    Redeclaring text symbol \ACIRCUMFLEX (encoding T5) on i
-nput line 397.
-LaTeX Encoding Info:    Redeclaring text symbol \ABREVE (encoding T5) on input 
-line 404.
-LaTeX Encoding Info:    Redeclaring text symbol \ECIRCUMFLEX (encoding T5) on i
-nput line 411.
-LaTeX Encoding Info:    Redeclaring text symbol \OCIRCUMFLEX (encoding T5) on i
-nput line 418.
-LaTeX Encoding Info:    Redeclaring text symbol \OHORN (encoding T5) on input l
-ine 425.
-LaTeX Encoding Info:    Redeclaring text symbol \UHORN (encoding T5) on input l
-ine 432.
+LaTeX Encoding Info:    Redeclaring text command \` (encoding T5) on input line 79.
+LaTeX Encoding Info:    Redeclaring text command \' (encoding T5) on input line 80.
+LaTeX Encoding Info:    Redeclaring text command \^ (encoding T5) on input line 81.
+LaTeX Encoding Info:    Redeclaring text command \~ (encoding T5) on input line 82.
+LaTeX Encoding Info:    Redeclaring text command \" (encoding T5) on input line 83.
+LaTeX Encoding Info:    Redeclaring text command \r (encoding T5) on input line 84.
+LaTeX Encoding Info:    Redeclaring text command \v (encoding T5) on input line 85.
+LaTeX Encoding Info:    Redeclaring text command \u (encoding T5) on input line 86.
+LaTeX Encoding Info:    Redeclaring text command \= (encoding T5) on input line 87.
+LaTeX Encoding Info:    Redeclaring text command \. (encoding T5) on input line 88.
+LaTeX Encoding Info:    Redeclaring text command \b (encoding T5) on input line 90.
+LaTeX Encoding Info:    Redeclaring text command \c (encoding T5) on input line 94.
+LaTeX Encoding Info:    Redeclaring text command \d (encoding T5) on input line 98.
+LaTeX Encoding Info:    Redeclaring text command \h (encoding T5) on input line 103.
+LaTeX Encoding Info:    Redeclaring text symbol \quotesinglbase (encoding T5) on input line 105.
+LaTeX Encoding Info:    Redeclaring text symbol \guilsinglleft (encoding T5) on input line 106.
+LaTeX Encoding Info:    Redeclaring text symbol \guilsinglright (encoding T5) on input line 107.
+LaTeX Encoding Info:    Redeclaring text symbol \textquotedblleft (encoding T5) on input line 108.
+LaTeX Encoding Info:    Redeclaring text symbol \textquotedblright (encoding T5) on input line 109.
+LaTeX Encoding Info:    Redeclaring text symbol \quotedblbase (encoding T5) on input line 110.
+LaTeX Encoding Info:    Redeclaring text symbol \guillemotleft (encoding T5) on input line 111.
+LaTeX Encoding Info:    Redeclaring text symbol \guillemotright (encoding T5) on input line 112.
+LaTeX Encoding Info:    Redeclaring text symbol \textendash (encoding T5) on input line 113.
+LaTeX Encoding Info:    Redeclaring text symbol \textemdash (encoding T5) on input line 114.
+LaTeX Encoding Info:    Redeclaring text symbol \textcompwordmark (encoding T5) on input line 115.
+LaTeX Encoding Info:    Redeclaring text command \textperthousand (encoding T5) on input line 117.
+LaTeX Encoding Info:    Redeclaring text command \textpertenthousand (encoding T5) on input line 118.
+LaTeX Encoding Info:    Redeclaring text symbol \i (encoding T5) on input line 119.
+LaTeX Encoding Info:    Redeclaring text symbol \textvisiblespace (encoding T5) on input line 121.
+LaTeX Encoding Info:    Redeclaring text symbol \textquotedbl (encoding T5) on input line 122.
+LaTeX Encoding Info:    Redeclaring text symbol \textdollar (encoding T5) on input line 123.
+LaTeX Encoding Info:    Redeclaring text symbol \textquoteright (encoding T5) on input line 124.
+LaTeX Encoding Info:    Redeclaring text symbol \textless (encoding T5) on input line 125.
+LaTeX Encoding Info:    Redeclaring text symbol \textgreater (encoding T5) on input line 126.
+LaTeX Encoding Info:    Redeclaring text symbol \textbackslash (encoding T5) on input line 127.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciicircum (encoding T5) on input line 128.
+LaTeX Encoding Info:    Redeclaring text symbol \textunderscore (encoding T5) on input line 129.
+LaTeX Encoding Info:    Redeclaring text symbol \textquoteleft (encoding T5) on input line 130.
+LaTeX Encoding Info:    Redeclaring text symbol \textbraceleft (encoding T5) on input line 131.
+LaTeX Encoding Info:    Redeclaring text symbol \textbar (encoding T5) on input line 132.
+LaTeX Encoding Info:    Redeclaring text symbol \textbraceright (encoding T5) on input line 133.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciitilde (encoding T5) on input line 134.
+LaTeX Encoding Info:    Redeclaring text command \horn (encoding T5) on input line 137.
+LaTeX Encoding Info:    Redeclaring text symbol \DJ (encoding T5) on input line 306.
+LaTeX Encoding Info:    Redeclaring text symbol \dj (encoding T5) on input line 307.
+LaTeX Encoding Info:    Redeclaring text symbol \Acircumflex (encoding T5) on input line 312.
+LaTeX Encoding Info:    Redeclaring text symbol \Abreve (encoding T5) on input line 319.
+LaTeX Encoding Info:    Redeclaring text symbol \Ecircumflex (encoding T5) on input line 326.
+LaTeX Encoding Info:    Redeclaring text symbol \Ocircumflex (encoding T5) on input line 333.
+LaTeX Encoding Info:    Redeclaring text symbol \Ohorn (encoding T5) on input line 340.
+LaTeX Encoding Info:    Redeclaring text symbol \Uhorn (encoding T5) on input line 347.
+LaTeX Encoding Info:    Redeclaring text symbol \acircumflex (encoding T5) on input line 354.
+LaTeX Encoding Info:    Redeclaring text symbol \abreve (encoding T5) on input line 361.
+LaTeX Encoding Info:    Redeclaring text symbol \ecircumflex (encoding T5) on input line 368.
+LaTeX Encoding Info:    Redeclaring text symbol \ocircumflex (encoding T5) on input line 375.
+LaTeX Encoding Info:    Redeclaring text symbol \ohorn (encoding T5) on input line 382.
+LaTeX Encoding Info:    Redeclaring text symbol \uhorn (encoding T5) on input line 389.
+LaTeX Encoding Info:    Redeclaring text symbol \ACIRCUMFLEX (encoding T5) on input line 397.
+LaTeX Encoding Info:    Redeclaring text symbol \ABREVE (encoding T5) on input line 404.
+LaTeX Encoding Info:    Redeclaring text symbol \ECIRCUMFLEX (encoding T5) on input line 411.
+LaTeX Encoding Info:    Redeclaring text symbol \OCIRCUMFLEX (encoding T5) on input line 418.
+LaTeX Encoding Info:    Redeclaring text symbol \OHORN (encoding T5) on input line 425.
+LaTeX Encoding Info:    Redeclaring text symbol \UHORN (encoding T5) on input line 432.
 )
 Package babel Info: Making " an active character on input line 147.
-))
-(D:\Applications\MiKTeX\tex/latex/mathtools\mathtools.sty
+)) (D:\Applications\MiKTeX\tex/latex/mathtools\mathtools.sty
 Package: mathtools 2026/11/12 v1.32 mathematical typesetting tools
-
-(D:\Applications\MiKTeX\tex/latex/tools\calc.sty
+ (D:\Applications\MiKTeX\tex/latex/tools\calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Acount=\count360
 \calc@Bcount=\count361
@@ -1048,8 +822,7 @@ LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count362
 \calc@Cskip=\skip69
-)
-(D:\Applications\MiKTeX\tex/latex/mathtools\mhsetup.sty
+) (D:\Applications\MiKTeX\tex/latex/mathtools\mhsetup.sty
 Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 )
 \g_MT_multlinerow_int=\count363
@@ -1063,8 +836,7 @@ Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 \l_MT_below_shortintertext_sep=\dimen311
 \xmathstrut@box=\box78
 \xmathstrut@dim=\dimen312
-)
-(D:\Applications\MiKTeX\tex/latex/booktabs\booktabs.sty
+) (D:\Applications\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen313
 \lightrulewidth=\dimen314
@@ -1083,8 +855,7 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count366
 \@lastruleclass=\count367
 \@thisrulewidth=\dimen325
-)
-(D:\Applications\MiKTeX\tex/latex/tools\array.sty
+) (D:\Applications\MiKTeX\tex/latex/tools\array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \col@sep=\dimen326
 \ar@mcellbox=\box79
@@ -1093,29 +864,23 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \extratabsurround=\skip71
 \backup@length=\skip72
 \ar@cellbox=\box80
-)
-(D:\Applications\MiKTeX\tex/latex/algorithms\algorithm.sty
-Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
-nment
-
-(D:\Applications\MiKTeX\tex/latex/float\float.sty
+) (D:\Applications\MiKTeX\tex/latex/algorithms\algorithm.sty
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating environment
+ (D:\Applications\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count368
 \float@exts=\toks49
 \float@box=\box81
 \@float@everytoks=\toks50
 \@floatcapt=\box82
-)
-(D:\Applications\MiKTeX\tex/latex/base\ifthen.sty
+) (D:\Applications\MiKTeX\tex/latex/base\ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
 \@float@every@algorithm=\toks51
 \c@algorithm=\count369
-)
-(D:\Applications\MiKTeX\tex/latex/algorithmicx\algpseudocode.sty
+) (D:\Applications\MiKTeX\tex/latex/algorithmicx\algpseudocode.sty
 Package: algpseudocode 
-
-(D:\Applications\MiKTeX\tex/latex/algorithmicx\algorithmicx.sty
+ (D:\Applications\MiKTeX\tex/latex/algorithmicx\algorithmicx.sty
 Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
 
 Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
@@ -1131,38 +896,28 @@ Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
 \ALG@tmplength=\skip75
 )
 Document Style - pseudocode environments for use with the `algorithmicx' style
-) (D:\Applications\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty
-(D:\Applications\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+) (D:\Applications\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty (D:\Applications\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
 Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
-
-(D:\Applications\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+ (D:\Applications\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfnodeparttextbox=\box83
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
 File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(D:\Applications\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+) (D:\Applications\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@nodesepstart=\dimen328
 \pgf@nodesepend=\dimen329
-)
-(D:\Applications\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+) (D:\Applications\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
 Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
-))
-(D:\Applications\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
-(D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
+)) (D:\Applications\MiKTeX\tex/latex/pgf/utilities\pgffor.sty (D:\Applications\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
 Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
 \pgffor@iter=\dimen330
 \pgffor@skip=\dimen331
 \pgffor@stack=\toks52
 \pgffor@toks=\toks53
-))
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+)) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
 Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
-
-(D:\Applications\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.t
-ex
+ (D:\Applications\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@plot@mark@count=\count377
 \pgfplotmarksize=\dimen332
@@ -1190,77 +945,30 @@ File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@matrix@numberofcolumns=\count384
 )
 \tikz@expandcount=\count385
-
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-ytopaths.code.tex
+ (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (D:\Applications\MiKTeX\tex/latex/pgfplots\pgfplots.sty
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.revision.tex)
+))) (D:\Applications\MiKTeX\tex/latex/pgfplots\pgfplots.sty (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.revision.tex)
 Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
-
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotscore.code.tex
+ (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.code.tex (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotscore.code.tex
 \t@pgfplots@toka=\toks54
 \t@pgfplots@tokb=\toks55
 \t@pgfplots@tokc=\toks56
 \pgfplots@tmpa=\dimen341
 \c@pgfplots@coordindex=\count386
 \c@pgfplots@scanlineindex=\count387
-
-(D:\Applications\MiKTeX\tex/generic/pgfplots/sys\pgfplotssysgeneric.code.tex))
-(D:\Applications\MiKTeX\tex/generic/pgfplots/libs\pgfplotslibrary.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_
-loader.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex)
+ (D:\Applications\MiKTeX\tex/generic/pgfplots/sys\pgfplotssysgeneric.code.tex)) (D:\Applications\MiKTeX\tex/generic/pgfplots/libs\pgfplotslibrary.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_loader.code.tex (D:\Applications\MiKTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex)
 Package pgfplots: loading complementary utilities for your pgf version...
 \t@pgf@toka=\toks57
 \t@pgf@tokb=\toks58
 \t@pgf@tokc=\toks59
-
-(D:\Applications\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_
-pgfutil-common-lists.tex))
-(D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructur
-e.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructur
-eext.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsarray.code.t
-ex
+(D:\Applications\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex)) (D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.code.tex (D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructure.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructureext.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsarray.code.tex
 \c@pgfplotsarray@tmp=\count388
-)
-(D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsmatrix.code.
-tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots/numtable\pgfplotstableshared.code.
-tex
+) (D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsmatrix.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots/numtable\pgfplotstableshared.code.tex
 \c@pgfplotstable@counta=\count389
 \t@pgfplotstable@a=\toks60
-)
-(D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsdeque.code.t
-ex) (D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.data.code.tex)
-) (D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.verb.code.tex)
-
-(D:\Applications\MiKTeX\tex/generic/pgfplots/libs\pgflibrarypgfplots.surfshadin
-g.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsdeque.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.code.tex (D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.data.code.tex)) (D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.verb.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots/libs\pgflibrarypgfplots.surfshading.code.tex
 \c@pgfplotslibrarysurf@no=\count390
-
-(D:\Applications\MiKTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading
-.pgfsys-pdftex.def)))
-(D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotscolormap.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotscolor.code.tex))
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsstackedplots.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsplothandlers.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplothandler.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplotimage.code.tex)))
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.scaling.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotscoordprocessing.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.errorbars.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.markers.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsticks.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.paths.code.tex)
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-ydecorations.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
+ (D:\Applications\MiKTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.pgfsys-pdftex.def))) (D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotscolormap.code.tex (D:\Applications\MiKTeX\tex/generic/pgfplots/util\pgfplotscolor.code.tex)) (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsstackedplots.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsplothandlers.code.tex (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplothandler.code.tex (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplotimage.code.tex))) (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.scaling.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotscoordprocessing.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.errorbars.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.markers.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplotsticks.code.tex) (D:\Applications\MiKTeX\tex/generic/pgfplots\pgfplots.paths.code.tex) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.code.tex (D:\Applications\MiKTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
 \pgfdecoratedcompleteddistance=\dimen342
 \pgfdecoratedremainingdistance=\dimen343
 \pgfdecoratedinputsegmentcompleteddistance=\dimen344
@@ -1271,17 +979,7 @@ ydecorations.code.tex
 \pgfdecorationsegmentlength=\dimen348
 )
 \tikz@lib@dec@box=\box88
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-ydecorations.pathmorphing.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorat
-ions.pathmorphing.code.tex))
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-ydecorations.pathreplacing.code.tex
-(D:\Applications\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorat
-ions.pathreplacing.code.tex))
-(D:\Applications\MiKTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.contourlu
-a.code.tex)
+) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex (D:\Applications\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathmorphing.code.tex)) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex (D:\Applications\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathreplacing.code.tex)) (D:\Applications\MiKTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.contourlua.code.tex)
 \pgfplots@numplots=\count392
 \pgfplots@xmin@reg=\dimen349
 \pgfplots@xmax@reg=\dimen350
@@ -1289,46 +987,29 @@ a.code.tex)
 \pgfplots@ymax@reg=\dimen352
 \pgfplots@zmin@reg=\dimen353
 \pgfplots@zmax@reg=\dimen354
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-yplotmarks.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryplotmarks.code.tex
 File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-
-(D:\Applications\MiKTeX\tex/generic/pgf/libraries\pgflibraryplotmarks.code.tex
+ (D:\Applications\MiKTeX\tex/generic/pgf/libraries\pgflibraryplotmarks.code.tex
 File: pgflibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)))
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-ypositioning.code.tex
+))) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-yshapes.geometric.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
 File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-
-(D:\Applications\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geome
-tric.code.tex
+ (D:\Applications\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.tex
 File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))
-(D:\Applications\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.te
-x
+)) (D:\Applications\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfarrowinset=\dimen355
 \pgfarrowlength=\dimen356
 \pgfarrowwidth=\dimen357
 \pgfarrowlinewidth=\dimen358
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-yfit.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryfit.code.tex
 File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-ybackgrounds.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarybackgrounds.code.tex
 File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@layerbox@background=\box89
 \pgf@layerboxsaved@background=\box90
-)
-(D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrar
-ycalc.code.tex
+) (D:\Applications\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
 
@@ -1378,10 +1059,8 @@ LaTeX Font Info:    ... okay on input line 57.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 57.
 LaTeX Font Info:    ... okay on input line 57.
 LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 57.
-LaTeX Font Info:    Trying to load font information for T5+cmr on input line 57
-.
-
-(D:\Applications\MiKTeX\tex/latex/vntex\t5cmr.fd
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 57.
+ (D:\Applications\MiKTeX\tex/latex/vntex\t5cmr.fd
 File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 )
 LaTeX Font Info:    ... okay on input line 57.
@@ -1435,15 +1114,12 @@ LaTeX Font Info:    ... okay on input line 57.
 \everyMPtoPDFconversion=\toks62
 ) (D:\Applications\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-
-(D:\Applications\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (D:\Applications\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package hyperref Info: Link coloring OFF on input line 57.
- (main.out)
-(main.out)
+ (main.out) (main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
@@ -1491,46 +1167,29 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  T5/cmtt/m/n --> T5/cmtt/b/n on input line 57.
 LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 57.
 LaTeX Font Info:    Encoding `T5' has changed to `OT1' for symbol font
-(Font)              `pureletters' in the math version `normal' on input line 57
-.
+(Font)              `pureletters' in the math version `normal' on input line 57.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
-(Font)                  T5/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 57
-.
+(Font)                  T5/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 57.
 LaTeX Font Info:    Encoding `T5' has changed to `OT1' for symbol font
 (Font)              `pureletters' in the math version `bold' on input line 57.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T5/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 57
-.
+(Font)                  T5/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 57.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on inp
-ut line 57.
-
-(D:\Applications\MiKTeX\tex/latex/translator\translator-basic-dictionary-Englis
-h.dict
+(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on input line 57.
+ (D:\Applications\MiKTeX\tex/latex/translator\translator-basic-dictionary-English.dict
 Dictionary: translator-basic-dictionary, Language: English 
-)
-(D:\Applications\MiKTeX\tex/latex/translator\translator-bibliography-dictionary
--English.dict
+) (D:\Applications\MiKTeX\tex/latex/translator\translator-bibliography-dictionary-English.dict
 Dictionary: translator-bibliography-dictionary, Language: English 
-)
-(D:\Applications\MiKTeX\tex/latex/translator\translator-environment-dictionary-
-English.dict
+) (D:\Applications\MiKTeX\tex/latex/translator\translator-environment-dictionary-English.dict
 Dictionary: translator-environment-dictionary, Language: English 
-)
-(D:\Applications\MiKTeX\tex/latex/translator\translator-months-dictionary-Engli
-sh.dict
+) (D:\Applications\MiKTeX\tex/latex/translator\translator-months-dictionary-English.dict
 Dictionary: translator-months-dictionary, Language: English 
-)
-(D:\Applications\MiKTeX\tex/latex/translator\translator-numbers-dictionary-Engl
-ish.dict
+) (D:\Applications\MiKTeX\tex/latex/translator\translator-numbers-dictionary-English.dict
 Dictionary: translator-numbers-dictionary, Language: English 
-)
-(D:\Applications\MiKTeX\tex/latex/translator\translator-theorem-dictionary-Engl
-ish.dict
+) (D:\Applications\MiKTeX\tex/latex/translator\translator-theorem-dictionary-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 )
-Package pgfplots notification 'compat/show suggested version=true': document ha
-s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+Package pgfplots notification 'compat/show suggested version=true': document has been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 (main.nav)
 <uit.png, id=50, 526.96875pt x 526.96875pt>
@@ -1540,8 +1199,7 @@ Package pdftex.def Info: uit.png  used on input line 62.
 (pdftex.def)             Requested size: 31.29512pt x 31.2982pt.
  [1
 
-{C:/Users/PC/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./uit.png>] (ma
-in.toc) [2
+{C:/Users/PC/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./uit.png>] (main.toc) [2
 
 ] (main.toc) [3
 
@@ -1551,26 +1209,19 @@ LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <10> not available
 (Font)              Font shape `T5/cmss/m/sl' tried instead on input line 95.
 
 LaTeX Font Info:    Trying to load font information for U+msa on input line 95.
-
 (D:\Applications\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 95.
-
-
-(D:\Applications\MiKTeX\tex/latex/amsfonts\umsb.fd
+ (D:\Applications\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on inp
-ut line 95.
-
-(D:\Applications\MiKTeX\tex/latex/sansmathaccent\ot1mathkerncmss.fd
-File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/ma
-thkerncmss.
+LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 95.
+ (D:\Applications\MiKTeX\tex/latex/sansmathaccent\ot1mathkerncmss.fd
+File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/mathkerncmss.
 ) [4
 
-]
-(main.toc) [5
+] (main.toc) [5
 
 ]
 
@@ -1617,29 +1268,28 @@ Overfull \vbox (5.08614pt too high) detected at line 203
 
 ] [19
 
-]
-(main.toc) [20
+] (main.toc) [20
 
 ]
 <tuyen_tinh_1.png, id=271, 389.65575pt x 343.2825pt>
 File: tuyen_tinh_1.png Graphic file (type png)
 <use tuyen_tinh_1.png>
-Package pdftex.def Info: tuyen_tinh_1.png  used on input line 717.
+Package pdftex.def Info: tuyen_tinh_1.png  used on input line 729.
 (pdftex.def)             Requested size: 100.11896pt x 88.20372pt.
 <tuyen_tinh_2.png, id=272, 389.65575pt x 343.2825pt>
 File: tuyen_tinh_2.png Graphic file (type png)
 <use tuyen_tinh_2.png>
-Package pdftex.def Info: tuyen_tinh_2.png  used on input line 717.
+Package pdftex.def Info: tuyen_tinh_2.png  used on input line 729.
 (pdftex.def)             Requested size: 100.11896pt x 88.20372pt.
  [21
 
  <./tuyen_tinh_1.png> <./tuyen_tinh_2.png>]
 
 LaTeX Font Warning: Font shape `T5/cmss/b/n' undefined
-(Font)              using `T5/cmss/m/n' instead on input line 775.
+(Font)              using `T5/cmss/m/n' instead on input line 787.
 
 
-Overfull \vbox (6.15173pt too high) detected at line 775
+Overfull \vbox (6.15173pt too high) detected at line 787
  []
 
 [22
@@ -1648,27 +1298,22 @@ Overfull \vbox (6.15173pt too high) detected at line 775
 
 ]
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <7> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 906.
-
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 917.
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 906.
-
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 917.
 <TN1.png, id=296, 821.7099pt x 301.3659pt>
 File: TN1.png Graphic file (type png)
 <use TN1.png>
-Package pdftex.def Info: TN1.png  used on input line 906.
+Package pdftex.def Info: TN1.png  used on input line 917.
 (pdftex.def)             Requested size: 240.4965pt x 88.2032pt.
-LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 9
-06.
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 917.
  (D:\Applications\MiKTeX\tex/latex/vntex\t5cmtt.fd
 File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 ) [24
 
  <./TN1.png>]
-LaTeX Font Info:    Trying to load font information for U+euf on input line 942
-.
-
-(D:\Applications\MiKTeX\tex/latex/amsfonts\ueuf.fd
+LaTeX Font Info:    Trying to load font information for U+euf on input line 953.
+ (D:\Applications\MiKTeX\tex/latex/amsfonts\ueuf.fd
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
 ) [25
 
@@ -1678,12 +1323,11 @@ File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
 <TN2.png, id=326, 820.7463pt x 301.3659pt>
 File: TN2.png Graphic file (type png)
 <use TN2.png>
-Package pdftex.def Info: TN2.png  used on input line 1052.
+Package pdftex.def Info: TN2.png  used on input line 1063.
 (pdftex.def)             Requested size: 243.7336pt x 89.49536pt.
  [27
 
- <./TN2.png>]
-[28
+ <./TN2.png>] [28
 
 ] [29
 
@@ -1691,12 +1335,12 @@ Package pdftex.def Info: TN2.png  used on input line 1052.
 <TN3.png, id=350, 821.7099pt x 301.3659pt>
 File: TN3.png Graphic file (type png)
 <use TN3.png>
-Package pdftex.def Info: TN3.png  used on input line 1198.
+Package pdftex.def Info: TN3.png  used on input line 1209.
 (pdftex.def)             Requested size: 282.90092pt x 103.75522pt.
  [30
 
  <./TN3.png>]
-Overfull \vbox (10.11757pt too high) detected at line 1238
+Overfull \vbox (10.11757pt too high) detected at line 1249
  []
 
 [31
@@ -1707,7 +1351,7 @@ Overfull \vbox (10.11757pt too high) detected at line 1238
 <TN4_repaired.png, id=374, 820.5054pt x 301.3659pt>
 File: TN4_repaired.png Graphic file (type png)
 <use TN4_repaired.png>
-Package pdftex.def Info: TN4_repaired.png  used on input line 1349.
+Package pdftex.def Info: TN4_repaired.png  used on input line 1361.
 (pdftex.def)             Requested size: 282.89938pt x 103.90697pt.
  [33
 
@@ -1721,14 +1365,14 @@ Package pdftex.def Info: TN4_repaired.png  used on input line 1349.
 <TN_all.png, id=409, 435.3063pt x 362.5545pt>
 File: TN_all.png Graphic file (type png)
 <use TN_all.png>
-Package pdftex.def Info: TN_all.png  used on input line 1520.
+Package pdftex.def Info: TN_all.png  used on input line 1531.
 (pdftex.def)             Requested size: 226.32875pt x 188.50177pt.
  [37
 
  <./TN_all.png>] (main.toc) [38
 
 ]
-Overfull \vbox (9.19757pt too high) detected at line 1541
+Overfull \vbox (6.35213pt too high) detected at line 1552
  []
 
 [39
@@ -1758,44 +1402,15 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5A5297570337884534AD93E92C335F5E;1151.
  ) 
 Here is how much of TeX's memory you used:
- 41303 strings out of 467871
- 951082 string characters out of 5428966
- 1481982 words of memory out of 5000000
- 69325 multiletter control sequences out of 15000+600000
+ 41353 strings out of 467871
+ 952017 string characters out of 5428966
+ 1483247 words of memory out of 5000000
+ 69373 multiletter control sequences out of 15000+600000
  663309 words of font info for 117 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,22n,123p,727b,2529s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmbsy7.pfb><D:/Ap
-plications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex7.pfb><D:/Application
-s/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex9.pfb><D:/Applications/MiKTeX/
-fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/Applications/MiKTeX/fonts/type1/p
-ublic/amsfonts/cm/cmmi5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts
-/cm/cmmi6.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb>
-<D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><D:/Applicatio
-ns/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><D:/Applications/MiKTeX/font
-s/type1/public/amsfonts/cm/cmss10.pfb><D:/Applications/MiKTeX/fonts/type1/publi
-c/amsfonts/cm/cmss8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/
-cmss9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb><D
-:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi12.pfb><D:/Applicatio
-ns/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi8.pfb><D:/Applications/MiKTeX/fon
-ts/type1/public/amsfonts/cm/cmssi9.pfb><D:/Applications/MiKTeX/fonts/type1/publ
-ic/amsfonts/cm/cmsy10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/c
-m/cmsy5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><D
-:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><D:/Applications
-/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><D:/Applications/MiKTeX/fonts/
-type1/public/amsfonts/cm/cmsy9.pfb><D:/Applications/MiKTeX/fonts/type1/public/a
-msfonts/euler/eufm10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/eu
-ler/eufm7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm1
-0.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm5.pfb><D:
-/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm7.pfb><D:/Applicat
-ions/MiKTeX/fonts/type1/vntex/vnr/vnss10.pfb><D:/Applications/MiKTeX/fonts/type
-1/vntex/vnr/vnss12.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss8.pfb>
-<D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss9.pfb><D:/Applications/MiKTeX
-/fonts/type1/vntex/vnr/vnssbx10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/v
-nr/vnssi10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi8.pfb><D:/App
-lications/MiKTeX/fonts/type1/vntex/vnr/vnssi9.pfb><D:/Applications/MiKTeX/fonts
-/type1/vntex/vnr/vntt8.pfb>
-Output written on main.pdf (40 pages, 1735807 bytes).
+ 128i,22n,123p,791b,2529s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmbsy7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmss8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmss9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi12.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/euler/eufm10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/euler/eufm7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm7.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss12.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss8.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss9.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssbx10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi8.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi9.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vntt8.pfb>
+Output written on main.pdf (40 pages, 1735709 bytes).
 PDF statistics:
  613 PDF objects out of 1000 (max. 8388607)
  87 named destinations out of 1000 (max. 500000)

@@ -386,8 +386,9 @@
     \vspace{-0.15cm}
     \small
     \begin{itemize}
+        \item \textbf{Điều kiện áp dụng:} Chỉ áp dụng được cho thuật toán học lặp có trạng thái (\textit{stateful iterative}) như SGD/DNN, Logistic Regression.
         \item \textbf{Huấn luyện tăng tiến (\textit{Incremental}):} Chia mỗi shard $\mathcal{D}_k$ thành $R$ slice; lần lượt bổ sung từng slice và lưu trạng thái tham số ($M_{k,1}, \dots, M_{k,R}$) trước khi nạp slice mới.
-        \item \textbf{Hiệu chỉnh số epoch:} Đặt tổng số epoch $e = \frac{2R}{R+1}e'$ để giữ tổng thời gian huấn luyện ban đầu không đổi và không làm giảm độ chính xác. (Chứng minh ở slide sau)
+        \item \textbf{Hiệu chỉnh số epoch:} Đặt số epoch mỗi bước $e_i = e = \frac{2e'}{R+1}$ (tổng số epoch $e_{\text{tổng}} = Re = \frac{2R}{R+1}e'$) để giữ tổng thời gian huấn luyện ban đầu không đổi và không làm giảm độ chính xác. (Chứng minh ở slide sau)
         \item \textbf{Lợi ích \& Đánh đổi:} Đánh đổi dung lượng ổ đĩa lưu checkpoint để tăng tốc độ unlearning lên tới $\frac{R+1}{2}\times$ (tổng hợp cùng sharding đạt $\frac{(R+1)S}{2}\times$).
     \end{itemize}
 \end{frame}
@@ -424,16 +425,16 @@
     \begin{column}{0.52\textwidth}
         \begin{block}{3. Thiết lập và Biến đổi công thức}
             \scriptsize
-            Chia đều tổng $e$ epoch cho $R$ bước ($e_i = \frac{e}{R}$) để bảo toàn tổng số mẫu duyệt qua bằng $e'D$:
+            Chọn số epoch mỗi bước bằng nhau ($e_i = e$, $i = 1, \dots, R$) để bảo toàn tổng số mẫu duyệt qua bằng $e'D$:
             \setlength{\jot}{1pt}
             \begin{align*}
-                e'D &= \sum_{i=1}^{R} e_i \left(\frac{iD}{R}\right) = \frac{eD}{R^2} \sum_{i=1}^{R} i && \text{(Thay $e_i = \frac{e}{R}$)} \\
-                    &= \frac{eD}{R^2} \cdot \frac{R(R+1)}{2} && \text{(Tổng cấp số cộng)} \\
-                    &= eD \cdot \frac{R+1}{2R}
+                e'D &= \sum_{i=1}^{R} \left(i \cdot \frac{D}{R}\right) e_i = \frac{eD}{R} \sum_{i=1}^{R} i && \text{(Thay $e_i = e$)} \\
+                    &= \frac{eD}{R} \cdot \frac{R(R+1)}{2} && \text{(Tổng cấp số cộng)} \\
+                    &= eD \cdot \frac{R+1}{2}
             \end{align*}
-            Triệt tiêu $D$ ở hai vế, ta thu được công thức hiệu chỉnh:
+            Triệt tiêu $D$ ở hai vế, ta thu được số epoch mỗi bước và tổng số epoch $e_{\text{tổng}}$:
             \[
-                \boxed{e = \frac{2R}{R+1}e'} \quad \Longrightarrow \quad e_i = \frac{e}{R} = \frac{2}{R+1}e'
+                \boxed{e_i = e = \frac{2e'}{R+1}} \quad \Longrightarrow \quad e_{\text{tổng}} = Re = \frac{2R}{R+1}e'
             \]
         \end{block}
     \end{column}
@@ -442,7 +443,7 @@
 \vspace{0.05cm}
 \begin{exampleblock}{Nhận xét tiệm cận}
     \scriptsize
-    Khi $R \to \infty$, hệ số $\frac{2R}{R+1} \to 2 \implies e \to 2e'$. Tổng số epoch danh nghĩa tăng tối đa $2\times$, nhưng \textbf{thời gian huấn luyện ban đầu giữ nguyên} và đảm bảo độ chính xác hội tụ tương đương mô hình gốc.
+    Khi $R \to \infty$, số epoch mỗi bước $e_i = e = \frac{2e'}{R+1} \to 0$, trong khi hệ số $\frac{2R}{R+1} \to 2 \implies e_{\text{tổng}} = Re \to 2e'$. Tổng số epoch danh nghĩa tăng tối đa $2\times$, nhưng \textbf{thời gian huấn luyện ban đầu giữ nguyên} và đảm bảo độ chính xác hội tụ tương đương mô hình gốc.
 \end{exampleblock}
 \end{frame}
 
@@ -905,10 +906,10 @@
             \tiny
             \begin{itemize}
                 \setlength{\itemsep}{1.5pt}
-                \item \textbf{Mô hình:} Logistic Regression tối ưu bằng \texttt{SGDClassifier} (\texttt{log\_loss}), cố định $15$ epochs.
-                \item \textbf{Dữ liệu:} Dữ liệu phân lớp tổng hợp (\texttt{make\_classification}), kích thước $N = 20.000$ mẫu, $50$ đặc trưng ($30$ đặc trưng mang thông tin), $10$ nhãn lớp.
-                \item \textbf{Kịch bản xóa:} $K = 40$ yêu cầu xóa tuần tự ngẫu nhiên đều; đối chiếu Baseline ($S=1$) với $S \in \{5, 10, 20\}$.
-                \item \textbf{Kết quả:} Thời gian giảm tuyến tính theo $S$, hệ số tăng tốc thực tế bám sát lý thuyết $\approx S\times$.
+                \item \textbf{Mô hình:} Logistic Regression (\texttt{SGDClassifier}, \texttt{log\_loss}, \texttt{tol=None}), $15$ epochs; đo bằng \texttt{perf\_counter} (CPU).
+                \item \textbf{Dữ liệu:} Tập tổng hợp (\texttt{make\_classification}, chưa chuẩn hóa), $N = 50.000$ mẫu, $50$ đặc trưng ($30$ chính), $10$ lớp.
+                \item \textbf{Kịch bản:} Xóa tuần tự $K = 40$ mẫu không hoàn lại ($1$ lượt, seed $42$); chia đều ngẫu nhiên $S \in \{5, 10, 20\}$ so với $S = 1$.
+                \item \textbf{Kết quả:} Thời gian giảm tỉ lệ nghịch theo $S$; tăng tốc $4.4\times$, $10.5\times$, $22.2\times$ (lý thuyết: $5.0\times$, $10.0\times$, $20.0\times$).
             \end{itemize}
         \end{block}
     \end{column}
@@ -1072,7 +1073,7 @@
 \setlength{\abovedisplayskip}{2pt}
 \setlength{\belowdisplayskip}{2pt}
 
-\begin{block}{1. Cơ chế phân lát tăng tiến và Bảo toàn tổng chi phí huấn luyện}
+\begin{block}{1. Cơ chế phân lát tăng tiến và Bảo toàn tổng chi phí huấn luyện (nhắc lại)}
     \scriptsize
     \begin{itemize}
         \setlength{\itemsep}{2pt}
@@ -1349,10 +1350,10 @@
             \tiny
             \begin{itemize}
                 \setlength{\itemsep}{1.2pt}
-                \item \textbf{Mô hình:} Logistic Regression tăng tiến (\texttt{SGDClassifier.partial\_fit}), tổng $e' = 60$ epochs.
-                \item \textbf{Dữ liệu:} $1$ shard kích thước $D = 25.000$ mẫu, $50$ đặc trưng ($30$ đặc trưng chính), $10$ lớp.
-                \item \textbf{Kịch bản:} Khảo sát lô $K \in [1, 25]$ rơi vào cùng $1$ shard với $R \in \{10, 50\}$ (trung bình $50$ lần chạy).
-                \item \textbf{Kết quả:} Chi phí chạm ngưỡng $1.0$ ngay từ $K \ge 5$; khi $K$ lớn ($r_{\min} \to 1$), chi phí thực tế vượt nhẹ mức $1.0$ ($\approx 1.03 - 1.1\times$) do thêm overhead ghép lát cắt.
+                \item \textbf{Mô hình:} MLP $2$ lớp ẩn ($256$ CUDA/$128$ CPU, ReLU), SGD (\texttt{lr} $= 0.01$, batch $256$), $e' = 60$ epochs (PyTorch). Đo bằng \texttt{perf\_counter} (warm-up, tắt GC, ghép cặp $T_{\text{base}}$).
+                \item \textbf{Dữ liệu:} $1$ shard (\texttt{make\_classification}, chưa chuẩn hóa), $D = 25.000$ mẫu, $50$ đặc trưng ($30$ chính), $10$ lớp.
+                \item \textbf{Kịch bản:} $R \in \{10, 50\}$ ($5.859$ bước); đo $3$ vòng hoán vị mọi vị trí $r \in \{1,\dots,R\}$, lấy trung vị tính kỳ vọng cho $11$ mốc $K \in [1, 25]$.
+                \item \textbf{Kết quả:} Bám sát lý thuyết; $K = 5$ đạt $\approx 0.96$. Tại $K = 25$, $R = 10$ giữ $\approx 0.98$, $R = 50$ vượt nhẹ $1.0$ ($\approx 1.015$) do overhead.
             \end{itemize}
         \end{block}
     \end{column}
@@ -1360,77 +1361,104 @@
 
 \end{frame}
 \begin{frame}{Phân mảnh thích nghi theo phân phối (Distribution-Aware Sharding)}
-    \begin{columns}[c]
-        \begin{column}{0.52\textwidth}
+    \setbeamerfont{block title}{size=\footnotesize}
+    \begin{columns}[T, onlytextwidth]
+        % ==================== CỘT TRÁI: LÝ THUYẾT & SƠ ĐỒ ====================
+        \begin{column}{0.51\textwidth}
             \begin{block}{Ý tưởng tối ưu hóa}
-            \scriptsize
-            \setlength{\abovedisplayskip}{2pt}
-            \setlength{\belowdisplayskip}{2pt}
-            Khi xác suất xóa $p(u)$ không đồng đều, với trọng số rủi ro xóa $w(u)$ (ước lượng từ lịch sử theo nhóm người dùng/khu vực, hoặc $w(u) = e^{-\lambda\,\text{rank}(u)}$), xác suất xóa biên trong lô $K$ yêu cầu là:
-            \[
-                p(u) = \min\left(1,\; K \cdot \frac{w(u)}{\sum_{v \in \mathcal{D}} w(v)}\right)
-            \]
-            Số yêu cầu xóa kỳ vọng trong mảnh $\mathcal{D}_i$ tuân theo phân phối Poisson nhị thức $\mathbb{E}[\chi_i] = \sum_{u \in \mathcal{D}_i} p(u)$. Gom các điểm theo $p(u)$ tăng dần đến ngưỡng $\sum_{u \in \mathcal{D}_i} p(u) \le C$ (với $C \le 1$) để cô lập dữ liệu dễ bị xóa vào các mảnh nhỏ.
-        \end{block}
-            \vspace{0.1cm}
+                \scriptsize
+                \setlength{\abovedisplayskip}{2pt}
+                \setlength{\belowdisplayskip}{2pt}
+                Khi xác suất xóa không đồng đều, với trọng số rủi ro $w(u) \ge 0$ ($\sum_{v \in \mathcal{D}} w(v) > 0$; ước lượng từ lịch sử theo nhóm/khu vực, hoặc $w(u) = e^{-\lambda\,\mathrm{rank}(u)}$ với $\lambda > 0$), xấp xỉ xác suất xóa biên của mẫu $u$ trong lô $K$ yêu cầu là:
+                \[
+                    p(u) = \min\!\left(1,\; K \cdot \frac{w(u)}{\sum_{v \in \mathcal{D}} w(v)}\right)
+                \]
+                Giả sử các sự kiện xóa độc lập, số yêu cầu xóa $\chi_i$ rơi vào mảnh $\mathcal{D}_i$ tuân theo phân phối Poisson nhị thức với kỳ vọng $\mathbb{E}[\chi_i] = \sum_{u \in \mathcal{D}_i} p(u)$. Gom các mẫu tăng dần theo $p(u)$ sao cho $\mathbb{E}[\chi_i] \le C$ ($0 < C \le 1$) để cô lập dữ liệu rủi ro cao vào các mảnh nhỏ.
+            \end{block}
+
+            \vspace{0.12cm}
             \centering
             \begin{tikzpicture}[
-                scale=0.68, transform shape,
-                low/.style={rectangle, draw=black!60, fill=blue!15, minimum width=0.42cm, minimum height=0.42cm, font=\scriptsize},
-                high/.style={rectangle, draw=red!80!black, fill=red!65, minimum width=0.42cm, minimum height=0.42cm, font=\scriptsize, text=white},
-                shardbox/.style={rectangle, draw=black!75, thick, rounded corners=2pt, inner sep=2pt}
+                scale=0.66, transform shape,
+                low/.style={rectangle, draw=black!60, fill=blue!15, minimum width=0.46cm, minimum height=0.42cm, inner sep=1pt, font=\scriptsize},
+                high/.style={rectangle, draw=red!80!black, fill=red!65, minimum width=0.46cm, minimum height=0.42cm, inner sep=1pt, font=\scriptsize, text=white},
+                shardbox/.style={rectangle, draw=black!75, thick, rounded corners=2pt, inner sep=2pt},
+                lbl/.style={font=\scriptsize, anchor=west}
             ]
-                % Uniform Sharding
-                \node[font=\footnotesize\bfseries, text=uitblue] at (2.1, 2.2) {(a) Uniform Sharding};
+                % --- (a) Uniform Sharding: 9 mẫu p_L + 3 mẫu p_H = 12 mẫu ---
+                \node[font=\footnotesize\bfseries, text=uitblue] (tA) at (1.90, 2.15) {(a) Uniform Sharding};
                 \foreach \row/\name in {0/S1, 1/S2, 2/S3} {
-                    \node[font=\scriptsize, anchor=east] at (0.3, 1.6 - \row*0.65) {\name};
-                    \node[low]  (u\row1) at (0.65, 1.6 - \row*0.65) {$p_L$};
-                    \node[high] (u\row2) at (1.15, 1.6 - \row*0.65) {$p_H$};
-                    \node[low]  (u\row3) at (1.65, 1.6 - \row*0.65) {$p_L$};
-                    \node[low]  (u\row4) at (2.15, 1.6 - \row*0.65) {$p_L$};
-                    \node[shardbox, fit=(u\row1)(u\row4)] {};
-                    \node[font=\scriptsize, text=red!80!black, anchor=west] at (2.45, 1.6 - \row*0.65) {$\rightarrow$ Retrain};
+                    \pgfmathsetmacro{\y}{1.50 - \row*0.72}
+                    \node[low]  (u\row-1) at (0.58, \y) {$p_L$};
+                    \node[high] (u\row-2) [right=0.07cm of u\row-1] {$p_H$};
+                    \node[low]  (u\row-3) [right=0.07cm of u\row-2] {$p_L$};
+                    \node[low]  (u\row-4) [right=0.07cm of u\row-3] {$p_L$};
+                    \node[shardbox, fit=(u\row-1)(u\row-4)] (ubox\row) {};
+                    \node[font=\scriptsize, left=0.12cm of ubox\row] {\name};
+                    \node[lbl, text=red!80!black, right=0.14cm of ubox\row] {$\rightarrow$ Retrain};
                 }
 
-                % Adaptive Sharding
-                \node[font=\footnotesize\bfseries, text=uitblue] at (7.3, 2.2) {(b) Adaptive Sharding};
-                \node[font=\scriptsize, anchor=east] at (5.4, 1.6) {S1};
-                \node[high] (a01) at (5.75, 1.6) {$p_H$};
-                \node[high] (a02) at (6.25, 1.6) {$p_H$};
-                \node[high] (a03) at (6.75, 1.6) {$p_H$};
-                \node[shardbox, fit=(a01)(a03)] {};
-                \node[font=\scriptsize, text=red!80!black, anchor=west] at (7.05, 1.6) {$\rightarrow$ Retrain nhỏ};
+                % --- (b) Adaptive Sharding: 9 mẫu p_L + 3 mẫu p_H = 12 mẫu (tăng dần theo p) ---
+                \node[font=\footnotesize\bfseries, text=uitblue] (tB) at (7.20, 2.15) {(b) Adaptive Sharding};
 
-                \foreach \row/\name in {1/S2, 2/S3} {
-                    \node[font=\scriptsize, anchor=east] at (5.4, 1.6 - \row*0.65) {\name};
-                    \node[low] (a\row1) at (5.75, 1.6 - \row*0.65) {$p_L$};
-                    \node[low] (a\row2) at (6.25, 1.6 - \row*0.65) {$p_L$};
-                    \node[low] (a\row3) at (6.75, 1.6 - \row*0.65) {$p_L$};
-                    \node[low] (a\row4) at (7.25, 1.6 - \row*0.65) {$p_L$};
-                    \node[shardbox, fit=(a\row1)(a\row4)] {};
-                    \node[font=\scriptsize, text=teal!80!black, anchor=west] at (7.55, 1.6 - \row*0.65) {$\rightarrow$ Giữ nguyên};
-                }
+                % S1: 5 mẫu p_L
+                \node[low] (a0-1) at (5.38, 1.50) {$p_L$};
+                \node[low] (a0-2) [right=0.07cm of a0-1] {$p_L$};
+                \node[low] (a0-3) [right=0.07cm of a0-2] {$p_L$};
+                \node[low] (a0-4) [right=0.07cm of a0-3] {$p_L$};
+                \node[low] (a0-5) [right=0.07cm of a0-4] {$p_L$};
+                \node[shardbox, fit=(a0-1)(a0-5)] (abox0) {};
+                \node[font=\scriptsize, left=0.12cm of abox0] {S1};
+                \node[lbl, text=teal!80!black, right=0.14cm of abox0] {$\rightarrow$ Giữ nguyên};
+
+                % S2: 4 mẫu p_L
+                \node[low] (a1-1) at (5.38, 0.78) {$p_L$};
+                \node[low] (a1-2) [right=0.07cm of a1-1] {$p_L$};
+                \node[low] (a1-3) [right=0.07cm of a1-2] {$p_L$};
+                \node[low] (a1-4) [right=0.07cm of a1-3] {$p_L$};
+                \node[shardbox, fit=(a1-1)(a1-4)] (abox1) {};
+                \node[font=\scriptsize, left=0.12cm of abox1] {S2};
+                \node[lbl, text=teal!80!black, right=0.14cm of abox1] {$\rightarrow$ Giữ nguyên};
+
+                % S3: 3 mẫu p_H (mảnh nhỏ nhất, cô lập rủi ro cao)
+                \node[high] (a2-1) at (5.38, 0.06) {$p_H$};
+                \node[high] (a2-2) [right=0.07cm of a2-1] {$p_H$};
+                \node[high] (a2-3) [right=0.07cm of a2-2] {$p_H$};
+                \node[shardbox, fit=(a2-1)(a2-3)] (abox2) {};
+                \node[font=\scriptsize, left=0.12cm of abox2] {S3};
+                \node[lbl, text=red!80!black, right=0.14cm of abox2] {$\rightarrow$ Retrain nhỏ};
+
+                % Chú thích kịch bản minh họa
+                \node[font=\scriptsize\itshape, text=black!75, align=center] at (4.80, -0.50)
+                    {Minh họa 12 mẫu ($9\,p_L,\, 3\,p_H$; $p_L < p_H$) khi xóa các mẫu rủi ro cao $p_H$};
             \end{tikzpicture}
         \end{column}
+
+        % ==================== CỘT PHẢI: THUẬT TOÁN ====================
         \begin{column}{0.46\textwidth}
+            \vspace{0.05cm}
+            \floatname{algorithm}{Thuật toán}
+            \renewcommand{\algorithmicrequire}{\textbf{Đầu vào:}}
+            \renewcommand{\algorithmicensure}{\textbf{Đầu ra:}}
             \begin{algorithm}[H]
-            \scriptsize
-            \caption{Distribution-Aware Sharding}
-            \begin{algorithmic}[1]
-            \Require Tập $\mathcal{D}$ với $p(u)$, hằng số ngưỡng $C$
-            \Ensure Các mảnh $\{\mathcal{D}_0, \mathcal{D}_1, \dots\}$
-            \State Sắp xếp $\{d_u\}_{u=1}^{|\mathcal{D}|}$ tăng dần theo $p(u)$
-            \State $i \leftarrow 0$; $\mathcal{D}_i \leftarrow \emptyset$
-            \For{$j \leftarrow 1$ \textbf{to} $|\mathcal{D}|$}
-                \State Lấy $d_u$ có $p(u)$ nhỏ nhất còn lại
-                \State $\mathcal{D}_i \leftarrow \mathcal{D}_i \cup \{d_u\}$
-                \If{$\mathbb{E}(\chi_i) \ge C$}
-                    \State $\mathcal{D}_i \leftarrow \mathcal{D}_i \setminus \{d_u\}$
-                    \State $i \leftarrow i + 1$; $\mathcal{D}_i \leftarrow \{d_u\}$
-                \EndIf
-            \EndFor
-            \end{algorithmic}
+                \scriptsize
+                \caption{Distribution-Aware Sharding}
+                \begin{algorithmic}[1]
+                    \Require Tập $\mathcal{D} \neq \emptyset$, $p(u) \in [0, 1]$, $0 < C \le 1$
+                    \Ensure Các mảnh rời nhau $\{\mathcal{D}_1, \dots, \mathcal{D}_S\}$
+                    \State Sắp xếp $u \in \mathcal{D}$ tăng dần theo $p(u)$
+                    \State $i \leftarrow 1;\; \mathcal{D}_1 \leftarrow \emptyset;\; s \leftarrow 0$ \Comment{$s = \mathbb{E}[\chi_i]$}
+                    \For{\textbf{mỗi} $u \in \mathcal{D}$ theo thứ tự đã sắp xếp}
+                        \If{$\mathcal{D}_i \neq \emptyset$ \textbf{và} $s + p(u) > C$}
+                            \State $i \leftarrow i + 1;\; \mathcal{D}_i \leftarrow \emptyset;\; s \leftarrow 0$
+                        \EndIf
+                        \State $\mathcal{D}_i \leftarrow \mathcal{D}_i \cup \{u\};\; s \leftarrow s + p(u)$
+                    \EndFor
+                    \State \textbf{return} $\{\mathcal{D}_1, \dots, \mathcal{D}_i\}$
+                \end{algorithmic}
             \end{algorithm}
+            \vspace{-0.15cm}
+            {\scriptsize\textit{Lưu ý:} Độ phức tạp $O(|\mathcal{D}|\log|\mathcal{D}|)$ do bước sắp xếp. Khi một mẫu có $p(u) > C$, điều kiện $\mathcal{D}_i \neq \emptyset$ đảm bảo không sinh mảnh rỗng và tách riêng mẫu đó.}
         \end{column}
     \end{columns}
 \end{frame}
@@ -1515,7 +1543,7 @@
         \begin{itemize}
             \item Cung cấp cơ chế xóa học \textbf{chứng minh được}, \textbf{không phụ thuộc kiến trúc mô hình} và dễ dàng tích hợp vào hạ tầng huấn luyện hiện có.
             \item Đánh đổi chi phí lưu trữ đĩa cứng giá rẻ (lưu checkpoint theo lát cắt) để tiết kiệm đáng kể thời gian tính toán GPU khi vá lỗi dữ liệu hoặc xử lý dữ liệu lỗi thời, nhiễm bẩn.
-            \item Hoạt động tối ưu trong miền $K < 3S$ và tiệm cận an toàn về đường cơ sở khi số lượng yêu cầu xóa tăng cao.
+            \item Hoạt động với ngưỡng giới hạn có lợi $K < 3S$ và tối ưu khi $K \ll S$, tiệm cận an toàn về đường cơ sở khi số lượng yêu cầu xóa tăng cao.
         \end{itemize}
     \end{block}
     %\vspace{0.025cm}

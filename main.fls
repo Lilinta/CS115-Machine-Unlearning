@@ -632,10 +632,13 @@ INPUT .\TN4_repaired.png
 INPUT .\TN4_repaired.png
 INPUT .\TN4_repaired.png
 INPUT .\TN4_repaired.png
-INPUT D:\Applications\MiKTeX\fonts\tfm\public\amsfonts\euler\eufm10.tfm
+INPUT D:\Applications\MiKTeX\fonts\tfm\vntex\vnr\vnr7.tfm
+INPUT D:\Applications\MiKTeX\fonts\tfm\vntex\vnr\vnr5.tfm
 INPUT .\main.toc
 INPUT .\main.toc
 INPUT main.toc
+INPUT D:\Applications\MiKTeX\fonts\tfm\vntex\vnr\vnr10.tfm
+INPUT D:\Applications\MiKTeX\fonts\tfm\public\amsfonts\euler\eufm10.tfm
 INPUT .\TN_paper_all_1.png
 INPUT .\TN_paper_all_1.png
 INPUT .\TN_paper_all_1.png
@@ -722,6 +725,8 @@ INPUT D:\Applications\MiKTeX\fonts\type1\public\amsfonts\symbols\msbm5.pfb
 INPUT D:\Applications\MiKTeX\fonts\type1\public\amsfonts\symbols\msbm5.pfb
 INPUT D:\Applications\MiKTeX\fonts\type1\public\amsfonts\symbols\msbm7.pfb
 INPUT D:\Applications\MiKTeX\fonts\type1\public\amsfonts\symbols\msbm7.pfb
+INPUT D:\Applications\MiKTeX\fonts\type1\vntex\vnr\vnr5.pfb
+INPUT D:\Applications\MiKTeX\fonts\type1\vntex\vnr\vnr5.pfb
 INPUT D:\Applications\MiKTeX\fonts\type1\vntex\vnr\vnss10.pfb
 INPUT D:\Applications\MiKTeX\fonts\type1\vntex\vnr\vnss10.pfb
 INPUT D:\Applications\MiKTeX\fonts\type1\vntex\vnr\vnss12.pfb

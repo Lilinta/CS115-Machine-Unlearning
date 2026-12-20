@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  18 DEC 2026 11:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  20 DEC 2026 14:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1704,14 +1704,14 @@ Overfull \vbox (10.11757pt too high) detected at line 1238
 ] [32
 
 ]
-<TN4.png, id=374, 820.5054pt x 301.3659pt>
-File: TN4.png Graphic file (type png)
-<use TN4.png>
-Package pdftex.def Info: TN4.png  used on input line 1349.
+<TN4_repaired.png, id=374, 820.5054pt x 301.3659pt>
+File: TN4_repaired.png Graphic file (type png)
+<use TN4_repaired.png>
+Package pdftex.def Info: TN4_repaired.png  used on input line 1349.
 (pdftex.def)             Requested size: 282.89938pt x 103.90697pt.
  [33
 
- <./TN4.png>] [34
+ <./TN4_repaired.png>] [34
 
 ] (main.toc) [35
 
@@ -1725,8 +1725,7 @@ Package pdftex.def Info: TN_all.png  used on input line 1520.
 (pdftex.def)             Requested size: 226.32875pt x 188.50177pt.
  [37
 
- <./TN_all.png>]
-(main.toc) [38
+ <./TN_all.png>] (main.toc) [38
 
 ]
 Overfull \vbox (9.19757pt too high) detected at line 1541
@@ -1760,7 +1759,7 @@ Package rerunfilecheck Info: File `main.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  41303 strings out of 467871
- 951019 string characters out of 5428966
+ 951082 string characters out of 5428966
  1481982 words of memory out of 5000000
  69325 multiletter control sequences out of 15000+600000
  663309 words of font info for 117 fonts, out of 8000000 for 9000
@@ -1796,7 +1795,7 @@ ions/MiKTeX/fonts/type1/vntex/vnr/vnss10.pfb><D:/Applications/MiKTeX/fonts/type
 nr/vnssi10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi8.pfb><D:/App
 lications/MiKTeX/fonts/type1/vntex/vnr/vnssi9.pfb><D:/Applications/MiKTeX/fonts
 /type1/vntex/vnr/vntt8.pfb>
-Output written on main.pdf (40 pages, 1750476 bytes).
+Output written on main.pdf (40 pages, 1735807 bytes).
 PDF statistics:
  613 PDF objects out of 1000 (max. 8388607)
  87 named destinations out of 1000 (max. 500000)

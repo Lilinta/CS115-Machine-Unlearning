@@ -66,110 +66,51 @@
     \tableofcontents
 \end{frame}
 
-% ==================== SECTION 1: ĐẶT VẤN ĐỀ ====================
-\section{Đặt vấn đề}
+\section{Giới thiệu}
 
-\begin{frame}{Bối cảnh: Quản trị mô hình và Vá lỗi dữ liệu}
-    \begin{block}{Bài toán thực tế (Model Governance \& Data Patching)}
-        Sau khi huấn luyện và triển khai mô hình học sâu (DL), hệ thống thường xuyên phát hiện các lô dữ liệu bị \textbf{lỗi thời, sai nhãn, nhiễm bẩn hoặc tranh chấp bản quyền} cần loại bỏ.
+\begin{frame}{Đặt vấn đề}
+    \begin{block}{Ví dụ}
+        Ta đã huấn luyện và triển khai mô hình mạng nơ-ron sâu (DNN).
+        
+        \vspace{0.1cm}
+        {Sau đó ta phát hiện một số dữ liệu huấn luyện bị lỗi thời, sai nhãn hoặc đơn giản là được yêu cầu phải xóa chúng đi.}
+        
+        \vspace{0.1cm}
+        {Mặt khác, mô hình DNN đã ghi nhớ chúng, không có cách nào khiến chúng quên đi một cách dễ dàng.}
+        
+        \vspace{0.1cm}
+        {\textbf{Phương pháp baseline:} thử huấn luyện lại từ đầu, nhưng như thế là quá tốn kém.}
     \end{block}
-    \vspace{0.2cm}
-    \begin{columns}[T]
-        \begin{column}{0.48\textwidth}
-            \textbf{Tại sao xóa khỏi CSDL là chưa đủ?}
-            \begin{itemize}
-                \item Mạng nơ-ron sâu có xu hướng ghi nhớ (\textit{memorize}) mẫu huấn luyện.
-                \item Tấn công suy diễn (\textit{Membership Inference, Model Inversion}) có thể trích xuất dữ liệu đã xóa từ tham số mô hình.
-                \item Cần thực hiện \textbf{Machine Unlearning} để xóa sạch ảnh hưởng khỏi trọng số.
-            \end{itemize}
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \textbf{Hạn chế của các hướng tiếp cận cũ:}
-            \begin{itemize}
-                \item \textbf{Naive Retraining:} Huấn luyện lại từ đầu quá tốn kém với dữ liệu lớn.
-                \item \textbf{Differential Privacy ($\varepsilon$):} Khi $\varepsilon \neq 0$, đóng góp dữ liệu vẫn khác 0; khi $\varepsilon = 0$, mô hình không học được gì.
-                \item \textbf{Certified Removal / Statistical Query:} Khó mở rộng cho các mạng nơ-ron sâu phi tuyến phức tạp.
-            \end{itemize}
-        \end{column}
-    \end{columns}
+
+    \begin{block}{Yêu cầu}
+        Cần phương pháp khác để thực hiện unlearning một cách hiệu quả.
+    \end{block}
 \end{frame}
 
-% ==================== SECTION 2: ĐỊNH NGHĨA UNLEARNING ====================
-\section{Định nghĩa Unlearning}
-
-\begin{frame}{Tại sao Unlearning lại khó?}
-    \begin{columns}[c]
-        \begin{column}{0.53\textwidth}
-            \small
-            \begin{enumerate}
-                \item \textbf{Không đo lường được ảnh hưởng tham số:} Chưa có hàm ánh xạ tác động của một mẫu $d_u$ lên trọng số DNN; kỹ thuật \textit{Influence Functions} đòi hỏi tính nghịch đảo ma trận Hessian (đạo hàm bậc hai) quá tốn kém.
-                \vspace{0.1cm}
-                \item \textbf{Tính chất cập nhật tăng tiến (\textit{Incremental}):} Trong SGD, trọng số bước sau kế thừa trực tiếp từ bước trước; một khi $d_u$ tham gia cập nhật, dấu vết của nó lan truyền dây chuyền qua toàn bộ các bước huấn luyện về sau.
-                \vspace{0.1cm}
-                \item \textbf{Tính ngẫu nhiên khi huấn luyện:} Lấy mẫu \textit{mini-batch} ngẫu nhiên, xáo trộn thứ tự qua từng epoch và thực thi song song bất định trên GPU.
-                \vspace{0.1cm}
-                \item \textbf{Tính ngẫu nhiên khi học tham số:} Hàm mất mát DNN có vô số cực tiểu địa phương; không thể truy ngược bộ trọng số hội tụ về từng điểm dữ liệu riêng lẻ.
-            \end{enumerate}
-        \end{column}
-        \begin{column}{0.45\textwidth}
-            \centering
-            \begin{tikzpicture}[
-                scale=0.84, transform shape, >=Stealth,
-                wclean/.style={circle, draw=teal!80!black, fill=teal!15, thick, minimum size=0.78cm, font=\small\bfseries},
-                wdirty/.style={circle, draw=red!80!black, fill=red!15, thick, minimum size=0.78cm, font=\small\bfseries},
-                wideal/.style={circle, draw=teal!80!black, fill=teal!8, dashed, thick, minimum size=0.78cm, font=\small\bfseries}
-            ]
-                \node[font=\footnotesize\bfseries, text=uitblue] at (2.5, 1.15) {Hiệu ứng lan truyền dây chuyền trong SGD};
-
-                % Chuỗi huấn luyện thực tế (có d_u)
-                \node[wclean] (w0) at (0, 0) {$w_0$};
-                \node[wclean] (w1) at (1.45, 0) {$w_1$};
-                \node[wdirty] (w2) at (3.25, 0) {$w_2$};
-                \node[wdirty] (w3) at (4.95, 0) {$w_T$};
-
-                \draw[->, thick, teal!80!black] (w0) -- node[above, font=\scriptsize] {$B_1$} (w1);
-                \draw[->, very thick, red!80!black] (w1) -- node[above, font=\scriptsize\bfseries, text=red!80!black] {$B_2 \ni d_u$} (w2);
-                \draw[->, very thick, red!80!black] (w2) -- node[above, font=\scriptsize] {$B_{3..T}$} (w3);
-
-                % Khung bao vùng bị nhiễm
-                \begin{pgfonlayer}{background}
-                    \node[draw=red!80!black, dashed, thick, rounded corners=4pt, fill=red!5, fit=(w2)(w3), inner sep=4pt, label={[font=\scriptsize\bfseries, text=red!80!black]above:Toàn bộ chuỗi sau đều nhiễm $d_u$}] {};
-                \end{pgfonlayer}
-
-                % Chuỗi huấn luyện lý tưởng (không có d_u)
-                \node[wideal] (w2p) at (3.25, -2.1) {$w'_2$};
-                \node[wideal] (w3p) at (4.95, -2.1) {$w'_T$};
-
-                \draw[->, thick, dashed, teal!80!black] (w1.south) |- node[pos=0.72, below, font=\scriptsize, text=teal!80!black] {$B_2 \setminus \{d_u\}$} (w2p.west);
-                \draw[->, thick, dashed, teal!80!black] (w2p) -- node[below, font=\scriptsize, text=teal!80!black] {$B_{3..T}$} (w3p);
-
-                % Mũi tên cấm đảo ngược trực tiếp
-                \draw[->, thick, dashed, red!80!black] (w3.south) -- node[fill=white, font=\scriptsize\bfseries, text=red!80!black, align=center, inner sep=1.5pt] {$\times$ Không thể\\truy ngược} (w3p.north);
-
-                % Ghi chú đáy
-                \node[box, draw=uitblue, fill=uitlight, minimum width=5.6cm, minimum height=0.6cm, font=\scriptsize, align=center] at (2.5, -3.15) {
-                    \textbf{Hệ quả:} Phải lưu trung gian (\textit{Slicing}) hoặc huấn luyện lại từ đầu
-                };
-            \end{tikzpicture}
-        \end{column}
-    \end{columns}
+\begin{frame}{Tại sao unlearning lại khó?}
+    \begin{block}{Các vấn đề}
+        \begin{itemize}
+            \item Không thể truy ngược ảnh hưởng của điểm dữ liệu lên tham số của mô hình.
+            \vspace{0.1cm}
+            \item Khi điểm dữ liệu được sử dụng để huấn luyện, nó ảnh hưởng đến toàn bộ quá trình huấn luyện về sau.
+            \vspace{0.1cm}
+            \item Tính ngẫu nhiên trong huấn luyện.
+            \vspace{0.1cm}
+            \item Tính ngẫu nhiên trong học tham số.
+        \end{itemize}
+    \end{block}
+    \begin{block}{Hệ quả}
+        Không thể đơn giản so sánh tham số để xác định chúng đã unlearning hay chưa.
+    \end{block}
 \end{frame}
 
 \begin{frame}{Hình thức hóa bài toán Machine Unlearning}
     \begin{columns}[c]
         \begin{column}{0.47\textwidth}
-            \begin{block}{Định nghĩa (Tính khả thi của Unlearning)}
+            \begin{block}{Định nghĩa}
                 Gọi $\mathcal{D}' = \mathcal{D} \cup \{d_u\}$. Ký hiệu $\mathbb{D}_{\mathcal{M}}$ là phân phối xác suất của mô hình huấn luyện trên $\mathcal{D}'$ rồi xóa học $d_u$; $\mathbb{D}_{\text{real}}$ là phân phối mô hình huấn luyện trực tiếp trên $\mathcal{D}$. Cơ chế $\mathcal{M}$ hợp lệ khi:
                 \[ \mathbb{D}_{\mathcal{M}} \equiv \mathbb{D}_{\text{real}} \]
             \end{block}
-            \textbf{6 mục tiêu cốt lõi của SISA:}
-            \begin{itemize}
-                \item \textbf{(G1)} Dễ triển khai; \textbf{(G2)} Giữ nguyên độ chính xác;
-                \item \textbf{(G3)} Giảm mạnh thời gian huấn luyện lại;
-                \item \textbf{(G4)} Đảm bảo xóa học chứng minh được;
-                \item \textbf{(G5)} Không phụ thuộc kiến trúc (Model-agnostic);
-                \item \textbf{(G6)} Chi phí phụ trợ huấn luyện thấp.
-            \end{itemize}
         \end{column}
         \begin{column}{0.51\textwidth}
             \centering
@@ -202,10 +143,32 @@
     \end{columns}
 \end{frame}
 
-% ==================== SECTION 3: PHƯƠNG PHÁP SISA ====================
+\begin{frame}{Mục tiêu của một phương pháp unlearning tốt}
+    \begin{block}{Các mục tiêu}
+        \begin{columns}
+            \begin{column}{0.5\textwidth}
+                \begin{itemize}
+                    \item \textbf{(G1)} Dễ hiểu và dễ triển khai; 
+                    \item \textbf{(G2)} Giữ nguyên độ chính xác;
+                    \item \textbf{(G3)} Giảm mạnh thời gian huấn luyện lại;
+                \end{itemize}
+            \end{column}
+            \begin{column}{0.5\textwidth}
+                \begin{itemize}
+                    \item \textbf{(G4)} Đảm bảo chứng minh được;
+                    \item \textbf{(G5)} Không phụ thuộc kiến trúc;
+                    \item \textbf{(G6)} Chi phí phụ trợ huấn luyện thấp.
+                \end{itemize}
+            \end{column}
+        \end{columns}
+    \end{block}
+    \vspace{0.1cm}
+    Phương pháp huấn luyện SISA được đề xuất đáp ứng tất cả các mục tiêu trên.
+\end{frame}
+
 \section{Phương pháp huấn luyện SISA}
 
-\begin{frame}{Kiến trúc tổng quát của SISA Training}
+\begin{frame}{Kiến trúc tổng quát}
     \begin{center}
         \begin{tikzpicture}[
             scale=0.82, transform shape,
@@ -263,15 +226,8 @@
             \draw[arrow] (agg.east) -- (out.west);
         \end{tikzpicture}
     \end{center}
-    \vspace{-0.15cm}
-    \begin{itemize}
-        \item \textbf{Sharding \& Isolation:} Chia $\mathcal{D}$ thành $S$ mảnh rời nhau; huấn luyện độc lập $S$ mô hình $M_1, \dots, M_S$.
-        \item \textbf{Slicing:} Chia mỗi mảnh thành $R$ lát cắt, lưu tham số $M_{k,r}$ sau mỗi bước; khi xóa $d_u \in \mathcal{D}_{2,2}$, chỉ nạp lại $M_{2,1}$ và huấn luyện tiếp từ lát cắt $2 \to R$.
-        \item \textbf{Aggregation:} Tổng hợp kết quả bằng \textit{Majority Vote} hoặc \textit{Prediction Vector Averaging}.
-    \end{itemize}
 \end{frame}
-
-\begin{frame}{Thành phần 1: Sharding (Phân mảnh dữ liệu)}
+\begin{frame}{1. Sharding \& 2. Isolation}
     \begin{center}
         \begin{tikzpicture}[scale=0.82, transform shape]
             % Tập dữ liệu gốc D
@@ -308,57 +264,13 @@
     \vspace{-0.15cm}
     \small
     \begin{itemize}
-        \item \textbf{Phân hoạch rời nhau:} Chia đều $\mathcal{D}$ thành $S$ phần sao cho $D_i\cap D_j=\emptyset,\forall i\neq j$ và $\bigcup_{k=1}^S \mathcal{D}_k = \mathcal{D}$.
-        \item \textbf{Giới hạn phạm vi ảnh hưởng:} Mỗi điểm dữ liệu $d_u$ chỉ thuộc duy nhất 1 shard $\mathcal{D}_k$, giúp giảm lượng dữ liệu cần huấn luyện lại đi $S$ lần.
-        \item \textbf{Đánh đổi:} Tăng $S$ quá lớn làm giảm số mẫu mỗi lớp trên từng shard, dễ tạo ra các mô hình yếu (\textit{weak learners}).
+        \item Chia đều $\mathcal{D}$ thành $S$ phần đôi một không giao nhau.
+        \item Với mỗi mảnh, ta huấn luyện một mô hình độc lập. Các mô hình không được trao đổi gradient hay tham số cho nhau.
+        \item Mỗi điểm dữ liệu chỉ ảnh hưởng duy nhất một mô hình. Khi unlearning, ta giữ nguyên các mô hình không bị ảnh hưởng.
+        \item \textbf{Lợi ích \& Đánh đổi:} Chi phí huấn luyện lại giảm $S$ lần, nhưng số lượng dữ liệu trên mỗi shard cũng giảm tương ứng, có thể dẫn đến mô hình học yếu.
     \end{itemize}
 \end{frame}
-
-\begin{frame}{Thành phần 2: Isolation (Huấn luyện cô lập)}
-    \begin{center}
-        \begin{tikzpicture}[scale=0.84, transform shape]
-            % Pipeline 1
-            \node[slice, minimum width=2.1cm, minimum height=0.7cm] (d1) {Shard $\mathcal{D}_1$};
-            \node[box, above=0.6cm of d1, draw=teal!80!black, fill=teal!10, minimum width=2.1cm, font=\scriptsize] (sgd1) {Cập nhật trọng số\\$\nabla \mathcal{L}(\mathcal{D}_1)$};
-            \node[model, above=0.6cm of sgd1] (m1) {$M_1$};
-
-            % Pipeline 2
-            \node[slice, right=1.8cm of d1, minimum width=2.1cm, minimum height=0.7cm, draw=red!80!black, fill=red!12] (d2) {Shard $\mathcal{D}_2$ ($d_u$)};
-            \node[box, above=0.6cm of d2, draw=red!80!black, fill=red!10, minimum width=2.1cm, font=\scriptsize] (sgd2) {Cập nhật trọng số\\$\nabla \mathcal{L}(\mathcal{D}_2)$};
-            \node[model, above=0.6cm of sgd2, draw=red!80!black, fill=red!12] (m2) {$M_2$};
-
-            % Pipeline S
-            \node[slice, right=1.8cm of d2, minimum width=2.1cm, minimum height=0.7cm] (ds) {Shard $\mathcal{D}_S$};
-            \node[box, above=0.6cm of ds, draw=teal!80!black, fill=teal!10, minimum width=2.1cm, font=\scriptsize] (sgds) {Cập nhật trọng số\\$\nabla \mathcal{L}(\mathcal{D}_S)$};
-            \node[model, above=0.6cm of sgds] (ms) {$M_S$};
-
-            % Mũi tên nội bộ từng pipeline
-            \draw[arrow] (d1.north) -- (sgd1.south);
-            \draw[arrow] (sgd1.north) -- (m1.south);
-            \draw[arrow, draw=red!80!black] (d2.north) -- (sgd2.south);
-            \draw[arrow, draw=red!80!black] (sgd2.north) -- (m2.south);
-            \draw[arrow] (ds.north) -- (sgds.south);
-            \draw[arrow] (sgds.north) -- (ms.south);
-
-            % Tường ngăn cô lập giữa các pipeline
-            \draw[dashed, very thick, draw=uitblue] ($(sgd1.east)+(0.9cm,-1.3cm)$) -- ($(sgd1.east)+(0.9cm,1.6cm)$);
-            \draw[dashed, very thick, draw=uitblue] ($(sgd2.east)+(0.9cm,-1.3cm)$) -- ($(sgd2.east)+(0.9cm,1.6cm)$);
-
-            % Mũi tên gạch chéo cấm chia sẻ gradient
-            \draw[<->, >=Stealth, thick, draw=red!80!black, dashed] (sgd1.east) -- node[fill=white, font=\scriptsize\bfseries, text=red!80!black, inner sep=1.5pt] {$\times$ Không chia sẻ} (sgd2.west);
-            \draw[<->, >=Stealth, thick, draw=red!80!black, dashed] (sgd2.east) -- node[fill=white, font=\scriptsize\bfseries, text=red!80!black, inner sep=1.5pt] {$\times$ Không chia sẻ} (sgds.west);
-        \end{tikzpicture}
-    \end{center}
-    \vspace{-0.15cm}
-    \small
-    \begin{itemize}
-        \item \textbf{Độc lập hoàn toàn:} Khác với huấn luyện phân tán thông thường, các mô hình $M_k$ \textbf{không trao đổi gradient} hay tham số cho nhau.
-        \item \textbf{Đảm bảo tính chứng minh được (\textit{Provable Guarantee}):} Đóng góp của điểm dữ liệu $d_u \in \mathcal{D}_2$ bằng $0$ đối với mọi mô hình $M_k$ ($k \neq 2$).
-        \item \textbf{Dễ kiểm toán:} Chỉ cần huấn luyện lại duy nhất $M_2$ mà không làm sai lệch phân phối tham số của các mô hình còn lại.
-    \end{itemize}
-\end{frame}
-
-\begin{frame}{Thành phần 3: Slicing (Chia lát cắt \& Lưu Checkpoint)}
+\begin{frame}{3. Slicing}
     \begin{center}
         \begin{tikzpicture}[scale=0.82, transform shape]
             % Hàng trên: Dữ liệu tích lũy qua từng bước
@@ -386,324 +298,71 @@
     \vspace{-0.15cm}
     \small
     \begin{itemize}
-        \item \textbf{Điều kiện áp dụng:} Chỉ áp dụng được cho thuật toán học lặp có trạng thái (\textit{stateful iterative}) như SGD/DNN, Logistic Regression.
-        \item \textbf{Huấn luyện tăng tiến (\textit{Incremental}):} Chia mỗi shard $\mathcal{D}_k$ thành $R$ slice; lần lượt bổ sung từng slice và lưu trạng thái tham số ($M_{k,1}, \dots, M_{k,R}$) trước khi nạp slice mới.
-        \item \textbf{Hiệu chỉnh số epoch:} Đặt số epoch mỗi bước $e_i = e = \frac{2e'}{R+1}$ (tổng số epoch $e_{\text{tổng}} = Re = \frac{2R}{R+1}e'$) để giữ tổng thời gian huấn luyện ban đầu không đổi và không làm giảm độ chính xác. (Chứng minh ở slide sau)
-        \item \textbf{Lợi ích \& Đánh đổi:} Đánh đổi dung lượng ổ đĩa lưu checkpoint để tăng tốc độ unlearning lên tới $\frac{R+1}{2}\times$ (tổng hợp cùng sharding đạt $\frac{(R+1)S}{2}\times$).
+        \item Trong mỗi shard, chia thành $R$ slice.
+        \item Lần lượt bổ sung từng slice vào huấn luyện và lưu trạng thái tham số (checkpoint) trước khi nạp slice mới.
+        \item Mỗi điểm dữ liệu chỉ ảnh hưởng một khi slice chứa chúng được nạp vào. Khi unlearning, ta chỉ cần huấn luyện tiếp từ checkpoint xa nhất chưa bị ảnh hưởng, không huấn luyện lại từ đầu.
+        \item \textbf{Lợi ích \& Đánh đổi:} trung bình giảm chi phí đi $\frac{R+1}{2}$ lần (cùng với sharding đạt $\frac{(R+1)S}{2}$ lần), đổi lại bộ nhớ lưu trữ các checkpoint.
+        \item Ngoài ra ta cũng cần hiệu chỉnh số epoch (không ảnh hưởng đến thời gian huấn luyện) và không phải thuật toán học nào cũng áp dụng được.
     \end{itemize}
 \end{frame}
-
-\begin{frame}{Hiệu chỉnh số lượng Epoch trong Slicing}
-\scriptsize
-\setbeamerfont{block title}{size=\footnotesize}
-\setlength{\abovedisplayskip}{2pt}
-\setlength{\belowdisplayskip}{2pt}
-
-\begin{columns}[T, onlytextwidth]
-    % --- CỘT TRÁI: KHÁI NIỆM EPOCH & ĐẶT VẤN ĐỀ ---
-    \begin{column}{0.45\textwidth}
-        \begin{block}{1. Epoch là gì?}
-            \scriptsize
-            \begin{itemize}
-                \setlength{\itemsep}{2pt}
-                \item \textbf{Định nghĩa:} $1$ \textit{epoch} là một lượt thuật toán huấn luyện duyệt qua \textbf{toàn bộ} tập dữ liệu đang xét một lần (lan truyền thuận và cập nhật trọng số).
-                \item \textbf{Ý nghĩa:} Tổng số lượt mẫu dữ liệu duyệt qua quyết định mức độ hội tụ và thời gian huấn luyện.
-            \end{itemize}
-        \end{block}
-        \vspace{-0.15cm}
-        \begin{block}{2. Vấn đề khi chia lát cắt (Slicing)}
-            \scriptsize
-            \begin{itemize}
-                \setlength{\itemsep}{2pt}
-                \item Huấn luyện chuẩn trên mảnh $\mathcal{D}_k$ (kích thước $D$) trong $e'$ epoch duyệt qua $e'D$ mẫu.
-                \item Với Slicing, bước $i$ chỉ học trên $\frac{i}{R}D < D$ mẫu. Nếu giữ nguyên $e'$, mô hình sẽ học thiếu lượt và giảm độ chính xác.
-            \end{itemize}
-        \end{block}
-    \end{column}
-
-    % --- CỘT PHẢI: BIẾN ĐỔI TOÁN HỌC TỪNG BƯỚC ---
-    \begin{column}{0.52\textwidth}
-        \begin{block}{3. Thiết lập và Biến đổi công thức}
-            \scriptsize
-            Chọn số epoch mỗi bước bằng nhau ($e_i = e$, $i = 1, \dots, R$) để bảo toàn tổng số mẫu duyệt qua bằng $e'D$:
-            \setlength{\jot}{1pt}
-            \begin{align*}
-                e'D &= \sum_{i=1}^{R} \left(i \cdot \frac{D}{R}\right) e_i = \frac{eD}{R} \sum_{i=1}^{R} i && \text{(Thay $e_i = e$)} \\
-                    &= \frac{eD}{R} \cdot \frac{R(R+1)}{2} && \text{(Tổng cấp số cộng)} \\
-                    &= eD \cdot \frac{R+1}{2}
-            \end{align*}
-            Triệt tiêu $D$ ở hai vế, ta thu được số epoch mỗi bước và tổng số epoch $e_{\text{tổng}}$:
-            \[
-                \boxed{e_i = e = \frac{2e'}{R+1}} \quad \Longrightarrow \quad e_{\text{tổng}} = Re = \frac{2R}{R+1}e'
-            \]
-        \end{block}
-    \end{column}
-\end{columns}
-
-\vspace{0.05cm}
-\begin{exampleblock}{Nhận xét tiệm cận}
-    \scriptsize
-    Khi $R \to \infty$, số epoch mỗi bước $e_i = e = \frac{2e'}{R+1} \to 0$, trong khi hệ số $\frac{2R}{R+1} \to 2 \implies e_{\text{tổng}} = Re \to 2e'$. Tổng số epoch danh nghĩa tăng tối đa $2\times$, nhưng \textbf{thời gian huấn luyện ban đầu giữ nguyên} và đảm bảo độ chính xác hội tụ tương đương mô hình gốc.
-\end{exampleblock}
-\end{frame}
-
-\begin{frame}{Thành phần 4: Aggregation (Tổng hợp dự đoán)}
-\scriptsize
-\setbeamerfont{block title}{size=\footnotesize}
-\setlength{\abovedisplayskip}{2pt}
-\setlength{\belowdisplayskip}{2pt}
-
-\begin{columns}[T, onlytextwidth]
-    % --- CỘT TRÁI ---
-    \begin{column}{0.485\textwidth}
-        \begin{block}{1. Bỏ phiếu đa số (Majority Vote)}
-            \scriptsize
-            \begin{itemize}
-                \setlength{\itemsep}{2pt}
-                \item \textbf{Cách thức:} Mỗi mô hình $M_k$ chọn một nhãn cứng $\hat{y}_k = \arg\max_c P_k(y = c \mid x)$. Kết quả chung là lớp có nhiều phiếu nhất:
-                \[
-                    \hat{y} = \arg\max_{c \in \mathcal{Y}} \sum_{k=1}^{S} \mathbb{I}(\hat{y}_k = c)
-                \]
-                \item \textbf{Hạn chế:} Loại bỏ thông tin mức độ tự tin ở các lớp xếp sau (\textit{runner-up classes}), dễ giảm độ chính xác khi bài toán có nhiều lớp.
-            \end{itemize}
-        \end{block}
-    \end{column}
-
-    % --- CỘT PHẢI ---
-    \begin{column}{0.485\textwidth}
-        \begin{block}{2. Trung bình xác suất (Vector Averaging)}
-            \scriptsize
-            \begin{itemize}
-                \setlength{\itemsep}{2pt}
-                \item \textbf{Cách thức:} Lấy trung bình cộng vector xác suất đầu ra sau hàm softmax $p_k(x) \in \mathbb{R}^{|\mathcal{Y}|}$ của $S$ mô hình rồi chọn nhãn:
-                \[
-                    \hat{y} = \arg\max_{c \in \mathcal{Y}} \left( \frac{1}{S} \sum_{k=1}^{S} p_{k,c}(x) \right)
-                \]
-                \item \textbf{Ưu điểm:} Bảo toàn phân phối xác suất của các lớp phụ, nâng cao rõ rệt độ chính xác trên các tập dữ liệu nhiều lớp.
-            \end{itemize}
-        \end{block}
-    \end{column}
-\end{columns}
-
-\vspace{0.08cm}
-\begin{exampleblock}{Đảm bảo tương đương phân phối $\mathbb{D}_{\text{real}}$}
-    \scriptsize
-    Hai cơ chế trên là \textbf{toán tử cố định không học tham số từ dữ liệu} (phi tham số), nên không lưu vết $d_u$. Kết hợp tính \textbf{cô lập} (các mảnh khác giữ nguyên phân phối, mảnh chứa $d_u$ huấn luyện lại sạch từ checkpoint), phân phối đầu ra chung trùng khớp hoàn toàn với $\mathbb{D}_{\text{real}}$.
-\end{exampleblock}
-\end{frame}
-
-\begin{frame}{Quá trình Unlearning (Bước 1/5): Xác định vị trí $d_u$}
-    \begin{center}
-        \begin{tikzpicture}[scale=0.85, transform shape]
-            % Yêu cầu Unlearn ở trên cùng
-            \node[box, draw=red!80!black, fill=red!10, text=red!80!black, font=\small\bfseries] (req) {Yêu cầu xóa dữ liệu: Unlearn($d_u$)};
-
-            % Shard 2 (Trọng tâm - Chứa d_u, căn thẳng dưới req)
-            \node[del, below=1.8cm of req] (s22) {$d_u$};
-            \node[slice, left=0.05cm of s22] (s21) {$\mathcal{D}_{2,1}$};
-            \node[slice, right=0.05cm of s22] (s23) {$\dots$};
-            \node[slice, right=0.05cm of s23] (s2r) {$\mathcal{D}_{2,R}$};
-
-            % Khung bao các slice bị nhiễm từ s22 đến s2r
-            \begin{pgfonlayer}{background}
-                \node[draw=red!80!black, dashed, thick, rounded corners=3pt, fill=red!5, fit=(s22)(s2r), inner sep=3pt] (tainted) {};
-            \end{pgfonlayer}
-
-            \node[anchor=north, yshift=-0.2cm, font=\footnotesize\bfseries, text=red!80!black] (lbl2) at ($(s21.south west)!0.5!(s2r.south east)$) {Shard $\mathcal{D}_2$};
-            \node[model, below=0.65cm of lbl2, draw=red!80!black, fill=red!15] (m2) {$M_2$};
-            \node[below=0.1cm of m2, font=\scriptsize\bfseries, text=red!80!black] {Bị ảnh hưởng};
-
-            % Shard 1 (Bị làm mờ - Không ảnh hưởng)
-            \begin{scope}[opacity=0.45]
-                \node[slice, left=0.9cm of s21] (s1r) {$\mathcal{D}_{1,R}$};
-                \node[slice, left=0.05cm of s1r] (s13) {$\dots$};
-                \node[slice, left=0.05cm of s13] (s12) {$\mathcal{D}_{1,2}$};
-                \node[slice, left=0.05cm of s12] (s11) {$\mathcal{D}_{1,1}$};
-                \node[anchor=north, yshift=-0.2cm, font=\footnotesize] (lbl1) at ($(s11.south west)!0.5!(s1r.south east)$) {Shard $\mathcal{D}_1$};
-                \node[model] (m1) at (lbl1 |- m2) {$M_1$};
-                \draw[arrow] (lbl1.south) -- (m1.north);
-            \end{scope}
-            \node[below=0.1cm of m1, font=\scriptsize, text=teal!80!black] {\textbf{Không ảnh hưởng}};
-
-            % Shard S (Bị làm mờ - Không ảnh hưởng)
-            \begin{scope}[opacity=0.45]
-                \node[slice, right=1.4cm of s2r] (ss1) {$\mathcal{D}_{S,1}$};
-                \node[slice, right=0.05cm of ss1] (ss2) {$\mathcal{D}_{S,2}$};
-                \node[slice, right=0.05cm of ss2] (ss3) {$\dots$};
-                \node[slice, right=0.05cm of ss3] (ssr) {$\mathcal{D}_{S,R}$};
-                \node[anchor=north, yshift=-0.2cm, font=\footnotesize] (lbls) at ($(ss1.south west)!0.5!(ssr.south east)$) {Shard $\mathcal{D}_S$};
-                \node[model] (ms) at (lbls |- m2) {$M_S$};
-                \draw[arrow] (lbls.south) -- (ms.north);
-            \end{scope}
-            \node[below=0.1cm of ms, font=\scriptsize, text=teal!80!black] {\textbf{Không ảnh hưởng}};
-
-            % Dấu ... giữa Shard D2 và Shard DS (và giữa M2 và MS)
-            \node[font=\Large, text=black!55] (dots_s) at ($(tainted.east)!0.5!(ss1.west)$) {$\cdots$};
-            \node[font=\Large, text=black!55] (dots_m) at (dots_s |- m2) {$\cdots$};
-
-            % Mũi tên định vị
-            \draw[arrow, draw=red!80!black, very thick] (req.south) -- node[right, font=\scriptsize\bfseries, text=red!80!black] {Định vị tại Slice $\mathcal{D}_{2,2}$} (s22.north);
-            \draw[arrow, draw=red!80!black] (lbl2.south) -- (m2.north);
-        \end{tikzpicture}
-    \end{center}
-    \vspace{-0.2cm}
-    \small\textbf{Ý nghĩa:} Nhờ tính cô lập (\textit{Isolation}), chỉ mô hình $M_2$ chứa $d_u$ bị tác động; các mô hình $M_1, M_3, \dots, M_S$ hoàn toàn giữ nguyên.
-\end{frame}
-
-\begin{frame}{Quá trình Unlearning (Bước 2/5): Xóa $d_u$ \& Hủy Checkpoint}
-    \begin{center}
-        \begin{tikzpicture}[scale=0.88, transform shape]
-            % Hàng 1: Các Slices (đồng bộ chiều cao để căn đều cả hai hàng)
-            \node[clean, minimum width=1.4cm, minimum height=0.95cm] (sl1) {Slice $\mathcal{D}_{2,1}$};
-            \node[slice, right=1.1cm of sl1, minimum width=1.8cm, minimum height=0.95cm, draw=red!80!black, dashed] (sl2) {Slice $\mathcal{D}'_{2,2}$\\($\mathcal{D}_{2,2} \setminus \{d_u\}$)};
-            \node[slice, right=1.1cm of sl2, minimum width=1.1cm, minimum height=0.95cm] (sl3) {$\cdots$};
-            \node[slice, right=1.1cm of sl3, minimum width=1.5cm, minimum height=0.95cm] (slr) {Slice $\mathcal{D}_{2,R}$};
-
-            % Điểm du bị loại bỏ bay lên trên
-            \node[del, above=0.6cm of sl2, minimum width=1.0cm] (du) {Xóa $d_u$};
-            \draw[arrow, draw=red!80!black, dashed] (sl2.north) -- (du.south);
-
-            % Tiêu đề vùng zoom (căn giữa phía trên toàn sơ đồ, không đè lên nút Xóa d_u)
-            \coordinate (midtop) at ($(sl1.west)!0.5!(slr.east)$);
-            \node[font=\small\bfseries, text=uitblue, anchor=south, yshift=0.35cm] (title) at (midtop |- du.north) {Chi tiết tiến trình huấn luyện trên Shard $\mathcal{D}_2$};
-
-            % Hàng 2: Các Checkpoints đã lưu (khóa chung trục ngang với tâm c1 bằng toán tử |-)
-            \node[ckpt, below=1.1cm of sl1, draw=teal!80!black, fill=teal!15, minimum width=1.3cm] (c1) {$M_{2,1}$};
-            \node[ckpt, draw=red!80!black, fill=red!10, minimum width=1.3cm] (c2) at (sl2 |- c1) {$M_{2,2}$};
-            \node[ckpt, draw=red!80!black, fill=red!10, minimum width=1.1cm] (c3) at (sl3 |- c1) {$\cdots$};
-            \node[ckpt, draw=red!80!black, fill=red!10, minimum width=1.65cm] (cr) at (slr |- c1) {$M_{2,R} = M_2$};
-
-            % Mũi tên huấn luyện từ slice xuống checkpoint
-            \draw[arrow, draw=teal!80!black] (sl1.south) -- (c1.north);
-            \draw[arrow, draw=red!80!black] (sl2.south) -- (c2.north);
-            \draw[arrow, draw=red!80!black] (sl3.south) -- (c3.north);
-            \draw[arrow, draw=red!80!black] (slr.south) -- (cr.north);
-
-            % Mũi tên kế thừa trạng thái (thẳng hàng tuyệt đối)
-            \draw[arrow, draw=red!80!black] (c1.east) -- (c2.west);
-            \draw[arrow, draw=red!80!black] (c2.east) -- (c3.west);
-            \draw[arrow, draw=red!80!black] (c3.east) -- (cr.west);
-
-            % Gạch chéo đỏ lên các checkpoint bị nhiễm (giảm opacity để dễ đọc chữ)
-            \foreach \n in {c2, c3, cr} {
-                \draw[red!85!black, very thick, opacity=0.7] ($(\n.south west)+(-2pt,-2pt)$) -- ($(\n.north east)+(2pt,2pt)$);
-                \draw[red!85!black, very thick, opacity=0.7] ($(\n.north west)+(-2pt,2pt)$) -- ($(\n.south east)+(2pt,-2pt)$);
-            }
-
-            % Nhãn trạng thái bên dưới
-            \node[below=0.25cm of c1, font=\scriptsize\bfseries, text=teal!80!black, align=center] {Checkpoint sạch\\(Giữ lại)};
-            \coordinate (midbad) at ($(c2.south west)!0.5!(cr.south east)$);
-            \node[anchor=north, yshift=-0.25cm, font=\scriptsize\bfseries, text=red!80!black, align=center] at (midbad) {Các checkpoint bị nhiễm ảnh hưởng của $d_u$\\(Vô hiệu hóa \& Hủy bỏ)};
-        \end{tikzpicture}
-    \end{center}
-    \vspace{-0.1cm}
-    \small\textbf{Ý nghĩa:} Mọi trạng thái mô hình cập nhật từ Slice $\mathcal{D}_{2,2}$ trở đi đều đã học $d_u$, nên bắt buộc phải hủy bỏ.
-\end{frame}
-
-\begin{frame}{Quá trình Unlearning (Bước 3/5): Khôi phục Checkpoint (Rollback)}
-    \begin{center}
-        \begin{tikzpicture}[scale=0.88, transform shape]
-            % Tiến trình phía trên
-            \node[clean, minimum width=1.4cm, opacity=0.5] (sl1) {Slice $\mathcal{D}_{2,1}$\\(Đã học xong)};
-            \node[ckpt, right=1.3cm of sl1, draw=teal!80!black, fill=teal!20, very thick, minimum width=1.5cm] (active) {Trạng thái khởi đầu\\$M_{2,1}$};
-            \node[slice, right=1.3cm of active, minimum width=1.5cm] (sl2) {Slice $\mathcal{D}'_{2,2}$\\(Sẵn sàng học)};
-
-            \draw[arrow, dashed, opacity=0.5] (sl1.east) -- node[above, font=\scriptsize] {Bỏ qua} (active.west);
-            \draw[arrow, draw=uitblue] (active.east) -- (sl2.west);
-
-            % Kho lưu trữ Checkpoint ở phía dưới
-            \node[ckpt, below=1.6cm of sl1, draw=teal!80!black, fill=teal!25, very thick] (st1) {$M_{2,1}$};
-            \node[ckpt, right=0.5cm of st1, opacity=0.35] (st2) {$M_{2,2}$};
-            \node[right=0.35cm of st2, font=\bfseries, opacity=0.45] (stdots) {$\cdots$};
-            \node[ckpt, right=0.35cm of stdots, opacity=0.35] (str) {$M_{2,R}$};
-
-            \begin{pgfonlayer}{background}
-                \node[draw=uitblue, thick, rounded corners=4pt, fill=uitblue!5, fit=(st1)(st2)(stdots)(str), inner sep=8pt, label={[font=\footnotesize\bfseries, text=uitblue]below:Bộ nhớ lưu trữ Checkpoints (Storage)}] (storage) {};
-            \end{pgfonlayer}
-
-            % Mũi tên Rollback từ Storage lên Active
-            \draw[->, >=Stealth, very thick, draw=teal!80!black] (st1.north) |- node[pos=0.25, right, font=\footnotesize\bfseries, text=teal!80!black, align=left] {Rollback:\\Tải lại trọng số $M_{2,1}$} (active.south west);
-        \end{tikzpicture}
-    \end{center}
-    \vspace{0.1cm}
-    \small\textbf{Ý nghĩa:} Nhờ kỹ thuật \textit{Slicing}, hệ thống không cần huấn luyện lại từ đầu (khởi tạo ngẫu nhiên) mà quay lui về trạng thái sạch $M_{2,1}$ ngay trước khi gặp $d_u$.
-\end{frame}
-
-\begin{frame}{Quá trình Unlearning (Bước 4/5): Huấn luyện lại tuần tự}
-    \begin{center}
-        \begin{tikzpicture}[scale=0.85, transform shape]
-            % Phần tiết kiệm (bên trái)
-            \node[clean, minimum width=1.3cm, opacity=0.45] (sl1) {Slice $\mathcal{D}_{2,1}$};
-            \node[ckpt, below=0.9cm of sl1, draw=teal!80!black, fill=teal!20, thick] (c1) {$M_{2,1}$};
-            \node[below=0.15cm of c1, font=\scriptsize, text=teal!80!black, align=center] {Đã khôi phục\\(Không train lại)};
-
-            % Phần huấn luyện lại (bên phải)
-            \node[slice, right=1.3cm of sl1, minimum width=1.4cm] (sl2) {Slice $\mathcal{D}'_{2,2}$};
-            \node[ckpt, below=0.9cm of sl2, draw=orange!90!black, fill=orange!20, thick] (c2) {$M'_{2,2}$};
-
-            \node[slice, right=1.1cm of sl2, minimum width=1.1cm] (sl3) {$\dots$};
-            \node[ckpt, below=0.9cm of sl3, draw=orange!90!black, fill=orange!20, thick] (c3) {$\dots$};
-
-            \node[slice, right=1.1cm of sl3, minimum width=1.3cm] (slr) {Slice $\mathcal{D}_{2,R}$};
-            \node[model, below=0.8cm of slr, draw=teal!80!black, fill=teal!25, very thick] (m2new) {$M'_2$};
-
-            % Khung bao vùng Retrain
-            \begin{pgfonlayer}{background}
-                \node[draw=orange!80!black, dashed, thick, rounded corners=4pt, fill=orange!5, fit=(sl2)(slr)(c2)(m2new), inner sep=6pt, label={[font=\footnotesize\bfseries, text=orange!85!black]above:Chỉ huấn luyện lại trên các slice từ vị trí $d_u$ trở về sau}] {};
-            \end{pgfonlayer}
-
-            % Mũi tên luồng huấn luyện
-            \draw[arrow, draw=orange!90!black, thick] (c1.east) -- (c2.west);
-            \draw[arrow, draw=orange!90!black, thick] (sl2.south) -- (c2.north);
-            \draw[arrow, draw=orange!90!black, thick] (c2.east) -- (c3.west);
-            \draw[arrow, draw=orange!90!black, thick] (sl3.south) -- (c3.north);
-            \draw[arrow, draw=orange!90!black, thick] (c3.east) -- (m2new.west);
-            \draw[arrow, draw=orange!90!black, thick] (slr.south) -- (m2new.north);
-        \end{tikzpicture}
-    \end{center}
-    \vspace{-0.1cm}
-    \small\textbf{Ý nghĩa:} Mô hình $M'_2$ được huấn luyện tăng tiến (\textit{incremental}) trên tập dữ liệu sạch $\mathcal{D}_{2,1} \cup \mathcal{D}'_{2,2} \cup \dots \cup \mathcal{D}_{2,R}$ và lưu lại các checkpoint mới.
-\end{frame}
-
-\begin{frame}{Quá trình Unlearning (Bước 5/5): Cập nhật \& Tổng hợp dự đoán}
-    \begin{center}
-        \begin{tikzpicture}[scale=0.82, transform shape]
-            % Các Shards phía dưới
-            \node[slice, minimum width=2.0cm] (d1) {Shard $\mathcal{D}_1$};
-            \node[slice, right=1.2cm of d1, minimum width=2.2cm, draw=teal!80!black, fill=teal!15] (d2) {Shard $\mathcal{D}'_2$ ($\setminus \{d_u\}$)};
-            \node[slice, right=1.6cm of d2, minimum width=2.0cm] (ds) {Shard $\mathcal{D}_S$};
-
-            % Các mô hình thành phần (khóa cùng hàng ngang với m1 bằng toán tử |-)
-            \node[model, above=0.85cm of d1] (m1) {$M_1$};
-            \node[model, draw=teal!80!black, fill=teal!30, very thick] (m2) at (d2 |- m1) {$M'_2$};
-            \node[model] (ms) at (ds |- m1) {$M_S$};
-
-            % Dấu ... giữa Shard D_2 và Shard D_S (và giữa M'_2 và M_S)
-            \node[font=\Large, text=black!55] (dots_s) at ($(d2.east)!0.5!(ds.west)$) {$\cdots$};
-            \node[font=\Large, text=black!55] (dots_m) at (dots_s |- m2) {$\cdots$};
-
-            % Nhãn trạng thái mô hình (chuyển nhãn M'_2 sang trái để không đè lên dấu ...)
-            \node[left=0.15cm of m1, font=\scriptsize, text=black!65] {Giữ nguyên};
-            \node[left=0.15cm of m2, font=\scriptsize\bfseries, text=teal!80!black, align=right] {Mô hình mới\\(Đã xóa $d_u$)};
-            \node[right=0.15cm of ms, font=\scriptsize, text=black!65] {Giữ nguyên};
-
-            % Aggregation & Output
-            \node[ellipse, draw=uitblue, fill=uitblue!15, thick, minimum width=2.4cm, minimum height=0.85cm, font=\small\bfseries, above=0.95cm of m2] (agg) {Aggregation};
-            \node[box, right=0.9cm of agg, fill=teal!15, draw=teal!80!black] (out) {\textbf{Dự đoán đầu ra}\\(0\% ảnh hưởng từ $d_u$)};
-
-            % Mũi tên kết nối
-            \draw[arrow] (d1.north) -- (m1.south);
-            \draw[arrow, draw=teal!80!black, thick] (d2.north) -- (m2.south);
-            \draw[arrow] (ds.north) -- (ms.south);
-
-            \draw[arrow] (m1.north) -- (agg.south west);
-            \draw[arrow, draw=teal!80!black, very thick] (m2.north) -- (agg.south);
-            \draw[arrow] (ms.north) -- (agg.south east);
-            \draw[arrow, thick] (agg.east) -- (out.west);
-        \end{tikzpicture}
-    \end{center}
-    \vspace{-0.1cm}
-    \small\textbf{Ý nghĩa:} Mô hình mới $M'_2$ thay thế $M_2$ trong hệ thống. Kết quả tổng hợp (\textit{Majority Vote} hoặc trung bình vector xác suất) đảm bảo loại bỏ hoàn toàn dấu vết của $d_u$.
+\begin{frame}{4. Aggregation}
+    \vspace{-0.35cm}
+    \begin{columns}
+        \begin{column}{0.47\textwidth}
+            \begin{block}{Bỏ phiếu đa số}
+                \begin{itemize}
+                    \item Mỗi mô hình trong $S$ mô hình chọn một lớp. Kết quả cuối cùng là lớp được chọn nhiều nhất.
+                    \item Ví dụ:
+                    \[
+                        \hat{y_1}=1,
+                        \hat{y_2}=0,
+                        \hat{y_3}=1,
+                        \hat{y_4}=1,
+                        \hat{y_5}=0
+                    \]
+                    \[
+                        \implies \hat{y}=1
+                    \]
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \begin{block}{Trung bình xác suất}
+                \begin{itemize}
+                    \item Lấy trung bình cộng vector dự đoán của $S$ mô hình rồi chọn lớp có xác suất cao nhất.
+                    \item Ví dụ:
+                    \vspace{-0.1cm}
+                    \[
+                        \hat{y_1}=\begin{bmatrix}
+                        \textbf{0.5} \\
+                        0.1 \\
+                        0.4
+                        \end{bmatrix},
+                        \hat{y_2}=\begin{bmatrix}
+                        \textbf{0.6} \\
+                        0.05 \\
+                        0.35
+                        \end{bmatrix},
+                        \hat{y_3}=\begin{bmatrix}
+                        0.05 \\
+                        0.05 \\
+                        \textbf{0.9}
+                        \end{bmatrix}
+                    \]
+                    \[
+                        \implies \hat{y}=\begin{bmatrix}
+                        23/60 \\
+                        4/60 \\
+                        \textbf{33/60}
+                        \end{bmatrix}
+                    \]
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \begin{exampleblock}{Thỏa mãn yêu cầu unlearning}       
+        Hai cơ chế trên không học tham số từ dữ liệu. Cùng với việc điểm dữ liệu cần xóa bị cô lập ở một mảnh và slicing huấn luyện lại từ checkpoint không bị ảnh hưởng, ta kết luận được rằng mô hình không chịu tác động của điểm dữ liệu bị xóa nữa, nên phần phối đầu ra khớp hoàn toàn với $\mathbb{D}_{\text{real}}$.
+    \end{exampleblock}
 \end{frame}
 
 % ==================== SECTION 4: PHÂN TÍCH TOÁN HỌC CHI PHÍ THỜI GIAN ====================
@@ -1538,20 +1197,20 @@
 % ==================== SECTION 6: KẾT LUẬN ====================
 \section{Kết luận và Hướng phát triển}
 
-\begin{frame}{Kết luận và Hướng nghiên cứu tiếp theo}
-    \begin{block}{Tổng kết đóng góp của SISA Training}
+\begin{frame}{Kết luận và Hướng phát triển}
+    \begin{block}{Tổng kết đóng góp của phương pháp huán luyện SISA}
         \begin{itemize}
-            \item Cung cấp cơ chế xóa học \textbf{chứng minh được}, \textbf{không phụ thuộc kiến trúc mô hình} và dễ dàng tích hợp vào hạ tầng huấn luyện hiện có.
-            \item Đánh đổi chi phí lưu trữ đĩa cứng giá rẻ (lưu checkpoint theo lát cắt) để tiết kiệm đáng kể thời gian tính toán GPU khi vá lỗi dữ liệu hoặc xử lý dữ liệu lỗi thời, nhiễm bẩn.
-            \item Hoạt động với ngưỡng giới hạn có lợi $K < 3S$ và tối ưu khi $K \ll S$, tiệm cận an toàn về đường cơ sở khi số lượng yêu cầu xóa tăng cao.
+            \item Cung cấp cơ chế unlearning chứng minh được, dễ hiểu, hiệu quả, có thể tích hợp vào các hệ thống hiện có.
+            \item Đánh đổi bộ nhớ và một chút độ chính xác để tiết kiệm thời gian huấn luyện lại.
+            \item Hoạt động tối ưu khi $K \ll S$, tiệm cận về baseline khi số lượng yêu cầu xóa tăng cao.
         \end{itemize}
     \end{block}
     %\vspace{0.025cm}
-    \begin{exampleblock}{Ba hướng mở rộng trong tương lai}
+    \begin{exampleblock}{3 hướng mở rộng trong tương lai}
         \begin{enumerate}
-            \item \textbf{Data Replication:} Sao chép có chọn lọc các mẫu dữ liệu đại diện giữa các mảnh để cải thiện độ chính xác của các bộ học yếu.
-            \item \textbf{Core-set Selection:} Lựa chọn tập dữ liệu lõi nhằm thu nhỏ kích thước mẫu cần huấn luyện lại trong mỗi lát cắt.
-            \item \textbf{Verified Unlearning:} Kết hợp các giao thức kiểm chứng mật mã giúp xác minh tính trung thực của quá trình xóa học trong môi trường không tin cậy.
+            \item \textbf{Data Replication:} Sao chép có chọn lọc dữ liệu giữa các shard để cải thiện độ chính xác
+            \item \textbf{Core-set Selection:} Chỉ sử dụng một phần của bộ dữ liệu để giảm chi phí huấn luyện lại.
+            \item \textbf{Verified Unlearning:} Kết hợp các giao thức kiểm chứng mật mã giúp xác minh tính trung thực của quá trình unlearning trong môi trường không tin cậy.
         \end{enumerate}
     \end{exampleblock}
 \end{frame}

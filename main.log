@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  21 DEC 2026 00:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  22 DEC 2026 02:24
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1192,7 +1192,7 @@ Dictionary: translator-theorem-dictionary, Language: English
 Package pgfplots notification 'compat/show suggested version=true': document has been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 (main.nav)
-<uit.png, id=50, 526.96875pt x 526.96875pt>
+<uit.png, id=46, 526.96875pt x 526.96875pt>
 File: uit.png Graphic file (type png)
 <use uit.png>
 Package pdftex.def Info: uit.png  used on input line 62.
@@ -1203,46 +1203,25 @@ Package pdftex.def Info: uit.png  used on input line 62.
 
 ] (main.toc) [3
 
+] [4
+
+] [5
+
 ]
-
-LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <10> not available
-(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 95.
-
-LaTeX Font Info:    Trying to load font information for U+msa on input line 95.
-(D:\Applications\MiKTeX\tex/latex/amsfonts\umsa.fd
+LaTeX Font Info:    Trying to load font information for U+msa on input line 144.
+ (D:\Applications\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 95.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 144.
  (D:\Applications\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 95.
+LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 144.
  (D:\Applications\MiKTeX\tex/latex/sansmathaccent\ot1mathkerncmss.fd
 File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/mathkerncmss.
-) [4
+) [6
 
-] (main.toc) [5
-
-]
-
-LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <9> not available
-(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 156.
-
-
-LaTeX Font Warning: Font shape `T5/cmss/bx/it' undefined
-(Font)              using `T5/cmss/bx/n' instead on input line 156.
-
-
-LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <7> not available
-(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 156.
-
-[6
-
-]
-Overfull \vbox (5.08614pt too high) detected at line 203
- []
-
-[7
+] [7
 
 ] (main.toc) [8
 
@@ -1252,147 +1231,142 @@ Overfull \vbox (5.08614pt too high) detected at line 203
 
 ] [11
 
-] [12
+]
+Overfull \vbox (7.99991pt too high) detected at line 366
+ []
 
-] [13
+[12
 
-] [14
-
-] [15
-
-] [16
-
-] [17
-
-] [18
-
-] [19
-
-] (main.toc) [20
+] (main.toc) [13
 
 ]
-<tuyen_tinh_1.png, id=271, 389.65575pt x 343.2825pt>
+
+LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <10> not available
+(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 389.
+
+<tuyen_tinh_1.png, id=199, 389.65575pt x 343.2825pt>
 File: tuyen_tinh_1.png Graphic file (type png)
 <use tuyen_tinh_1.png>
-Package pdftex.def Info: tuyen_tinh_1.png  used on input line 730.
+Package pdftex.def Info: tuyen_tinh_1.png  used on input line 389.
 (pdftex.def)             Requested size: 100.11896pt x 88.20372pt.
-<tuyen_tinh_2.png, id=272, 389.65575pt x 343.2825pt>
+<tuyen_tinh_2.png, id=200, 389.65575pt x 343.2825pt>
 File: tuyen_tinh_2.png Graphic file (type png)
 <use tuyen_tinh_2.png>
-Package pdftex.def Info: tuyen_tinh_2.png  used on input line 730.
+Package pdftex.def Info: tuyen_tinh_2.png  used on input line 389.
 (pdftex.def)             Requested size: 100.11896pt x 88.20372pt.
- [21
+[14
 
  <./tuyen_tinh_1.png> <./tuyen_tinh_2.png>]
 
 LaTeX Font Warning: Font shape `T5/cmss/b/n' undefined
-(Font)              using `T5/cmss/m/n' instead on input line 788.
+(Font)              using `T5/cmss/m/n' instead on input line 447.
 
 
-Overfull \vbox (6.15173pt too high) detected at line 788
+Overfull \vbox (6.15173pt too high) detected at line 447
  []
 
-[22
+[15
 
 ]
-Overfull \vbox (3.91522pt too high) detected at line 824
+Overfull \vbox (3.91522pt too high) detected at line 483
  []
 
-[23
+[16
 
 ]
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <7> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 918.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 577.
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 918.
-<TN1.png, id=296, 821.7099pt x 301.3659pt>
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 577.
+<TN1.png, id=228, 821.7099pt x 301.3659pt>
 File: TN1.png Graphic file (type png)
 <use TN1.png>
-Package pdftex.def Info: TN1.png  used on input line 918.
+Package pdftex.def Info: TN1.png  used on input line 577.
 (pdftex.def)             Requested size: 240.4965pt x 88.2032pt.
-LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 918.
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 577.
  (D:\Applications\MiKTeX\tex/latex/vntex\t5cmtt.fd
 File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
-) [24
+) [17
 
  <./TN1.png>]
-LaTeX Font Info:    Trying to load font information for U+euf on input line 954.
+LaTeX Font Info:    Trying to load font information for U+euf on input line 613.
  (D:\Applications\MiKTeX\tex/latex/amsfonts\ueuf.fd
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
-) [25
+) [18
 
-] [26
+] [19
 
 ]
-<TN2_repaired.png, id=326, 2055.68pt x 751.80875pt>
+<TN2_repaired.png, id=258, 2055.68pt x 751.80875pt>
 File: TN2_repaired.png Graphic file (type png)
 <use TN2_repaired.png>
-Package pdftex.def Info: TN2_repaired.png  used on input line 1064.
+Package pdftex.def Info: TN2_repaired.png  used on input line 723.
 (pdftex.def)             Requested size: 243.72244pt x 89.13481pt.
- [27
+ [20
 
- <./TN2_repaired.png>] [28
+ <./TN2_repaired.png>] [21
 
-] [29
+] [22
 
 ]
-<TN3_repaired.png, id=350, 2055.68pt x 753.81625pt>
+<TN3_repaired.png, id=282, 2055.68pt x 753.81625pt>
 File: TN3_repaired.png Graphic file (type png)
 <use TN3_repaired.png>
-Package pdftex.def Info: TN3_repaired.png  used on input line 1210.
+Package pdftex.def Info: TN3_repaired.png  used on input line 869.
 (pdftex.def)             Requested size: 282.89996pt x 103.7392pt.
- [30
+ [23
 
  <./TN3_repaired.png>]
-Overfull \vbox (10.11757pt too high) detected at line 1250
+Overfull \vbox (10.11757pt too high) detected at line 909
  []
 
-[31
+[24
+
+] [25
+
+]
+<TN4_repaired.png, id=306, 820.5054pt x 301.3659pt>
+File: TN4_repaired.png Graphic file (type png)
+<use TN4_repaired.png>
+Package pdftex.def Info: TN4_repaired.png  used on input line 1021.
+(pdftex.def)             Requested size: 282.89938pt x 103.90697pt.
+ [26
+
+ <./TN4_repaired.png>]
+
+LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <7> not available
+(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 1123.
+
+[27
+
+] (main.toc) [28
+
+]
+<TN_paper_all_1.png, id=335, 272.217pt x 145.14224pt>
+File: TN_paper_all_1.png Graphic file (type png)
+<use TN_paper_all_1.png>
+Package pdftex.def Info: TN_paper_all_1.png  used on input line 1159.
+(pdftex.def)             Requested size: 200.21518pt x 106.75688pt.
+<TN_paper_all_2.png, id=336, 292.6935pt x 152.36925pt>
+File: TN_paper_all_2.png Graphic file (type png)
+<use TN_paper_all_2.png>
+Package pdftex.def Info: TN_paper_all_2.png  used on input line 1159.
+(pdftex.def)             Requested size: 200.21518pt x 104.22815pt.
+ [29
+
+ <./TN_paper_all_1.png> <./TN_paper_all_2.png>]
+<TN_all_repaired.png, id=346, 1896.08376pt x 1678.27pt>
+File: TN_all_repaired.png Graphic file (type png)
+<use TN_all_repaired.png>
+Package pdftex.def Info: TN_all_repaired.png  used on input line 1195.
+(pdftex.def)             Requested size: 226.32875pt x 200.30815pt.
+ [30
+
+ <./TN_all_repaired.png>] (main.toc) [31
 
 ] [32
 
-]
-<TN4_repaired.png, id=374, 820.5054pt x 301.3659pt>
-File: TN4_repaired.png Graphic file (type png)
-<use TN4_repaired.png>
-Package pdftex.def Info: TN4_repaired.png  used on input line 1362.
-(pdftex.def)             Requested size: 282.89938pt x 103.90697pt.
- [33
-
- <./TN4_repaired.png>] [34
-
-] (main.toc) [35
-
-]
-<TN_paper_all_1.png, id=403, 272.217pt x 145.14224pt>
-File: TN_paper_all_1.png Graphic file (type png)
-<use TN_paper_all_1.png>
-Package pdftex.def Info: TN_paper_all_1.png  used on input line 1500.
-(pdftex.def)             Requested size: 200.21518pt x 106.75688pt.
-<TN_paper_all_2.png, id=404, 292.6935pt x 152.36925pt>
-File: TN_paper_all_2.png Graphic file (type png)
-<use TN_paper_all_2.png>
-Package pdftex.def Info: TN_paper_all_2.png  used on input line 1500.
-(pdftex.def)             Requested size: 200.21518pt x 104.22815pt.
- [36
-
- <./TN_paper_all_1.png> <./TN_paper_all_2.png>]
-<TN_all_repaired.png, id=414, 1896.08376pt x 1678.27pt>
-File: TN_all_repaired.png Graphic file (type png)
-<use TN_all_repaired.png>
-Package pdftex.def Info: TN_all_repaired.png  used on input line 1536.
-(pdftex.def)             Requested size: 226.32875pt x 200.30815pt.
- [37
-
- <./TN_all_repaired.png>] (main.toc) [38
-
-]
-Overfull \vbox (6.35213pt too high) detected at line 1557
- []
-
-[39
-
-] [40
+] [33
 
 ]
 \tf@nav=\write6
@@ -1414,20 +1388,20 @@ L3 programming layer <2025-12-24>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 5A5297570337884534AD93E92C335F5E;1151.
+(rerunfilecheck)             Checksum: DE9D5E59BCBBB2485AC2EA2BB54FA790;976.
  ) 
 Here is how much of TeX's memory you used:
- 41033 strings out of 467871
- 942069 string characters out of 5428966
- 1494318 words of memory out of 5000000
- 69050 multiletter control sequences out of 15000+600000
- 666229 words of font info for 120 fonts, out of 8000000 for 9000
+ 40689 strings out of 467871
+ 936850 string characters out of 5428966
+ 1488988 words of memory out of 5000000
+ 68727 multiletter control sequences out of 15000+600000
+ 663268 words of font info for 112 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,22n,123p,791b,1227s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmbsy7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmss8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmss9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi12.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/euler/eufm10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/euler/eufm7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm7.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnr5.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss12.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss8.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss9.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssbx10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi8.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi9.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vntt8.pfb>
-Output written on main.pdf (40 pages, 1928927 bytes).
+ 128i,22n,123p,791b,1200s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmbsy7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmss8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmss9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/euler/eufm10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/euler/eufm7.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm5.pfb><D:/Applications/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm7.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnr5.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss12.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss8.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnss9.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssbx10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi10.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vnssi8.pfb><D:/Applications/MiKTeX/fonts/type1/vntex/vnr/vntt8.pfb>
+Output written on main.pdf (33 pages, 1849783 bytes).
 PDF statistics:
- 622 PDF objects out of 1000 (max. 8388607)
- 87 named destinations out of 1000 (max. 500000)
- 219 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 535 PDF objects out of 1000 (max. 8388607)
+ 72 named destinations out of 1000 (max. 500000)
+ 211 words of extra memory for PDF output out of 10000 (max. 10000000)
 

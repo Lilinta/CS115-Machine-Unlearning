@@ -372,13 +372,13 @@
     \begin{columns}[c]
         \begin{column}{0.48\textwidth}
             \begin{block}{Giả thiết thực nghiệm cốt lõi}
-                Kiểm chứng trên phần cứng thực tế (tập SVHN và Purchase) cho thấy thời gian huấn luyện lại \textbf{tỉ lệ thuận tuyến tính} với số lượng mẫu dữ liệu phải duyệt qua.
+                Thời gian huấn luyện tỉ lệ thuận với số lượng mẫu dữ liệu.
             \end{block}
-            \vspace{0.2cm}
-            \begin{itemize}
-                \item Quy đổi bài toán đo lường thời gian thực thi phụ thuộc phần cứng thành bài toán giải tích tính \textbf{kỳ vọng số điểm dữ liệu phải huấn luyện lại} $\mathbb{E}[C]$.
-                \item Khảo sát độc lập và kết hợp hai chiến lược: \textbf{Sharding} và \textbf{Slicing} dưới hai chế độ xử lý (\textit{Sequential} và \textit{Batch}).
-            \end{itemize}
+            \vspace{0.3cm}
+            \[
+                \frac{\mathbb{E}[T(C)]}{T(N)} \approx \frac{\mathbb{E}[\alpha \cdot C]}{\alpha \cdot N} = \frac{\alpha \cdot \mathbb{E}[C]}{\alpha \cdot N} = \frac{\mathbb{E}[C]}{N}
+            \]
+            Trong đó C là số điểm dữ liệu cần huấn luyện lại và N là tổ số mẫu dữ liệu.
         \end{column}
         \begin{column}{0.50\textwidth}
             \centering
@@ -397,7 +397,9 @@
 \setlength{\abovedisplayskip}{2pt}
 \setlength{\belowdisplayskip}{2pt}
 
-\begin{block}{1. Cơ chế xử lý tuần tự và Phân phối xác suất của $J_{i-1}$}
+\begin{block}{1. Phân phối xác suất}
+    \scriptsize
+    Gọi $J_{i-1}$ là số điểm dữ liệu đã xóa trước đó của lô mà truy vấn thứ i rơi vào.\newline
     \scriptsize
     Các yêu cầu $u_1, \dots, u_K$ xử lý lần lượt. Tại bước $i$, $u_i$ rơi vào $\mathcal{D}_k$; trong $i-1$ yêu cầu trước, mỗi điểm rơi vào $\mathcal{D}_k$ với xác suất $\frac{1}{S} \implies J_{i-1} \sim B\left(i-1, \frac{1}{S}\right)$:
     \[
@@ -405,37 +407,13 @@
     \]
     \vspace{-0.15cm}
     \begin{center}
-    \begin{tikzpicture}[
-        scale=0.66, transform shape,
-        req/.style={circle, draw=red!75!black, fill=red!12, thick, minimum size=0.45cm, inner sep=0pt, font=\scriptsize\bfseries},
-        shard/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=2pt, minimum width=1.9cm, minimum height=0.75cm, align=center, font=\scriptsize},
-        target/.style={rectangle, draw=orange!85!black, fill=orange!10, thick, rounded corners=2pt, minimum width=3.5cm, minimum height=0.75cm, align=center, font=\scriptsize},
-        arr/.style={-{Stealth[scale=0.75]}, thick}
-    ]
-        \draw[-{Stealth[scale=0.85]}, thick, gray!70!black] (-4.5, 1.15) -- (4.7, 1.15) node[right, font=\scriptsize\bfseries, text=black] {Thời gian};
-        \node[req] (u1) at (-3.5, 1.15) {$u_1$};
-        \node[req] (u2) at (-2.1, 1.15) {$u_2$};
-        \node[font=\small\bfseries] at (-0.85, 1.15) {$\cdots$};
-        \node[req] (ui1) at (0.4, 1.15) {$u_{i-1}$};
-        \node[req, fill=orange!30, draw=orange!85!black] (ui) at (2.8, 1.15) {$u_i$};
-
-        \node[shard] (s1) at (-3.6, -0.25) {\textbf{Shard $\mathcal{D}_1$}};
-        \node[font=\small\bfseries] at (-2.2, -0.25) {$\cdots$};
-        \node[target] (sk) at (0.3, -0.25) {\textbf{Shard $\mathcal{D}_k$} (đã mất \textcolor{red!75!black}{$J_{i-1}$} + \textcolor{orange!85!black}{$1$})\\ Còn train lại: $\mathbf{\frac{N}{S} - 1 - J_{i-1}}$};
-        \node[font=\small\bfseries] at (2.45, -0.25) {$\cdots$};
-        \node[shard] (ss) at (3.8, -0.25) {\textbf{Shard $\mathcal{D}_S$}};
-
-        \draw[arr, dashed, gray!75!black] (u1) -- (s1.north);
-        \draw[arr, dashed, red!75!black] (u2) -- (sk.148) node[midway, left, font=\tiny, text=red!75!black] {$p=\frac{1}{S}$};
-        \draw[arr, dashed, red!75!black] (ui1) -- (sk.85) node[midway, right, font=\tiny, text=red!75!black] {$p=\frac{1}{S}$};
-        \draw[arr, orange!85!black] (ui) -- (sk.32) node[midway, right, font=\tiny\bfseries, text=orange!85!black] {Xóa tại bước $i$};
-    \end{tikzpicture}
+    
     \end{center}
     \vspace{-0.18cm}
 \end{block}
 
 \vspace{-0.1cm}
-\begin{block}{2. Chứng minh tường minh kỳ vọng $\mathbb{E}[J_{i-1}] = \frac{i-1}{S}$}
+\begin{block}{2. Giá trị kì vọng của $\mathbb{E}[J_{i-1}]$}
     \scriptsize
     Áp dụng công thức kỳ vọng, đồng nhất thức $j\binom{i-1}{j} = (i-1)\binom{i-2}{j-1}$ và đặt chỉ số phụ $m = j - 1$:
     \setlength{\jot}{1pt}
@@ -486,68 +464,11 @@
 % =====================================================================
 \begin{frame}{Sharding: Minh họa và Thực nghiệm chế độ xử lý tuần tự}
 \scriptsize
+Kiểm chứng giữa lý thuyết đã kết luận và thực tế:\newline
+    - S = 5: nhanh gấp 4,4 lần\newline
+    - S = 10: nhanh gấp 10,5 lần\newline
+    - S = 20: nhanh gấp 22.2 lần\newline 
 \setbeamerfont{block title}{size=\footnotesize}
-
-% --- PHẦN TRÊN: SƠ ĐỒ CƠ CHẾ XỬ LÝ TUẦN TỰ ---
-{\centering
-\begin{tikzpicture}[
-    scale=0.85, transform shape,
-    shard/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=2pt, minimum width=2.6cm, minimum height=0.46cm, align=center, font=\scriptsize},
-    shard_hit/.style={rectangle, draw=red!80!black, fill=red!8, thick, rounded corners=2pt, minimum width=2.6cm, minimum height=0.46cm, align=center, font=\scriptsize},
-    model_ok/.style={rectangle, draw=teal!75!black, fill=teal!10, rounded corners=2pt, minimum width=1.6cm, minimum height=0.40cm, align=center, font=\scriptsize},
-    model_re/.style={rectangle, draw=orange!85!black, fill=orange!20, thick, rounded corners=2pt, minimum width=1.6cm, minimum height=0.40cm, align=center, font=\scriptsize\bfseries},
-    stepbox/.style={rectangle, draw=gray!50, dashed, rounded corners=4pt, inner sep=4pt},
-    arr/.style={-{Stealth[scale=0.75]}, thick}
-]
-
-% BƯỚC 1: XÓA u_1
-\node[font=\scriptsize\bfseries, text=blue!80!black] (t1) at (-4.9, 2.08) {Bước 1: Xóa $u_1 \in \mathcal{D}_1$};
-\node[shard_hit] (s1_1) at (-4.9, 1.32) {$\mathcal{D}_1$: \textcolor{red!80!black}{$\boldsymbol{\times}_{u_1}$} $\bullet\bullet\bullet\bullet$};
-\node[model_re]  (m1_1) at (-4.9, 0.65) {$M'_1$ (Train)};
-\node[shard]     (s1_2) at (-4.9, -0.02) {$\mathcal{D}_2$: $\bullet\bullet\bullet\bullet\bullet$};
-\node[model_ok]  (m1_2) at (-4.9, -0.66) {$M_2$ (Giữ)};
-\node[shard]     (s1_3) at (-4.9, -1.32) {$\mathcal{D}_3$: $\bullet\bullet\bullet\bullet\bullet$};
-\node[model_ok]  (m1_3) at (-4.9, -1.96) {$M_3$ (Giữ)};
-\draw[arr, orange!85!black] (s1_1.south) -- (m1_1.north);
-\draw[arr, teal!75!black]   (s1_2.south) -- (m1_2.north);
-\draw[arr, teal!75!black]   (s1_3.south) -- (m1_3.north);
-\node[stepbox, fit=(t1)(s1_1)(m1_3)] (box1) {};
-
-% BƯỚC 2: XÓA u_2
-\node[font=\scriptsize\bfseries, text=blue!80!black] (t2) at (-0.8, 2.08) {Bước 2: Xóa $u_2 \in \mathcal{D}_2$};
-\node[shard]     (s2_1) at (-0.8, 1.32) {$\mathcal{D}_1$: $\times$ $\bullet\bullet\bullet\bullet$};
-\node[model_ok]  (m2_1) at (-0.8, 0.65) {$M'_1$ (Giữ)};
-\node[shard_hit] (s2_2) at (-0.8, -0.02) {$\mathcal{D}_2$: \textcolor{red!80!black}{$\boldsymbol{\times}_{u_2}$} $\bullet\bullet\bullet\bullet$};
-\node[model_re]  (m2_2) at (-0.8, -0.66) {$M'_2$ (Train)};
-\node[shard]     (s2_3) at (-0.8, -1.32) {$\mathcal{D}_3$: $\bullet\bullet\bullet\bullet\bullet$};
-\node[model_ok]  (m2_3) at (-0.8, -1.96) {$M_3$ (Giữ)};
-\draw[arr, teal!75!black]   (s2_1.south) -- (m2_1.north);
-\draw[arr, orange!85!black] (s2_2.south) -- (m2_2.north);
-\draw[arr, teal!75!black]   (s2_3.south) -- (m2_3.north);
-\node[stepbox, fit=(t2)(s2_1)(m2_3)] (box2) {};
-
-% DẤU BA CHẤM
-\node[font=\normalsize\bfseries, text=gray!70!black] (dots) at (1.75, 0.03) {$\cdots$};
-
-% BƯỚC i: XÓA u_i
-\node[font=\scriptsize\bfseries, text=red!80!black] (ti) at (4.65, 2.08) {Bước $i$: Xóa $u_i \in \mathcal{D}_1$};
-\node[shard_hit, minimum width=3.3cm, inner ysep=2pt] (si_1) at (4.65, 1.46) {$\mathcal{D}_1$: $\underbrace{\times\cdots\times}_{J_{i-1}}$ \textcolor{red!80!black}{$\boldsymbol{\times}_{u_i}$} $\bullet\bullet$};
-\node[model_re, minimum width=3.3cm, inner ysep=2pt]  (mi_1) at (4.65, 0.65) {$M''_1$ (Train $\frac{N}{S}-1-J_{i-1}$)};
-\node[shard, minimum width=3.3cm]     (si_2) at (4.65, -0.02) {$\mathcal{D}_2$: $\times$ $\bullet\bullet\bullet\bullet$};
-\node[model_ok, minimum width=3.3cm]  (mi_2) at (4.65, -0.66) {$M'_2$ (Giữ nguyên)};
-\node[shard, minimum width=3.3cm]     (si_3) at (4.65, -1.32) {$\mathcal{D}_3$: $\times$ $\bullet\bullet\bullet\bullet$};
-\node[model_ok, minimum width=3.3cm]  (mi_3) at (4.65, -1.96) {$M'_3$ (Giữ nguyên)};
-\draw[arr, orange!85!black] (si_1.south) -- (mi_1.north);
-\draw[arr, teal!75!black]   (si_2.south) -- (mi_2.north);
-\draw[arr, teal!75!black]   (si_3.south) -- (mi_3.north);
-\node[stepbox, fit=(ti)(si_1)(mi_3)] (boxi) {};
-
-% MŨI TÊN CHUYỂN TIẾP
-\draw[-{Stealth[scale=0.9]}, very thick, gray!70!black] (box1.east) -- (box2.west);
-\draw[-{Stealth[scale=0.9]}, very thick, gray!70!black] (box2.east) -- (dots.west);
-\draw[-{Stealth[scale=0.9]}, very thick, gray!70!black] (dots.east) -- (boxi.west);
-
-\end{tikzpicture}\par}
 
 \vspace{0.12cm}
 
@@ -584,7 +505,7 @@
 \setlength{\abovedisplayskip}{2pt}
 \setlength{\belowdisplayskip}{2pt}
 
-\begin{block}{1. Cơ chế gom lô (Batch Unlearning) và Biến ngẫu nhiên}
+\begin{block}{1. Cơ chế gom lô}
     \scriptsize
     \begin{itemize}
         \setlength{\itemsep}{2pt}
@@ -598,7 +519,7 @@
 \end{block}
 
 \vspace{-0.05cm}
-\begin{block}{2. Chứng minh kỳ vọng $\mathbb{E}[\mathfrak{h}_j]$ và $\mathbb{E}[\mathfrak{u}_j\mathfrak{h}_j]$}
+\begin{block}{2. Tìm giá trị kỳ vọng $\mathbb{E}[\mathfrak{h}_j]$ và $\mathbb{E}[\mathfrak{u}_j\mathfrak{h}_j]$}
     \scriptsize
     \setlength{\jot}{1.5pt}
     \begin{align*}
@@ -648,55 +569,8 @@
 % =====================================================================
 \begin{frame}{Sharding: Minh họa và Thực nghiệm chế độ xử lý theo lô}
 \scriptsize
-\setbeamerfont{block title}{size=\footnotesize}
-
-% --- PHẦN TRÊN: SƠ ĐỒ CƠ CHẾ GOM LÔ & HUẤN LUYỆN LẠI CÓ CHỌN LỌC ---
-\begin{center}
-\begin{tikzpicture}[
-    scale=1.1, transform shape,
-    batchbox/.style={rectangle, draw=red!80!black, fill=red!6, thick, rounded corners=3pt, minimum width=2.7cm, minimum height=2.5cm, align=center, font=\scriptsize},
-    shard_hit/.style={rectangle, draw=red!80!black, fill=red!10, thick, rounded corners=2pt, minimum width=3.1cm, minimum height=0.58cm, align=center, font=\scriptsize},
-    shard_ok/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=2pt, minimum width=3.1cm, minimum height=0.58cm, align=center, font=\scriptsize},
-    model_re/.style={rectangle, draw=orange!85!black, fill=orange!20, thick, rounded corners=2pt, minimum width=2.7cm, minimum height=0.58cm, align=center, font=\scriptsize\bfseries},
-    model_ok/.style={rectangle, draw=teal!75!black, fill=teal!10, rounded corners=2pt, minimum width=2.7cm, minimum height=0.58cm, align=center, font=\scriptsize},
-    arr/.style={-{Stealth[scale=0.8]}, thick}
-]
-
-% CỘT 1: LÔ K YÊU CẦU XÓA
-\node[batchbox] (batch) at (-4.75, 0.0) {
-    \textbf{Lô $K$ yêu cầu xóa}\\[3pt]
-    $\{u_1, u_2, \dots, u_K\}$\\[4pt]
-    \textcolor{gray!80!black}{\scriptsize Xóa đồng thời trước}\\
-    \textcolor{gray!80!black}{\scriptsize khi huấn luyện lại}
-};
-
-% CỘT 2: CÁC SHARD SAU KHI LỌC DỮ LIỆU
-\node[shard_hit] (s1) at (0.0, 1.05)  {$\mathcal{D}_1$: mất $\mathfrak{u}_1 = 2$ mẫu ($\mathfrak{h}_1 = 1$)};
-\node[shard_ok]  (s2) at (0.0, 0.0)   {$\mathcal{D}_2$: mất $\mathfrak{u}_2 = 0$ mẫu ($\mathfrak{h}_2 = 0$)};
-\node[shard_hit] (s3) at (0.0, -1.05) {$\mathcal{D}_S$: mất $\mathfrak{u}_S = 1$ mẫu ($\mathfrak{h}_S = 1$)};
-\node[font=\small\bfseries, text=gray!70!black] at (0.0, -0.525) {$\vdots$};
-
-% CỘT 3: CÁC MÔ HÌNH THÀNH PHẦN
-\node[model_re] (m1) at (4.4, 1.05)  {$M'_1$ (Train $\frac{N}{S} - \mathfrak{u}_1$)};
-\node[model_ok] (m2) at (4.4, 0.0)   {$M_2$ (Giữ nguyên, chi phí $0$)};
-\node[model_re] (m3) at (4.4, -1.05) {$M'_S$ (Train $\frac{N}{S} - \mathfrak{u}_S$)};
-\node[font=\small\bfseries, text=gray!70!black] at (4.4, -0.525) {$\vdots$};
-
-% MŨI TÊN PHÂN PHỐI LÔ VÀO CÁC SHARD
-\draw[arr, red!80!black] (batch.east) -- (s1.west) node[midway, above, sloped, font=\scriptsize\bfseries] {2 điểm};
-\draw[arr, dashed, gray!60] (batch.east) -- (s2.west) node[midway, above, font=\scriptsize] {0 điểm};
-\draw[arr, red!80!black] (batch.east) -- (s3.west) node[midway, below, sloped, font=\scriptsize\bfseries] {1 điểm};
-
-% MŨI TÊN HUẤN LUYỆN LẠI 1 LẦN DUY NHẤT
-\draw[arr, orange!85!black] (s1.east) -- (m1.west);
-\draw[arr, teal!75!black]   (s2.east) -- (m2.west);
-\draw[arr, orange!85!black] (s3.east) -- (m3.west);
-
-\end{tikzpicture}
-\end{center}
-
-\vspace{-0.15cm}
-
+Kiểm chứng giữa lý thuyết và thực tế:
+\newline $T_{bacth}/T_{full}$ tiến tới 1 khi S tiến tới K/3 đúng như kết luận lý thuyết.
 % --- PHẦN DƯỚI: ẢNH KẾT QUẢ THỰC NGHIỆM TN2_repaired.png & CẤU HÌNH MINH BẠCH ---
 \begin{columns}[T, totalwidth=\textwidth]
     % Cột trái: Hình TN2_repaired.png
@@ -791,57 +665,14 @@
 % =====================================================================
 \begin{frame}{Slicing: Minh họa và Thực nghiệm chế độ xử lý tuần tự}
 \scriptsize
+Kiểm tra giữa lý thuyết và thực tế:\newline
+- Đường màu xanh là tỉ lệ thực tế bám sát hàm $\dfrac{3R}{2R+1}$ của hàm lý thuyết.
 \setbeamerfont{block title}{size=\footnotesize}
 
 % --- PHẦN TRÊN: SƠ ĐỒ CƠ CHẾ CHECKPOINTING & HUẤN LUYỆN LẠI TỪ r -> R ---
-\begin{center}
-\begin{tikzpicture}[
-    scale=1.1, transform shape,
-    slice_ok/.style={rectangle, draw=teal!75!black, fill=teal!10, rounded corners=2pt, minimum width=1.65cm, minimum height=0.52cm, align=center, font=\scriptsize},
-    slice_del/.style={rectangle, draw=red!80!black, fill=red!10, thick, rounded corners=2pt, minimum width=1.85cm, minimum height=0.52cm, align=center, font=\scriptsize},
-    slice_re/.style={rectangle, draw=orange!85!black, fill=orange!15, thick, rounded corners=2pt, minimum width=1.65cm, minimum height=0.52cm, align=center, font=\scriptsize},
-    ckpt_ok/.style={circle, draw=teal!75!black, fill=teal!15, minimum size=0.48cm, inner sep=0pt, font=\scriptsize\bfseries},
-    ckpt_re/.style={circle, draw=orange!85!black, fill=orange!25, thick, minimum size=0.48cm, inner sep=0pt, font=\scriptsize\bfseries},
-    arr/.style={-{Stealth[scale=0.75]}, thick}
-]
 
-% HÀNG TRÊN: CÁC LÁT CẮT DỮ LIỆU
-\node[slice_ok]  (s1) at (-4.8, 0.75) {Lát $1$ ($\bullet\bullet\bullet$)};
-\node[font=\small\bfseries, text=gray!70!black] (d1) at (-3.35, 0.75) {$\cdots$};
-\node[slice_ok]  (sr1) at (-1.9, 0.75) {Lát $r-1$ ($\bullet\bullet\bullet$)};
-\node[slice_del] (sr)  at (0.45, 0.75) {Lát $r$ ($\bullet$ \textcolor{red!80!black}{$\boldsymbol{\times}_u$} $\bullet$)};
-\node[font=\small\bfseries, text=gray!70!black] (d2) at (2.05, 0.75) {$\cdots$};
-\node[slice_re]  (sR)  at (3.55, 0.75) {Lát $R$ ($\bullet\bullet\bullet$)};
 
-% HÀNG DƯỚI: CÁC CHECKPOINT THAM SỐ MÔ HÌNH
-\node[ckpt_ok] (c1)  at (-4.8, -0.55) {$\theta_1$};
-\node[font=\small\bfseries, text=gray!70!black] (cd1) at (-3.35, -0.55) {$\cdots$};
-\node[ckpt_ok] (cr1) at (-1.9, -0.55) {$\theta_{r-1}$};
-\node[ckpt_re] (cr)  at (0.45, -0.55) {$\theta'_r$};
-\node[font=\small\bfseries, text=gray!70!black] (cd2) at (2.05, -0.55) {$\cdots$};
-\node[ckpt_re] (cR)  at (3.55, -0.55) {$\theta'_R$};
-
-% MŨI TÊN LUỒNG HUẤN LUYỆN
-\draw[arr, teal!75!black]   (s1.south) -- (c1.north);
-\draw[arr, teal!75!black]   (sr1.south) -- (cr1.north);
-\draw[arr, dashed, teal!75!black] (c1.east) -- (cd1.west);
-\draw[arr, dashed, teal!75!black] (cd1.east) -- (cr1.west);
-
-% KHÔI PHỤC TỪ THETA_{r-1} VÀ TRAIN LẠI PHẦN ĐUÔI
-\draw[arr, orange!85!black] (sr.south) -- (cr.north);
-\draw[arr, orange!85!black] (sR.south) -- (cR.north);
-\draw[arr, orange!85!black, very thick] (cr1.east) -- (cr.west) node[midway, below, font=\scriptsize\bfseries, text=orange!85!black] {Khôi phục};
-\draw[arr, orange!85!black, very thick] (cr.east) -- (cd2.west);
-\draw[arr, orange!85!black, very thick] (cd2.east) -- (cR.west);
-
-% NHÃN CHÚ THÍCH HAI VÙNG
-\node[font=\scriptsize\bfseries, text=teal!80!black] at (-3.35, 1.35) {Giữ nguyên checkpoint ($1 \to r-1$)};
-\node[font=\scriptsize\bfseries, text=orange!85!black] at (2.05, 1.35) {Huấn luyện lại từ bước $r \to R$ ($e_i = \frac{2e'}{R+1}$)};
-
-\end{tikzpicture}
-\end{center}
-
-\vspace{-0.15cm}
+\vspace{0.5 cm}
 
 % --- PHẦN DƯỚI: ẢNH TN3_repaired.png PHÓNG TO (TRÁI) & THIẾT LẬP THỰC NGHIỆM (PHẢI) ---
 \begin{columns}[T, totalwidth=\textwidth]
@@ -946,55 +777,11 @@
 \setbeamerfont{block title}{size=\footnotesize}
 
 % --- PHẦN TRÊN: SƠ ĐỒ CƠ CHẾ TÌM r_min VÀ HUẤN LUYỆN LẠI TỪ r_min -> R ---
-\begin{center}
-\begin{tikzpicture}[
-    scale=1.1, transform shape,
-    slice_ok/.style={rectangle, draw=teal!75!black, fill=teal!10, rounded corners=2pt, minimum width=1.65cm, minimum height=0.52cm, align=center, font=\scriptsize},
-    slice_min/.style={rectangle, draw=red!80!black, fill=red!12, very thick, rounded corners=2pt, minimum width=1.95cm, minimum height=0.52cm, align=center, font=\scriptsize\bfseries},
-    slice_hit/.style={rectangle, draw=red!75!black, fill=orange!18, thick, rounded corners=2pt, minimum width=1.85cm, minimum height=0.52cm, align=center, font=\scriptsize},
-    slice_re/.style={rectangle, draw=orange!85!black, fill=orange!12, rounded corners=2pt, minimum width=1.65cm, minimum height=0.52cm, align=center, font=\scriptsize},
-    ckpt_ok/.style={circle, draw=teal!75!black, fill=teal!15, minimum size=0.48cm, inner sep=0pt, font=\scriptsize\bfseries},
-    ckpt_re/.style={circle, draw=orange!85!black, fill=orange!25, thick, minimum size=0.48cm, inner sep=0pt, font=\scriptsize\bfseries},
-    arr/.style={-{Stealth[scale=0.75]}, thick}
-]
-
-% HÀNG TRÊN: CÁC LÁT CẮT VỚI NHIỀU ĐIỂM XÓA TRONG LÔ K
-\node[slice_ok]  (s1)   at (-5.0, 0.75) {Lát $1$ ($\bullet\bullet\bullet$)};
-\node[slice_ok]  (sr1)  at (-2.7, 0.75) {Lát $r_{\min}\!-\!1$};
-\node[slice_min] (sr)   at (-0.2, 0.75) {Lát $r_{\min}$ (\textcolor{red!80!black}{$\boldsymbol{\times}_{u_2}$})};
-\node[slice_hit] (sMid) at (2.3, 0.75)  {Lát $r_1$ (\textcolor{red!80!black}{$\boldsymbol{\times}_{u_1}$})};
-\node[slice_hit] (sR)   at (4.7, 0.75)  {Lát $R$ (\textcolor{red!80!black}{$\boldsymbol{\times}_{u_3}$})};
-
-% HÀNG DƯỚI: CÁC CHECKPOINT THAM SỐ MÔ HÌNH
-\node[ckpt_ok] (c1)   at (-5.0, -0.55) {$\theta_1$};
-\node[ckpt_ok] (cr1)  at (-2.7, -0.55) {$\theta_{r_{\min}-1}$};
-\node[ckpt_re] (cr)   at (-0.2, -0.55) {$\theta'_{r_{\min}}$};
-\node[ckpt_re] (cMid) at (2.3, -0.55)  {$\theta'_{r_1}$};
-\node[ckpt_re] (cR)   at (4.7, -0.55)  {$\theta'_R$};
-
-% MŨI TÊN LUỒNG HUẤN LUYỆN
-\draw[arr, teal!75!black] (s1.south) -- (c1.north);
-\draw[arr, teal!75!black] (sr1.south) -- (cr1.north);
-\draw[arr, dashed, teal!75!black] (c1.east) -- (cr1.west);
-
-% KHÔI PHỤC TỪ THETA_{r_min - 1} VÀ TRAIN LẠI PHẦN ĐUÔI
-\draw[arr, orange!85!black] (sr.south) -- (cr.north);
-\draw[arr, orange!85!black] (sMid.south) -- (cMid.north);
-\draw[arr, orange!85!black] (sR.south) -- (cR.north);
-
-\draw[arr, orange!85!black, very thick] (cr1.east) -- (cr.west) node[midway, below, font=\scriptsize\bfseries, text=orange!85!black] {Khôi phục};
-\draw[arr, orange!85!black, very thick] (cr.east) -- (cMid.west);
-\draw[arr, orange!85!black, very thick] (cMid.east) -- (cR.west);
-
-% NHÃN CHÚ THÍCH HAI VÙNG
-\node[font=\scriptsize\bfseries, text=teal!80!black] at (-3.85, 1.35) {Giữ nguyên ($1 \to r_{\min}-1$)};
-\node[font=\scriptsize\bfseries, text=orange!85!black] at (2.25, 1.35) {Huấn luyện lại toàn bộ phần đuôi từ $r_{\min} = \min_i r_i \to R$};
-
-\end{tikzpicture}
-\end{center}
 
 \vspace{-0.15cm}
-
+\scriptsize
+Kiểm tra giữa lý thuyết và thực tế:\newline
+- cả R = 10 và R = 50 đều có tỉ lệ vọt lên 1 cực nhanh. Phù hợp với kết luận lý thuyết đã đưa ra.
 % --- PHẦN DƯỚI: ẢNH TN4.png PHÓNG TO (TRÁI) & THIẾT LẬP THỰC NGHIỆM (PHẢI) ---
 \begin{columns}[T, totalwidth=\textwidth]
     % Cột trái: Hình TN4.png
@@ -1020,106 +807,23 @@
 
 \end{frame}
 \begin{frame}{Phân mảnh thích nghi theo phân phối (Distribution-Aware Sharding)}
-    \setbeamerfont{block title}{size=\footnotesize}
-    \begin{columns}[T, onlytextwidth]
-        % ==================== CỘT TRÁI: LÝ THUYẾT & SƠ ĐỒ ====================
-        \begin{column}{0.51\textwidth}
-            \begin{block}{Ý tưởng tối ưu hóa}
-                \scriptsize
-                \setlength{\abovedisplayskip}{2pt}
-                \setlength{\belowdisplayskip}{2pt}
-                Khi xác suất xóa không đồng đều, với trọng số rủi ro $w(u) \ge 0$ ($\sum_{v \in \mathcal{D}} w(v) > 0$; ước lượng từ lịch sử theo nhóm/khu vực, hoặc $w(u) = e^{-\lambda\,\mathrm{rank}(u)}$ với $\lambda > 0$), xấp xỉ xác suất xóa biên của mẫu $u$ trong lô $K$ yêu cầu là:
-                \[
-                    p(u) = \min\!\left(1,\; K \cdot \frac{w(u)}{\sum_{v \in \mathcal{D}} w(v)}\right)
-                \]
-                Giả sử các sự kiện xóa độc lập, số yêu cầu xóa $\chi_i$ rơi vào mảnh $\mathcal{D}_i$ tuân theo phân phối Poisson nhị thức với kỳ vọng $\mathbb{E}[\chi_i] = \sum_{u \in \mathcal{D}_i} p(u)$. Gom các mẫu tăng dần theo $p(u)$ sao cho $\mathbb{E}[\chi_i] \le C$ ($0 < C \le 1$) để cô lập dữ liệu rủi ro cao vào các mảnh nhỏ.
-            \end{block}
+    \begin{block}{3 bước thực hiện}
+        \begin{enumerate}
+            \textbf{Bước 1: Sắp xếp tăng dần theo xác suất} \\
+            Thay vì xáo trộn ngẫu nhiên, ta sắp xếp các mẫu dữ liệu tăng dần theo xác suất bị xóa $p(u)$. Quá trình này tốn chi phí thời gian $\mathcal{O}(N \log N)$.\\
 
-            \vspace{0.12cm}
-            \centering
-            \begin{tikzpicture}[
-                scale=0.66, transform shape,
-                low/.style={rectangle, draw=black!60, fill=blue!15, minimum width=0.46cm, minimum height=0.42cm, inner sep=1pt, font=\scriptsize},
-                high/.style={rectangle, draw=red!80!black, fill=red!65, minimum width=0.46cm, minimum height=0.42cm, inner sep=1pt, font=\scriptsize, text=white},
-                shardbox/.style={rectangle, draw=black!75, thick, rounded corners=2pt, inner sep=2pt},
-                lbl/.style={font=\scriptsize, anchor=west}
-            ]
-                % --- (a) Uniform Sharding: 9 mẫu p_L + 3 mẫu p_H = 12 mẫu ---
-                \node[font=\footnotesize\bfseries, text=uitblue] (tA) at (1.90, 2.15) {(a) Uniform Sharding};
-                \foreach \row/\name in {0/S1, 1/S2, 2/S3} {
-                    \pgfmathsetmacro{\y}{1.50 - \row*0.72}
-                    \node[low]  (u\row-1) at (0.58, \y) {$p_L$};
-                    \node[high] (u\row-2) [right=0.07cm of u\row-1] {$p_H$};
-                    \node[low]  (u\row-3) [right=0.07cm of u\row-2] {$p_L$};
-                    \node[low]  (u\row-4) [right=0.07cm of u\row-3] {$p_L$};
-                    \node[shardbox, fit=(u\row-1)(u\row-4)] (ubox\row) {};
-                    \node[font=\scriptsize, left=0.12cm of ubox\row] {\name};
-                    \node[lbl, text=red!80!black, right=0.14cm of ubox\row] {$\rightarrow$ Retrain};
-                }
+            \textbf{Bước 2: Gom mảnh theo ngưỡng $C$} \\
+            Duyệt lần lượt từng mẫu theo thứ tự đã sắp xếp và cộng dồn vào biến $\text{sum}$. Nếu tổng hiện tại $\text{sum} > C$, ta thiết lập mảnh (lô) mới, gán lại $\text{sum} = 0$ và tiếp tục lặp lại quá trình cho đến hết dữ liệu.\\
+            
+            \textbf{Bước 3: Huấn luyện và Unlearning} \\
+            Thực hiện huấn luyện độc lập từng mô hình con trên mỗi mảnh và xử lý yêu cầu xóa (Unlearning) giống như trước.
+        \end{enumerate}
+    \end{block}
 
-                % --- (b) Adaptive Sharding: 9 mẫu p_L + 3 mẫu p_H = 12 mẫu (tăng dần theo p) ---
-                \node[font=\footnotesize\bfseries, text=uitblue] (tB) at (7.20, 2.15) {(b) Adaptive Sharding};
-
-                % S1: 5 mẫu p_L
-                \node[low] (a0-1) at (5.38, 1.50) {$p_L$};
-                \node[low] (a0-2) [right=0.07cm of a0-1] {$p_L$};
-                \node[low] (a0-3) [right=0.07cm of a0-2] {$p_L$};
-                \node[low] (a0-4) [right=0.07cm of a0-3] {$p_L$};
-                \node[low] (a0-5) [right=0.07cm of a0-4] {$p_L$};
-                \node[shardbox, fit=(a0-1)(a0-5)] (abox0) {};
-                \node[font=\scriptsize, left=0.12cm of abox0] {S1};
-                \node[lbl, text=teal!80!black, right=0.14cm of abox0] {$\rightarrow$ Giữ nguyên};
-
-                % S2: 4 mẫu p_L
-                \node[low] (a1-1) at (5.38, 0.78) {$p_L$};
-                \node[low] (a1-2) [right=0.07cm of a1-1] {$p_L$};
-                \node[low] (a1-3) [right=0.07cm of a1-2] {$p_L$};
-                \node[low] (a1-4) [right=0.07cm of a1-3] {$p_L$};
-                \node[shardbox, fit=(a1-1)(a1-4)] (abox1) {};
-                \node[font=\scriptsize, left=0.12cm of abox1] {S2};
-                \node[lbl, text=teal!80!black, right=0.14cm of abox1] {$\rightarrow$ Giữ nguyên};
-
-                % S3: 3 mẫu p_H (mảnh nhỏ nhất, cô lập rủi ro cao)
-                \node[high] (a2-1) at (5.38, 0.06) {$p_H$};
-                \node[high] (a2-2) [right=0.07cm of a2-1] {$p_H$};
-                \node[high] (a2-3) [right=0.07cm of a2-2] {$p_H$};
-                \node[shardbox, fit=(a2-1)(a2-3)] (abox2) {};
-                \node[font=\scriptsize, left=0.12cm of abox2] {S3};
-                \node[lbl, text=red!80!black, right=0.14cm of abox2] {$\rightarrow$ Retrain nhỏ};
-
-                % Chú thích kịch bản minh họa
-                \node[font=\scriptsize\itshape, text=black!75, align=center] at (4.80, -0.50)
-                    {Minh họa 12 mẫu ($9\,p_L,\, 3\,p_H$; $p_L < p_H$) khi xóa các mẫu rủi ro cao $p_H$};
-            \end{tikzpicture}
-        \end{column}
-
-        % ==================== CỘT PHẢI: THUẬT TOÁN ====================
-        \begin{column}{0.46\textwidth}
-            \vspace{0.05cm}
-            \floatname{algorithm}{Thuật toán}
-            \renewcommand{\algorithmicrequire}{\textbf{Đầu vào:}}
-            \renewcommand{\algorithmicensure}{\textbf{Đầu ra:}}
-            \begin{algorithm}[H]
-                \scriptsize
-                \caption{Distribution-Aware Sharding}
-                \begin{algorithmic}[1]
-                    \Require Tập $\mathcal{D} \neq \emptyset$, $p(u) \in [0, 1]$, $0 < C \le 1$
-                    \Ensure Các mảnh rời nhau $\{\mathcal{D}_1, \dots, \mathcal{D}_S\}$
-                    \State Sắp xếp $u \in \mathcal{D}$ tăng dần theo $p(u)$
-                    \State $i \leftarrow 1;\; \mathcal{D}_1 \leftarrow \emptyset;\; s \leftarrow 0$ \Comment{$s = \mathbb{E}[\chi_i]$}
-                    \For{\textbf{mỗi} $u \in \mathcal{D}$ theo thứ tự đã sắp xếp}
-                        \If{$\mathcal{D}_i \neq \emptyset$ \textbf{và} $s + p(u) > C$}
-                            \State $i \leftarrow i + 1;\; \mathcal{D}_i \leftarrow \emptyset;\; s \leftarrow 0$
-                        \EndIf
-                        \State $\mathcal{D}_i \leftarrow \mathcal{D}_i \cup \{u\};\; s \leftarrow s + p(u)$
-                    \EndFor
-                    \State \textbf{return} $\{\mathcal{D}_1, \dots, \mathcal{D}_i\}$
-                \end{algorithmic}
-            \end{algorithm}
-            \vspace{-0.15cm}
-            {\scriptsize\textit{Lưu ý:} Độ phức tạp $O(|\mathcal{D}|\log|\mathcal{D}|)$ do bước sắp xếp. Khi một mẫu có $p(u) > C$, điều kiện $\mathcal{D}_i \neq \emptyset$ đảm bảo không sinh mảnh rỗng và tách riêng mẫu đó.}
-        \end{column}
-    \end{columns}
+    \vspace{0.3cm}
+    \begin{alertblock}{Kết luận}
+        Với phân phối yêu cầu xóa không đều, so với cách chia ngẫu nhiên, ta sẽ tốn thêm thời gian sắp xếp là $\mathcal{O}(N \log N)$.
+    \end{alertblock}
 \end{frame}
 % =====================================================================
 
